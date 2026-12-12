@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聲韻樂器 Acoustic & Music Shop — 官方旗艦店</title>
+  <style>
+    :root {
+      --bg: #f5f3ef;
+      --surface: #ffffff;
+      --surface-2: #faf8f5;
+      --ink: #181614;
+      --muted: #666058;
+      --accent: #b45309;
+      --accent-dark: #8c3d06;
+      --accent-soft: #fef3c7;
+      --border: #e5dfd5;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.55;
+    }
+    button { font-family: inherit; }
+    .top-bar { background: var(--ink); color: #f5efe6; font-size: 0.82rem; padding: 7px 20px; text-align: center; }
+    .top-bar strong { color: #fbbf24; }
+
+    header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav-container { max-width: 1240px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.28rem; font-weight: 800; cursor: pointer; }
+    .brand .tag { font-size: 0.7rem; background: var(--accent-soft); color: var(--accent-dark); padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+    .search-box { flex: 1; max-width: 400px; min-width: 210px; }
+    .search-box input { width: 100%; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 0.92rem; outline: none; }
+    .search-box input:focus { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(180,83,9,0.12); }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .auth-btn { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 700; font-size: 0.88rem; cursor: pointer; white-space: nowrap; }
+    .auth-btn:hover { border-color: var(--ink); background: var(--surface-2); }
+    .user-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent-dark); padding: 7px 13px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+    .logout-btn { background: none; border: none; color: var(--danger); font-weight: 700; font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+    .cart-btn { background: var(--ink); color: #fff; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .cart-btn:hover { background: var(--accent); }
+    .cart-count { background: var(--accent); color: #fff; font-size: 0.76rem; padding: 1px 7px; border-radius: 999px; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    .hero-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 18px; margin-top: 22px; }
+    .hero-main { background: linear-gradient(125deg, #1d140d 0%, #462a15 58%, #7c4418 100%); color: #fff; border-radius: 22px; padding: 34px 30px; display: flex; flex-direction: column; justify-content: space-between; min-height: 245px; }
+    .hero-main h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 10px; }
+    .hero-main p { color: #f3e7d8; font-size: 0.95rem; max-width: 560px; }
+    .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; }
+
+    .promo-card { background: var(--surface); border: 1.5px solid var(--accent); border-radius: 22px; padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .promo-badge { display: inline-block; width: fit-content; background: var(--accent-soft); color: var(--accent-dark); font-weight: 800; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .promo-card h2 { font-size: 1.32rem; line-height: 1.35; margin-bottom: 8px; }
+    .promo-card h2 span { color: var(--accent-dark); font-size: 1.52rem; }
+    .promo-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .voucher-box { background: var(--surface-2); border: 1px dashed var(--accent); border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 0.86rem; }
+    .voucher-code { font-weight: 800; color: var(--accent-dark); }
+    .promo-btn { width: 100%; padding: 11px 16px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+    .promo-btn:hover { background: var(--accent-dark); }
+
+    .guest-notice { margin-top: 18px; background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; padding: 12px 16px; border-radius: 14px; font-size: 0.88rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .guest-notice.logged-in { background: #f0fdf4; border-color: #86efac; color: #14532d; }
+
+    /* 關於我們 */
+    .about { margin-top: 26px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 28px 28px 24px; }
+    .about h2 { font-size: 1.4rem; margin-bottom: 8px; }
+    .about > p { color: var(--muted); font-size: 0.95rem; max-width: 860px; }
+    .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+    .about-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+    .about-item .ico { font-size: 1.6rem; }
+    .about-item h3 { font-size: 1rem; margin: 6px 0 4px; }
+    .about-item p { font-size: 0.85rem; color: var(--muted); }
+    .about-item.highlight { background: var(--accent-soft); border-color: var(--accent); }
+    .about-item.highlight h3 { color: var(--accent-dark); }
+
+    .section-head { margin-top: 30px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .section-title { font-size: 1.3rem; font-weight: 800; }
+    .section-sub { font-size: 0.85rem; color: var(--muted); font-weight: 500; margin-left: 8px; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .cat-section { margin-bottom: 40px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(24,22,20,0.08); }
+    .card.soldout .card-img-wrap img { filter: grayscale(0.85) opacity(0.65); }
+    .card-img-wrap { width: 100%; height: 190px; background: #ece7df; position: relative; overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-tag { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.94); color: var(--ink); font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .rank-badge { position: absolute; top: 12px; right: 12px; background: #dc2626; color: #fff; font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .low-badge { position: absolute; bottom: 10px; left: 12px; background: #fee2e2; color: #b91c1c; font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .soldout-mask { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.38); color: #fff; font-size: 1.4rem; font-weight: 800; letter-spacing: 4px; }
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 4px; }
+    .card-desc { font-size: 0.84rem; color: var(--muted); flex: 1; margin-bottom: 8px; }
+    .sold-count { font-size: 0.78rem; color: #dc2626; font-weight: 700; margin-bottom: 8px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); gap: 8px; }
+    .price { font-size: 1.1rem; font-weight: 800; color: var(--accent-dark); }
+    .btn-view { background: var(--ink); color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-view:hover { background: var(--accent); }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.56); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
+    .modal-backdrop.show { display: flex; }
+    .modal { background: var(--surface); border-radius: 22px; max-width: 540px; width: 100%; overflow: hidden; max-height: 92vh; overflow-y: auto; }
+    .modal.wide { max-width: 720px; }
+    .modal-img { width: 100%; height: 230px; object-fit: cover; display: block; background: #ece7df; }
+    .modal-content { padding: 22px 24px 24px; }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .close-btn { background: var(--bg); border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.05rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; background: var(--surface-2); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .auth-tab { padding: 8px; border-radius: 9px; border: none; background: transparent; font-weight: 700; font-size: 0.88rem; cursor: pointer; color: var(--muted); }
+    .auth-tab.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    .option-group { margin-top: 16px; }
+    .option-label { font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; display: block; }
+    .option-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-pill { padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .opt-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+    .opt-pill.disabled { opacity: 0.5; cursor: not-allowed; text-decoration: line-through; background: #f3f4f6; }
+    .opt-pill small { font-weight: 700; color: #b91c1c; text-decoration: none; display: inline-block; }
+    .stock-line { margin-top: 10px; font-size: 0.88rem; font-weight: 700; }
+    .stock-ok { color: var(--success); }
+    .stock-low { color: #b91c1c; }
+    .stock-out { color: #6b7280; }
+
+    .qty-row { display: flex; align-items: center; gap: 10px; }
+    .qty-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
+
+    .modal-bottom { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .btn-primary-action { flex: 1; background: var(--accent); color: #fff; border: none; padding: 12px 18px; border-radius: 12px; font-size: 0.95rem; font-weight: 800; cursor: pointer; }
+    .btn-primary-action:hover { background: var(--accent-dark); }
+    .btn-primary-action:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--border); padding: 12px 18px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    .btn-locked { flex: 1; background: #e5e7eb; color: #4b5563; border: 1px solid #d1d5db; padding: 12px 16px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+
+    .form-group { margin-top: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.92rem; font-family: inherit; background: #fff; }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .verify-box { margin-top: 12px; background: #fffbeb; border: 1px dashed var(--accent); padding: 12px; border-radius: 12px; font-size: 0.84rem; }
+    .feedback-text { margin-top: 10px; font-size: 0.84rem; font-weight: 600; }
+
+    /* Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.48); display: none; justify-content: flex-end; z-index: 70; }
+    .drawer-backdrop.show { display: flex; }
+    .drawer { background: var(--surface); width: 100%; max-width: 420px; height: 100%; display: flex; flex-direction: column; padding: 20px; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .drawer-items { flex: 1; overflow-y: auto; padding: 14px 0; display: flex; flex-direction: column; gap: 12px; }
+    .cart-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface-2); display: flex; gap: 12px; }
+    .cart-item img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #ece7df; }
+    .cart-item-main { flex: 1; min-width: 0; }
+    .cart-item-title { font-weight: 700; font-size: 0.92rem; }
+    .cart-item-meta { font-size: 0.76rem; color: var(--muted); margin: 3px 0 6px; }
+    .cart-item-row { display: flex; justify-content: space-between; align-items: center; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .remove-btn { background: none; border: none; color: var(--danger); font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+    .coupon-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .coupon-row input { flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.88rem; }
+    .coupon-row button { padding: 8px 14px; border-radius: 8px; border: none; background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; font-size: 0.84rem; }
+    .quick-voucher-chip { display: inline-block; background: var(--accent-soft); color: var(--accent-dark); border: 1px dashed var(--accent); border-radius: 8px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; margin: 0 6px 10px 0; }
+    .status-note { font-size: 0.8rem; margin-bottom: 8px; min-height: 18px; }
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; margin: 10px 0 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .checkout-btn { width: 100%; padding: 13px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font-size: 0.98rem; font-weight: 800; cursor: pointer; }
+    .checkout-btn:hover { background: var(--accent-dark); }
+    .empty-msg { text-align: center; color: var(--muted); padding: 36px 10px; font-size: 0.9rem; }
+
+    /* Checkout wizard */
+    .steps { display: flex; gap: 8px; margin: 14px 0 6px; }
+    .step { flex: 1; text-align: center; font-size: 0.8rem; font-weight: 700; padding: 8px 4px; border-radius: 10px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .step.active { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent); }
+    .step.done { background: #ecfdf5; color: var(--success); border-color: #86efac; }
+    .choice { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 14px; margin-top: 10px; cursor: pointer; background: #fff; }
+    .choice.active { border-color: var(--accent); background: #fffbeb; }
+    .choice input { margin-top: 4px; accent-color: var(--accent); }
+    .choice b { font-size: 0.92rem; }
+    .choice small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .choice .fee { margin-left: auto; font-weight: 800; color: var(--accent-dark); font-size: 0.86rem; white-space: nowrap; }
+    .nav-row { display: flex; gap: 10px; margin-top: 20px; }
+    .order-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+    .order-table th, .order-table td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .order-table th { color: var(--muted); font-size: 0.78rem; }
+    .info-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.86rem; margin-top: 12px; }
+    .success-ico { font-size: 3rem; text-align: center; }
+    .qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; }
+    .qr-wrap svg { border: 8px solid #fff; box-shadow: 0 0 0 1px var(--border); border-radius: 6px; }
+
+    /* 意見 */
+    .fb-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; }
+    .fb-item { border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; background: var(--surface-2); }
+    .fb-meta { font-size: 0.76rem; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+    .fb-type { background: var(--accent-soft); color: var(--accent-dark); padding: 1px 8px; border-radius: 999px; font-weight: 700; }
+    .fb-reply { margin-top: 8px; background: #ecfdf5; border-left: 4px solid var(--success); padding: 8px 12px; border-radius: 8px; font-size: 0.86rem; }
+    .fb-wait { margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
+    .fb-list { max-height: 520px; overflow-y: auto; padding-right: 4px; }
+
+    /* 後台 */
+    .admin-tabs { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+    .admin-tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .admin-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .admin-reply textarea { width: 100%; margin-top: 6px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 0.86rem; }
+    .small-btn { padding: 6px 12px; border-radius: 8px; border: none; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer; margin-top: 6px; margin-right: 6px; }
+    .small-btn.danger { background: var(--danger); }
+    .stock-input { width: 70px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; }
+
+    footer { background: var(--ink); color: #d6cfc4; margin-top: 50px; padding: 26px 20px; text-align: center; font-size: 0.85rem; }
+    footer a { color: #fbbf24; cursor: pointer; text-decoration: underline; }
+
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(30px); background: var(--ink); color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 200; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .fb-layout, .about-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    🎉 <strong>新會員專屬好康：</strong>完成 Email 驗證並首次登入即贈 <strong>NT$ 100</strong> 折價券｜全館滿 <strong>NT$ 2,000</strong> 免運費｜高品質保證・<strong>免退換</strong>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="resetFilters()">
+        <span>🎸 聲韻樂器</span>
+        <span class="tag">Acoustic & Music</span>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="搜尋吉他、烏克麗麗、Capo、琴弦..." oninput="renderCatalog()" />
+      </div>
+      <div class="header-actions" id="headerAuthArea"></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero-grid">
+      <div class="hero-main">
+        <div>
+          <h1>純粹音色，從第一把樂器開始</h1>
+          <p>精選木吉他、電吉他、烏克麗麗與各式配件。瀏覽商品無需登入，完成 Email 驗證並登入會員後即可加入購物車與結帳。</p>
+        </div>
+        <div class="hero-badges">
+          <span class="hero-pill">✔ 7-ELEVEN / 全家取貨</span>
+          <span class="hero-pill">✔ 校園面交（三信家商）</span>
+          <span class="hero-pill">✔ Email 驗證送 NT$ 100</span>
+        </div>
+      </div>
+      <aside class="promo-card">
+        <div>
+          <span class="promo-badge">首次登入限定</span>
+          <h2>新朋友見面禮<br />現折 <span>NT$ 100</span></h2>
+          <p>輸入真實 Email 取得驗證碼並完成註冊／首次登入，立即獲得新人折價券！</p>
+        </div>
+        <div>
+          <div class="voucher-box">
+            <span>新人專屬折扣碼</span>
+            <span class="voucher-code">WELCOME100</span>
+          </div>
+          <button class="promo-btn" id="heroPromoBtn" onclick="openAuthModal('register')">立即註冊 / 登入領 NT$ 100</button>
+        </div>
+      </aside>
+    </section>
+
+    <div class="guest-notice" id="guestNotice"></div>
+
+    <!-- 店家介紹 -->
+    <section class="about" id="about">
+      <h2>🏫 關於聲韻樂器</h2>
+      <p>聲韻樂器創立於 <strong>2026 年底</strong>，誕生於<strong>高雄市「三信家商」校園</strong>。我們希望讓每一位想學音樂的同學與朋友，都能以合理的價格，擁有一把音色純正、做工紮實的好樂器。</p>
+      <div class="about-grid">
+        <div class="about-item">
+          <div class="ico">🎓</div>
+          <h3>校園創立・用心經營</h3>
+          <p>2026 年底成立於高雄三信家商，從校園出發，陪伴每位新手踏出第一個音符。</p>
+        </div>
+        <div class="about-item">
+          <div class="ico">💎</div>
+          <h3>嚴選高品質商品</h3>
+          <p>店內所有商品皆為嚴選，出貨前逐一檢查，我們承諾提供高品質的樂器與配件。</p>
+        </div>
+        <div class="about-item highlight">
+          <div class="ico">🚫</div>
+          <h3>免退換保證</h3>
+          <p>因為對品質有十足把握，本店所有商品皆為「免退換」商品，下單前請確認款式與尺寸。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 熱銷 -->
+    <section id="hotSection">
+      <div class="section-head">
+        <h2 class="section-title">🔥 熱銷排行榜<span class="section-sub">最多人購買的人氣商品</span></h2>
+      </div>
+      <div class="grid" id="hotGrid"></div>
+    </section>
+
+    <!-- 分類 -->
+    <div class="section-head" id="catalogTop">
+      <h2 class="section-title">商品分類<span class="section-sub">基礎款到進階款，一次逛完</span></h2>
+      <div class="filter-bar" id="filterBar"></div>
+    </div>
+    <div id="catalog"></div>
+
+    <!-- 顧客意見 -->
+    <section id="feedback">
+      <div class="section-head">
+        <h2 class="section-title">💬 顧客意見與留言板<span class="section-sub">有任何問題或建議都歡迎告訴我們，店長會親自回覆</span></h2>
+      </div>
+      <div class="fb-layout">
+        <div class="panel">
+          <h3 style="margin-bottom:4px;">留下您的意見</h3>
+          <p style="font-size:0.84rem;color:var(--muted);">店長回覆後，會顯示在右側留言列表中。</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fbName">暱稱</label>
+              <input id="fbName" type="text" maxlength="20" placeholder="例如：小明" />
+            </div>
+            <div class="form-group">
+              <label for="fbType">意見類型</label>
+              <select id="fbType">
+                <option>商品諮詢</option>
+                <option>使用建議</option>
+                <option>訂單問題</option>
+                <option>客訴</option>
+                <option>其他</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fbEmail">Email（選填，僅店長可見）</label>
+            <input id="fbEmail" type="email" placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="fbContent">意見內容</label>
+            <textarea id="fbContent" maxlength="500" placeholder="請輸入您想詢問或建議的內容（至少 5 個字）"></textarea>
+          </div>
+          <div id="fbFeedback" class="feedback-text"></div>
+          <div style="margin-top:12px;"><button class="btn-primary-action" style="width:100%;" onclick="submitFeedback()">送出意見</button></div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:10px;">最新留言與店長回覆</h3>
+          <div class="fb-list" id="fbList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div>© 2026 聲韻樂器 Acoustic & Music Shop｜高雄市 三信家商</div>
+    <div style="margin-top:6px;">所有商品皆為高品質商品，享免退換保證｜<a onclick="openAdminLogin()">店長後台登入</a></div>
+  </footer>
+
+  <!-- 商品詳情 -->
+  <div class="modal-backdrop" id="productModal" onclick="closeBackdrop(event, 'productModal')">
+    <div class="modal">
+      <img id="modalImg" class="modal-img" src="" alt="" />
+      <div class="modal-content">
+        <div class="modal-top">
+          <div>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc" style="color: var(--muted); font-size: 0.88rem; margin-top: 4px;"></p>
+          </div>
+          <button class="close-btn" onclick="closeModal('productModal')">✕</button>
+        </div>
+        <div class="option-group">
+          <span class="option-label">選擇尺寸 / 款式 / 顏色</span>
+          <div class="option-list" id="sizeOptions"></div>
+          <div class="stock-line" id="stockLine"></div>
+        </div>
+        <div class="option-group" id="bundleGroup">
+          <span class="option-label">選擇搭配方案</span>
+          <div class="option-list" id="bundleOptions"></div>
+        </div>
+        <div class="option-group">
+          <span class="option-label">數量</span>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeModalQty(-1)">-</button>
+            <strong id="modalQtyText">1</strong>
+            <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+          </div>
+        </div>
+        <div class="modal-bottom">
+          <div>
+            <div style="font-size: 0.78rem; color: var(--muted);">目前售價</div>
+            <div class="price" id="modalPrice">NT$ 0</div>
+          </div>
+          <div id="modalActionWrap" style="flex: 1; display: flex;"></div>
+        </div>
+        <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">※ 本店商品皆為高品質商品，享免退換保證，請確認款式後再下單。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 註冊 / 登入 -->
+  <div class="modal-backdrop" id="authModal" onclick="closeBackdrop(event, 'authModal')">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-content">
+        <div class="modal-top">
+          <div>
+            <h2 id="authModalTitle">會員註冊與 Email 驗證</h2>
+            <p style="color: var(--muted); font-size: 0.84rem; margin-top: 3px;">填寫 Email 驗證後建立帳號；<strong>首次登入</strong>直接贈送 NT$ 100 折價券！</p>
+          </div>
+          <button class="close-btn" onclick="closeModal('authModal')">✕</button>
+        </div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabRegister" onclick="switchAuthTab('register')">註冊新帳號</button>
+          <button class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">已有帳號登入</button>
+        </div>
+
+        <div id="registerPanel">
+          <div class="form-group">
+            <label for="regName">會員姓名 / 暱稱</label>
+            <input id="regName" type="text" placeholder="例如：林志豪" />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">電子郵件（Email）</label>
+            <div style="display: flex; gap: 8px;">
+              <input id="regEmail" type="email" placeholder="name@example.com" style="flex: 1;" />
+              <button type="button" class="auth-btn" onclick="sendEmailVerificationCode()">發送驗證碼</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">設定密碼（至少 6 碼）</label>
+            <input id="regPassword" type="password" placeholder="請輸入密碼" />
+          </div>
+          <div id="otpSection" class="verify-box" style="display: none;">
+            <div id="otpHintText"></div>
+            <div class="form-group" style="margin-top: 8px;">
+              <label for="regOtpInput">輸入 6 位數 Email 驗證碼</label>
+              <input id="regOtpInput" type="text" maxlength="6" placeholder="例如：123456" />
+            </div>
+          </div>
+          <div id="regFeedback" class="feedback-text"></div>
+          <div style="margin-top: 14px;">
+            <button class="btn-primary-action" style="width: 100%;" onclick="verifyAndCreateAccount()">完成 Email 驗證並建立帳號</button>
+          </div>
+        </div>
+
+        <div id="loginPanel" style="display: none;">
+          <div class="form-group">
+            <label for="loginEmail">註冊時的 Email</label>
+            <input id="loginEmail" type="email" placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">密碼</label>
+            <input id="loginPassword" type="password" placeholder="輸入密碼" />
+          </div>
+          <div id="loginFeedback" class="feedback-text"></div>
+          <div style="margin-top: 16px;">
+            <button class="btn-primary-action" style="width: 100%;" onclick="loginWithRegisteredAccount()">登入帳號</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 結帳 -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal wide">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h2 id="ckTitle">結帳</h2>
+          <button class="close-btn" onclick="closeCheckout()">✕</button>
+        </div>
+        <div id="checkoutBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 我的訂單 -->
+  <div class="modal-backdrop" id="ordersModal" onclick="closeBackdrop(event, 'ordersModal')">
+    <div class="modal wide">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h2>📦 我的訂單</h2>
+          <button class="close-btn" onclick="closeModal('ordersModal')">✕</button>
+        </div>
+        <div id="ordersBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 店長登入 -->
+  <div class="modal-backdrop" id="adminLoginModal" onclick="closeBackdrop(event, 'adminLoginModal')">
+    <div class="modal" style="max-width: 380px;">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h2>🔑 店長後台登入</h2>
+          <button class="close-btn" onclick="closeModal('adminLoginModal')">✕</button>
+        </div>
+        <div class="form-group">
+          <label for="adminPwd">店長密碼</label>
+          <input id="adminPwd" type="password" placeholder="請輸入店長密碼" onkeydown="if(event.key==='Enter')adminLogin()" />
+        </div>
+        <div id="adminLoginFb" class="feedback-text"></div>
+        <div style="margin-top:14px;"><button class="btn-primary-action" style="width:100%;" onclick="adminLogin()">登入後台</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 店長後台 -->
+  <div class="modal-backdrop" id="adminModal" onclick="closeBackdrop(event, 'adminModal')">
+    <div class="modal wide">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h2>🛠 店長後台</h2>
+          <div>
+            <button class="small-btn danger" onclick="adminLogout()">登出後台</button>
+            <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
+          </div>
+        </div>
+        <div class="admin-tabs" id="adminTabs"></div>
+        <div id="adminBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 購物車 -->
+  <div class="drawer-backdrop" id="cartDrawer" onclick="closeDrawerBackdrop(event)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>購物車清單</h3>
+        <button class="close-btn" onclick="closeCart()">✕</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div id="cartFooterArea"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================
+       設定區
+       ========================================================= */
+    const ADMIN_PASSWORD = "admin123";   // 店長後台密碼（可自行修改）
+    const FREE_SHIP = 2000;              // 滿額免運門檻
+
+    const KEYS = {
+      accounts: "ss_accounts_v3",
+      stock: "ss_stock_v3",
+      orders: "ss_orders_v3",
+      fb: "ss_feedback_v3",
+      session: "ss_session_v3",
+      cart: "ss_cart_v3"
+    };
+
+    function lsGet(k, def) {
+      try { const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? def : v; } catch { return def; }
+    }
+    function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function ssGet(k, def) {
+      try { const v = JSON.parse(sessionStorage.getItem(k)); return v === null || v === undefined ? def : v; } catch { return def; }
+    }
+    function ssSet(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function formatNTD(n) { return "NT$ " + Number(n).toLocaleString("zh-Hant-TW"); }
+    function nowStr() { return new Date().toLocaleString("zh-TW", { hour12: false }); }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* =========================================================
+       商品插圖（SVG）— 每個商品依類型繪製，確保圖片與名稱完全相符
+       ========================================================= */
+    const BGS = {
+      warm: ["#f7f0e4", "#e4d2b2"], dark: ["#3a3f4c", "#171a21"], green: ["#e6f0e3", "#bcd6b6"],
+      blue: ["#e5eff8", "#b8d2ea"], sand: ["#f5efe7", "#dccdb8"], rose: ["#f9ebe7", "#edc8be"], gray: ["#eceae6", "#c9c5bd"]
+    };
+
+    function wrapSvg(inner, bgKey) {
+      const b = BGS[bgKey] || BGS.warm;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></linearGradient></defs>
+        <rect width="800" height="500" fill="url(#bg)"/>${inner}</svg>`;
+    }
+
+    // 琴頸（共用）
+    function neckParts(c) {
+      const yc = 250;
+      const half = x => (c.w0 + (c.w1 - c.w0) * (x - c.x0) / (c.x1 - c.x0)) / 2;
+      const hy0 = yc - c.w1 / 2, hy1 = yc + c.w1 / 2, hl = c.hl;
+      let under = `<polygon points="${c.x0 - 80},${yc - c.w0 / 2 - 3} ${c.x1},${yc - c.w1 / 2 - 3} ${c.x1},${yc + c.w1 / 2 + 3} ${c.x0 - 80},${yc + c.w0 / 2 + 3}" fill="${c.neck}"/>`;
+      under += `<path d="M${c.x1} ${hy0 - 3} L${c.x1 + hl * 0.92} ${hy0 - 10} Q${c.x1 + hl} ${hy0 - 10} ${c.x1 + hl} ${hy0} L${c.x1 + hl} ${hy1} Q${c.x1 + hl} ${hy1 + 10} ${c.x1 + hl * 0.92} ${hy1 + 10} L${c.x1} ${hy1 + 3} Z" fill="${c.head || c.neck}"/>`;
+      let over = `<polygon points="${c.x0},${yc - c.w0 / 2} ${c.x1},${yc - c.w1 / 2} ${c.x1},${yc + c.w1 / 2} ${c.x0},${yc + c.w0 / 2}" fill="${c.board}"/>`;
+      c.frets.forEach(x => { const h = half(x); over += `<line x1="${x}" y1="${yc - h}" x2="${x}" y2="${yc + h}" stroke="#d9d9d0" stroke-width="2.6"/>`; });
+      (c.inlays || []).forEach(x => { over += `<circle cx="${x}" cy="${yc}" r="3.6" fill="#f1ead6"/>`; });
+      over += `<rect x="${c.x1 - 3}" y="${hy0}" width="5" height="${c.w1}" fill="#f2ecd8"/>`;
+      for (let i = 0; i < c.ns; i++) {
+        const yb = yc - c.bspan / 2 + i * c.bspan / (c.ns - 1);
+        const yn = yc - c.w1 * 0.38 + i * (c.w1 * 0.76) / (c.ns - 1);
+        over += `<line x1="${c.bridgeX}" y1="${yb}" x2="${c.x1}" y2="${yn}" stroke="#ecebe6" stroke-width="${(1.9 - i * 0.18).toFixed(2)}"/>`;
+      }
+      const peg = (px, py) => `<circle cx="${px}" cy="${py}" r="5.5" fill="#dcdcd6" stroke="#8d8d86" stroke-width="1.5"/>`;
+      if (c.pegs === "top") {
+        for (let i = 0; i < c.np; i++) over += peg(c.x1 + hl * (0.12 + 0.78 * i / (c.np - 1)), hy0 - 14);
+      } else {
+        const k = c.np / 2;
+        for (let i = 0; i < k; i++) {
+          const px = c.x1 + hl * (0.2 + 0.6 * i / (k - 1));
+          over += peg(px, hy0 - 14) + peg(px, hy1 + 14);
+        }
+      }
+      return { under, over };
+    }
+
+    const GUITAR_G = {
+      cx: 470, s: 0.95, lcx: 260, lcy: 252, lrx: 100, lry: 108, ucx: 378, ucy: 250, urx: 70, ury: 78,
+      hole: { x: 350, r: 30 }, bridgeX: 212,
+      neck: { x0: 440, x1: 700, w0: 26, w1: 22, frets: [478, 514, 548, 580, 610, 638, 664, 688], inlays: [531, 595, 651], bridgeX: 212, bspan: 44, ns: 6, hl: 80, np: 6, pegs: "both" }
+    };
+    const UKE_G = {
+      cx: 430, s: 1.35, lcx: 290, lcy: 250, lrx: 80, lry: 86, ucx: 372, ucy: 250, urx: 56, ury: 62,
+      hole: { x: 355, r: 20 }, bridgeX: 240,
+      neck: { x0: 420, x1: 590, w0: 24, w1: 22, frets: [452, 482, 510, 536, 560, 582], inlays: [497, 548], bridgeX: 240, bspan: 34, ns: 4, hl: 56, np: 4, pegs: "both" }
+    };
+
+    function artGuitar(a, g) {
+      const np = neckParts({ ...g.neck, neck: a.neck, board: a.board });
+      const tr = `translate(400 262) rotate(-16) scale(${g.s}) translate(${-g.cx} -250)`;
+      let s = `<defs><radialGradient id="tg" gradientUnits="userSpaceOnUse" cx="${g.lcx + 30}" cy="250" r="${g.lrx + 60}"><stop offset="0" stop-color="${a.top}"/><stop offset="1" stop-color="${a.top2 || a.top}"/></radialGradient></defs>`;
+      s += `<ellipse cx="400" cy="440" rx="280" ry="16" fill="rgba(0,0,0,0.12)"/>`;
+      s += `<g transform="${tr}">`;
+      s += np.under;
+      s += `<ellipse cx="${g.lcx}" cy="${g.lcy}" rx="${g.lrx}" ry="${g.lry}" fill="${a.side}"/><ellipse cx="${g.ucx}" cy="${g.ucy}" rx="${g.urx}" ry="${g.ury}" fill="${a.side}"/>`;
+      s += `<ellipse cx="${g.lcx}" cy="${g.lcy}" rx="${g.lrx - 9}" ry="${g.lry - 9}" fill="url(#tg)"/><ellipse cx="${g.ucx}" cy="${g.ucy}" rx="${g.urx - 9}" ry="${g.ury - 9}" fill="url(#tg)"/>`;
+      s += `<circle cx="${g.hole.x}" cy="250" r="${g.hole.r + 5}" fill="${a.side}"/><circle cx="${g.hole.x}" cy="250" r="${g.hole.r}" fill="#160d07"/>`;
+      s += `<rect x="${g.bridgeX - 8}" y="${250 - g.neck.bspan / 2 - 8}" width="16" height="${g.neck.bspan + 16}" rx="5" fill="${a.board}"/>`;
+      for (let i = 0; i < g.neck.ns; i++) s += `<circle cx="${g.bridgeX - 3}" cy="${250 - g.neck.bspan / 2 + i * g.neck.bspan / (g.neck.ns - 1)}" r="2" fill="#f1ead6"/>`;
+      s += np.over + `</g>`;
+      return wrapSvg(s, a.bg || "warm");
+    }
+
+    function artElectric(a) {
+      const lp = a.t === "lp";
+      const yc = 250;
+      const ne = { x0: 405, x1: 700, w0: 26, w1: 22, frets: [450, 490, 527, 562, 594, 624, 652, 678], inlays: [508, 578, 638], bridgeX: lp ? 218 : 200, bspan: 40, ns: 6, hl: 80, np: 6, pegs: "top", neck: a.neck, board: a.board };
+      const np = neckParts(ne);
+      const dark = lp ? (a.bind || "#f3e6c4") : "#111";
+      let shapes;
+      if (lp) {
+        shapes = { ell: [[250, 255, 106, 116], [372, 250, 80, 86]], poly: [] };
+      } else {
+        shapes = { ell: [[250, 255, 100, 112], [362, 252, 66, 74]], poly: [[[340, 186], [448, 170], [450, 196], [372, 236]], [[340, 318], [428, 336], [432, 310], [372, 268]]] };
+      }
+      const pass = (fill, extra, polyW) => {
+        let r = "";
+        shapes.ell.forEach(e => r += `<ellipse cx="${e[0]}" cy="${e[1]}" rx="${e[2] + extra}" ry="${e[3] + extra}" fill="${fill}"/>`);
+        shapes.poly.forEach(p => r += `<polygon points="${p.map(q => q.join(",")).join(" ")}" fill="${fill}" stroke="${fill}" stroke-width="${polyW}" stroke-linejoin="round"/>`);
+        return r;
+      };
+      let s = `<defs><linearGradient id="bd" gradientUnits="userSpaceOnUse" x1="150" y1="140" x2="400" y2="370"><stop offset="0" stop-color="${a.body}"/><stop offset="1" stop-color="${a.body2 || a.body}"/></linearGradient></defs>`;
+      s += `<ellipse cx="400" cy="440" rx="280" ry="16" fill="rgba(0,0,0,0.14)"/>`;
+      s += `<g transform="translate(400 262) rotate(-16) scale(0.95) translate(-465 -250)">`;
+      s += np.under;
+      s += pass(dark, lp ? 7 : 4, 30);
+      s += pass("url(#bd)", 0, 18);
+      if (lp) {
+        // 木紋高光
+        s += `<ellipse cx="260" cy="215" rx="70" ry="30" fill="rgba(255,255,255,0.12)" transform="rotate(-18 260 215)"/>`;
+        [[344, 222], [276, 222]].forEach(p => {
+          s += `<rect x="${p[0]}" y="${p[1]}" width="40" height="56" rx="6" fill="#cfcfcf" stroke="#8a8a8a" stroke-width="2"/><rect x="${p[0] + 5}" y="${p[1] + 5}" width="30" height="46" rx="4" fill="#1a1a1a"/>`;
+          for (let i = 0; i < 6; i++) s += `<circle cx="${p[0] + 20}" cy="${p[1] + 11 + i * 6.5}" r="2" fill="#bbb"/>`;
+        });
+        s += `<rect x="212" y="224" width="10" height="52" rx="3" fill="#c9c9c9"/><rect x="186" y="228" width="14" height="44" rx="4" fill="#c9c9c9"/>`;
+        [[236, 328], [272, 336], [308, 336], [344, 328]].forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="#c8a24a" stroke="#6b4f12" stroke-width="2"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#6b4f12"/>`);
+      } else {
+        s += `<path d="M186 200 Q260 168 340 188 L404 214 L398 292 Q340 322 270 332 Q200 334 174 292 Q158 250 186 200Z" fill="${a.pg}" opacity="0.96"/>`;
+        [[338, 218], [292, 218], [246, 218]].forEach(p => {
+          s += `<rect x="${p[0]}" y="${p[1]}" width="18" height="64" rx="5" fill="#f4efe0" stroke="#bdb59c" stroke-width="1.5"/>`;
+          for (let i = 0; i < 6; i++) s += `<circle cx="${p[0] + 9}" cy="${p[1] + 9 + i * 9.2}" r="2" fill="#6b6b66"/>`;
+        });
+        s += `<rect x="194" y="222" width="24" height="56" rx="4" fill="#cfd0cf" stroke="#8d8d8a" stroke-width="1.5"/>`;
+        [[262, 306], [302, 308], [342, 304]].forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#1f1f22" stroke="#bbb" stroke-width="2"/><circle cx="${p[0] - 3}" cy="${p[1] - 3}" r="3" fill="rgba(255,255,255,0.5)"/>`);
+      }
+      s += np.over + `</g>`;
+      return wrapSvg(s, a.bg || "dark");
+    }
+
+    function artCapo(a) {
+      const c = a.c || "#222";
+      let s = `<rect x="40" y="165" width="720" height="170" fill="${a.neck || "#9a6a3a"}"/>`;
+      s += `<rect x="40" y="182" width="720" height="136" fill="#2b1a0f"/>`;
+      [140, 250, 350, 440, 520, 590, 650, 705].forEach(x => s += `<line x1="${x}" y1="182" x2="${x}" y2="318" stroke="#d9d9d0" stroke-width="4"/>`);
+      [195, 300, 485, 620].forEach(x => s += `<circle cx="${x}" cy="250" r="5" fill="#f1ead6"/>`);
+      for (let i = 0; i < 6; i++) s += `<line x1="40" y1="${196 + i * 21.5}" x2="760" y2="${196 + i * 21.5}" stroke="#ecebe6" stroke-width="${(2.6 - i * 0.3).toFixed(1)}"/>`;
+      s += `<rect x="385" y="140" width="60" height="220" rx="18" fill="${c}"/>`;
+      s += `<rect x="398" y="182" width="34" height="136" rx="6" fill="#0d0d0d"/>`;
+      s += `<rect x="372" y="118" width="86" height="34" rx="14" fill="${c}"/>`;
+      s += `<circle cx="415" cy="108" r="16" fill="${c}"/><circle cx="415" cy="108" r="6" fill="rgba(255,255,255,0.45)"/>`;
+      s += `<rect x="392" y="146" width="12" height="206" rx="6" fill="rgba(255,255,255,0.22)"/>`;
+      return wrapSvg(s, a.bg || "sand");
+    }
+
+    function artStrings(a) {
+      let s = `<ellipse cx="400" cy="438" rx="230" ry="14" fill="rgba(0,0,0,0.12)"/>`;
+      s += `<rect x="255" y="60" width="290" height="370" rx="18" fill="${a.pack}"/>`;
+      s += `<rect x="255" y="60" width="290" height="62" rx="18" fill="rgba(0,0,0,0.22)"/>`;
+      s += `<text x="400" y="101" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="PingFang TC, Microsoft JhengHei, sans-serif">${a.brand || "SOUND STRINGS"}</text>`;
+      [92, 72, 52].forEach((r, i) => s += `<circle cx="400" cy="250" r="${r}" fill="none" stroke="${a.coil}" stroke-width="${6 - i}"/>`);
+      s += `<circle cx="400" cy="250" r="34" fill="none" stroke="${a.coil}" stroke-width="3" opacity="0.6"/>`;
+      s += `<rect x="285" y="360" width="230" height="48" rx="10" fill="rgba(255,255,255,0.92)"/>`;
+      s += `<text x="400" y="381" text-anchor="middle" font-size="19" font-weight="800" fill="#222" font-family="PingFang TC, Microsoft JhengHei, sans-serif">${a.label}</text>`;
+      s += `<text x="400" y="400" text-anchor="middle" font-size="13" fill="#555" font-family="PingFang TC, Microsoft JhengHei, sans-serif">${a.sub}</text>`;
+      return wrapSvg(s, a.bg || "sand");
+    }
+
+    function artBag(a) {
+      const uke = a.kind === "uke";
+      const c = a.c, d = a.dark || "#111";
+      let s = `<ellipse cx="400" cy="445" rx="280" ry="16" fill="rgba(0,0,0,0.13)"/>`;
+      let sh;
+      if (uke) {
+        sh = `<ellipse cx="290" cy="250" rx="86" ry="92" fill="F"/><ellipse cx="372" cy="250" rx="60" ry="66" fill="F"/><rect x="400" y="226" width="190" height="48" rx="8" fill="F"/><rect x="570" y="214" width="76" height="72" rx="14" fill="F"/>`;
+      } else {
+        sh = `<ellipse cx="260" cy="252" rx="106" ry="114" fill="F"/><ellipse cx="378" cy="250" rx="76" ry="84" fill="F"/><rect x="420" y="222" width="290" height="56" rx="10" fill="F"/><rect x="690" y="208" width="92" height="84" rx="16" fill="F"/>`;
+      }
+      const cx = uke ? 430 : 470, sc = uke ? 1.3 : 0.95;
+      s += `<g transform="translate(400 262) rotate(-16) scale(${sc}) translate(${-cx} -250)">`;
+      s += sh.replace(/F/g, d).replace(/<ellipse/g, '<ellipse stroke="' + d + '" stroke-width="8"');
+      s += sh.replace(/F/g, c);
+      // 前袋
+      if (uke) {
+        s += `<rect x="250" y="214" width="110" height="64" rx="12" fill="${d}" opacity="0.88"/><line x1="258" y1="232" x2="352" y2="232" stroke="#ddd" stroke-width="3" stroke-dasharray="7 5"/>`;
+        s += `<path d="M330 172 Q392 118 440 184" fill="none" stroke="${d}" stroke-width="11" stroke-linecap="round"/>`;
+      } else {
+        s += `<rect x="204" y="210" width="150" height="84" rx="14" fill="${d}" opacity="0.88"/><line x1="214" y1="232" x2="344" y2="232" stroke="#ddd" stroke-width="3" stroke-dasharray="8 6"/>`;
+        s += `<circle cx="279" cy="266" r="9" fill="rgba(255,255,255,0.5)"/>`;
+        s += `<path d="M340 150 Q410 90 470 168" fill="none" stroke="${d}" stroke-width="13" stroke-linecap="round"/>`;
+        s += `<path d="M180 230 Q150 250 180 276" fill="none" stroke="#ddd" stroke-width="3" stroke-dasharray="7 5"/>`;
+      }
+      s += `</g>`;
+      return wrapSvg(s, a.bg || "gray");
+    }
+
+    function artStand(a) {
+      const c = a.c || "#e8742a";
+      let s = `<ellipse cx="400" cy="452" rx="230" ry="14" fill="rgba(0,0,0,0.13)"/>`;
+      // 腳架
+      s += `<g stroke="#2a2a2e" stroke-width="12" stroke-linecap="round" fill="none">`;
+      s += `<line x1="400" y1="250" x2="400" y2="190"/>`;
+      s += `<line x1="400" y1="250" x2="255" y2="438"/><line x1="400" y1="250" x2="545" y2="438"/><line x1="400" y1="250" x2="400" y2="448"/>`;
+      s += `</g>`;
+      s += `<g stroke="#111" stroke-width="16" stroke-linecap="round"><line x1="246" y1="446" x2="268" y2="446"/><line x1="532" y1="446" x2="554" y2="446"/><line x1="388" y1="452" x2="412" y2="452"/></g>`;
+      // 琴托
+      s += `<path d="M300 110 Q300 205 400 205 Q500 205 500 110" fill="none" stroke="#2a2a2e" stroke-width="12" stroke-linecap="round"/>`;
+      s += `<path d="M300 110 Q300 160 328 188" fill="none" stroke="${c}" stroke-width="22" stroke-linecap="round"/>`;
+      s += `<path d="M500 110 Q500 160 472 188" fill="none" stroke="${c}" stroke-width="22" stroke-linecap="round"/>`;
+      s += `<rect x="372" y="176" width="56" height="28" rx="10" fill="${c}"/>`;
+      s += `<circle cx="400" cy="250" r="10" fill="#555"/>`;
+      return wrapSvg(s, a.bg || "blue");
+    }
+
+    function artTuner(a) {
+      const c = a.c || "#1b1b1e";
+      let s = `<ellipse cx="400" cy="450" rx="240" ry="14" fill="rgba(0,0,0,0.13)"/>`;
+      s += `<rect x="410" y="330" width="150" height="110" rx="10" fill="#9a6a3a"/><rect x="420" y="340" width="130" height="14" fill="#2b1a0f"/>`;
+      s += `<rect x="385" y="270" width="46" height="90" rx="10" fill="${c}"/>`;
+      s += `<path d="M385 340 Q395 372 430 366 L430 346 Q410 350 405 336 Z" fill="${c}"/>`;
+      s += `<rect x="250" y="90" width="300" height="190" rx="28" fill="${c}"/>`;
+      s += `<rect x="275" y="112" width="250" height="120" rx="14" fill="#0e3b2c"/><rect x="278" y="115" width="244" height="114" rx="12" fill="#2f9e6e"/>`;
+      s += `<text x="400" y="200" text-anchor="middle" font-size="72" font-weight="800" fill="#eafff3" font-family="Arial, sans-serif">A</text>`;
+      for (let i = -5; i <= 5; i++) { const x = 400 + i * 20; s += `<line x1="${x}" y1="${i === 0 ? 124 : 130}" x2="${x}" y2="140" stroke="${i === 0 ? "#fff" : "#c6f3da"}" stroke-width="${i === 0 ? 4 : 2}"/>`; }
+      s += `<polygon points="400,150 393,170 407,170" fill="#fff" opacity="0.001"/>`;
+      s += `<circle cx="318" cy="255" r="8" fill="#555"/><circle cx="482" cy="255" r="8" fill="#555"/><rect x="380" y="248" width="40" height="12" rx="6" fill="#444"/>`;
+      return wrapSvg(s, a.bg || "green");
+    }
+
+    function artPicks(a) {
+      const cols = a.cols;
+      const tri = (x, y, rot, col, sc) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><path d="M0 -62 C58 -62 66 14 0 78 C-66 14 -58 -62 0 -62Z" fill="${col}" stroke="rgba(0,0,0,0.18)" stroke-width="2"/><path d="M-26 -36 C-12 -50 12 -50 26 -36" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="5" stroke-linecap="round"/></g>`;
+      let s = `<ellipse cx="400" cy="448" rx="260" ry="14" fill="rgba(0,0,0,0.1)"/>`;
+      const pos = [[210, 200, -20, 1.7], [400, 180, 8, 1.9], [590, 205, 24, 1.7], [300, 340, 14, 1.6], [500, 345, -14, 1.6]];
+      pos.forEach((p, i) => s += tri(p[0], p[1], p[2], cols[i % cols.length], p[3]));
+      return wrapSvg(s, a.bg || "rose");
+    }
+
+    function artStrap(a) {
+      const c = a.c || "#7b4a24";
+      let s = `<ellipse cx="400" cy="452" rx="260" ry="12" fill="rgba(0,0,0,0.1)"/>`;
+      const path = "M150 370 C300 470 470 110 650 160";
+      s += `<path d="${path}" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="64" stroke-linecap="round" transform="translate(0 6)"/>`;
+      s += `<path d="${path}" fill="none" stroke="${c}" stroke-width="58" stroke-linecap="round"/>`;
+      s += `<path d="${path}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="40" stroke-linecap="round"/>`;
+      s += `<path d="${path}" fill="none" stroke="#f1e2c0" stroke-width="2.5" stroke-dasharray="9 7" transform="translate(0 -22)"/>`;
+      s += `<path d="${path}" fill="none" stroke="#f1e2c0" stroke-width="2.5" stroke-dasharray="9 7" transform="translate(0 22)"/>`;
+      s += `<circle cx="150" cy="370" r="40" fill="${a.dk || "#3b2412"}"/><circle cx="150" cy="370" r="9" fill="#dcd4c6"/>`;
+      s += `<circle cx="650" cy="160" r="40" fill="${a.dk || "#3b2412"}"/><circle cx="650" cy="160" r="9" fill="#dcd4c6"/>`;
+      return wrapSvg(s, a.bg || "sand");
+    }
+
+    function artCable(a) {
+      const c = a.c || "#1f1f23";
+      let s = `<ellipse cx="400" cy="450" rx="270" ry="14" fill="rgba(0,0,0,0.1)"/>`;
+      s += `<g fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round">`;
+      s += `<ellipse cx="400" cy="255" rx="190" ry="118" transform="rotate(-8 400 255)"/>`;
+      s += `<ellipse cx="400" cy="255" rx="166" ry="98" transform="rotate(6 400 255)"/>`;
+      s += `<ellipse cx="400" cy="255" rx="142" ry="78" transform="rotate(-3 400 255)"/>`;
+      s += `</g>`;
+      s += `<path d="M232 292 L130 340" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+      s += `<path d="M566 218 L668 168" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+      const plug = (x, y, rot, L) => `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-70" y="-17" width="48" height="34" rx="6" fill="#222"/><rect x="-22" y="-8" width="50" height="16" rx="3" fill="#d8d8d4" stroke="#8d8d88" stroke-width="1.5"/>${L ? '<rect x="-70" y="-17" width="0" height="0"/>' : ""}<rect x="-2" y="-8" width="5" height="16" fill="#555"/><rect x="14" y="-8" width="5" height="16" fill="#555"/></g>`;
+      s += plug(110, 349, 200, false);
+      s += plug(690, 158, -25, false);
+      return wrapSvg(s, a.bg || "gray");
+    }
+
+    function artAmp(a) {
+      const c = a.c || "#1d1d20";
+      let s = `<ellipse cx="400" cy="450" rx="250" ry="14" fill="rgba(0,0,0,0.14)"/>`;
+      s += `<rect x="190" y="80" width="420" height="360" rx="18" fill="${c}"/>`;
+      s += `<rect x="204" y="94" width="392" height="72" rx="10" fill="#c9c6bd"/>`;
+      [0, 1, 2, 3, 4].forEach(i => { const x = 244 + i * 78; s += `<circle cx="${x}" cy="130" r="17" fill="#222" stroke="#999" stroke-width="2"/><line x1="${x}" y1="130" x2="${x + 7}" y2="119" stroke="#f5f5f0" stroke-width="3" stroke-linecap="round"/>`; });
+      s += `<circle cx="566" cy="130" r="7" fill="#ef4444"/>`;
+      s += `<rect x="212" y="188" width="376" height="236" rx="10" fill="${a.grill || "#8a7a55"}"/>`;
+      for (let i = 0; i < 30; i++) s += `<line x1="212" y1="${194 + i * 7.6}" x2="588" y2="${194 + i * 7.6}" stroke="rgba(0,0,0,0.25)" stroke-width="2"/>`;
+      for (let i = 0; i < 50; i++) s += `<line x1="${216 + i * 7.6}" y1="188" x2="${216 + i * 7.6}" y2="424" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>`;
+      s += `<text x="400" y="320" text-anchor="middle" font-size="40" font-weight="800" fill="rgba(255,255,255,0.85)" font-family="Arial, sans-serif">${a.w || "10W"}</text>`;
+      s += `<circle cx="214" cy="430" r="4" fill="#111"/><circle cx="586" cy="430" r="4" fill="#111"/>`;
+      return wrapSvg(s, a.bg || "dark");
+    }
+
+    function drawArt(a) {
+      switch (a.t) {
+        case "acoustic": return artGuitar(a, GUITAR_G);
+        case "uke": return artGuitar(a, UKE_G);
+        case "strat": case "lp": return artElectric(a);
+        case "capo": return artCapo(a);
+        case "strings": return artStrings(a);
+        case "bag": return artBag(a);
+        case "stand": return artStand(a);
+        case "tuner": return artTuner(a);
+        case "picks": return artPicks(a);
+        case "strap": return artStrap(a);
+        case "cable": return artCable(a);
+        case "amp": return artAmp(a);
+      }
+      return wrapSvg("", "warm");
+    }
+
+    const imgCache = {};
+    function productImg(p, sizeIdx) {
+      const idx = sizeIdx || 0;
+      const key = p.id + "_" + idx;
+      if (!imgCache[key]) {
+        const art = Object.assign({}, p.art, (p.sizes[idx] && p.sizes[idx].art) || {});
+        imgCache[key] = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(drawArt(art));
+      }
+      return imgCache[key];
+    }
+
+    /* =========================================================
+       商品資料
+       sizes[].stock = 初始庫存（0 = 已售完，會顯示在商品頁）
+       ========================================================= */
+    const NAT = { top: "#ebcf98", side: "#7a4a22", board: "#2b1a0f", neck: "#9a6a3a" };
+    const BLK = { top: "#36363c", side: "#141416", board: "#2b1a0f", neck: "#3a2a1a" };
+    const SUN = { top: "#f0b45a", top2: "#b2561a", side: "#4f230d", board: "#2b1a0f", neck: "#9a6a3a" };
+
+    const CATS = [
+      { key: "木吉他", title: "木吉他 Acoustic Guitar", sub: "從入門到單板，彈唱指彈都適合" },
+      { key: "電吉他", title: "電吉他 Electric Guitar", sub: "經典 ST 型與 LP 型，搖滾爵士都能駕馭" },
+      { key: "烏克麗麗", title: "烏克麗麗 Ukulele", sub: "輕巧好攜帶，零基礎也能快速上手" },
+      { key: "Capo 變調夾", title: "Capo 變調夾", sub: "一夾換調，彈唱必備小物" },
+      { key: "琴弦", title: "琴弦 Strings", sub: "木吉他、電吉他、烏克麗麗專用琴弦" },
+      { key: "琴袋與琴架", title: "琴袋與琴架", sub: "保護愛琴、安心攜帶與擺放" },
+      { key: "其他配件", title: "其他配件 Accessories", sub: "調音器、Pick、背帶、導線與練習音箱" }
+    ];
+
+    const products = [
+      /* ---------- 木吉他 ---------- */
+      { id: 1, name: "入門合板民謠吉他 41 吋", category: "木吉他", basePrice: 2680, sold: 412, hot: true,
+        desc: "雲杉合板面板，音色明亮、價格親民，初學者首選的第一把吉他。",
+        art: { t: "acoustic", ...NAT },
+        sizes: [
+          { label: "原木色", extra: 0, stock: 14 },
+          { label: "經典黑", extra: 0, stock: 6, art: BLK },
+          { label: "日落漸層", extra: 100, stock: 0, art: SUN }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "新手全配 Combo（琴袋 + Capo + 調音器 + Pick）", extra: 650 }] },
+      { id: 2, name: "雲杉面單板民謠吉他 D 桶", category: "木吉他", basePrice: 5800, sold: 268, hot: true,
+        desc: "西加雲杉單板面板，共鳴飽滿、低頻沉穩，適合彈唱與指彈。",
+        art: { t: "acoustic", top: "#efd49c", side: "#6b3a1b", board: "#2b1a0f", neck: "#9a6a3a" },
+        sizes: [
+          { label: "41 吋標準桶身", extra: 0, stock: 9 },
+          { label: "40 吋旅行桶身", extra: -200, stock: 3 }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "進階 Combo（加厚琴袋 + Capo + 調音器）", extra: 800 }] },
+      { id: 3, name: "桃花心木全單板吉他 OM 桶", category: "木吉他", basePrice: 7200, sold: 143,
+        desc: "溫暖細膩的中高頻表現，琴頸手感滑順，長時間練習也不易疲勞。",
+        art: { t: "acoustic", top: "#c9824a", top2: "#8e4a22", side: "#4a2410", board: "#24150b", neck: "#7a4a26" },
+        sizes: [
+          { label: "41 吋 OM 桶身", extra: 0, stock: 5 },
+          { label: "缺角 Cutaway（高把位好按）", extra: 500, stock: 2 }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "進階演出 Combo（硬殼琴盒 + 揹帶 + 備用弦）", extra: 1200 }] },
+      { id: 4, name: "旅行木吉他 36 吋", category: "木吉他", basePrice: 3200, sold: 97,
+        desc: "輕巧小琴身，露營、旅行、通勤都方便攜帶，音量依然足夠。",
+        art: { t: "acoustic", top: "#e6c88c", side: "#80502a", board: "#2b1a0f", neck: "#a8763f" },
+        sizes: [
+          { label: "36 吋旅行款", extra: 0, stock: 8 },
+          { label: "34 吋兒童款", extra: -200, stock: 4 }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "附加厚琴袋", extra: 450 }] },
+      { id: 5, name: "電箱木吉他 EQ 拾音款", category: "木吉他", basePrice: 8900, sold: 61,
+        desc: "內建拾音器與等化器，可直接接音箱或混音器，舞台演出首選。",
+        art: { t: "acoustic", ...SUN },
+        sizes: [
+          { label: "41 吋缺角 EQ 款", extra: 0, stock: 4 },
+          { label: "12 弦電箱款", extra: 800, stock: 1 }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "演出 Combo（導線 + 硬殼琴盒）", extra: 1500 }] },
+
+      /* ---------- 電吉他 ---------- */
+      { id: 6, name: "ST 型電吉他（三單線圈）", category: "電吉他", basePrice: 6800, sold: 305, hot: true,
+        desc: "經典雙切角琴身與三顆單線圈拾音器，清脆明亮，百搭各種曲風。",
+        art: { t: "strat", body: "#ee8a2e", body2: "#b8530f", pg: "#f4efe0", neck: "#d9b27a", board: "#5b3a22" },
+        sizes: [
+          { label: "日落橘", extra: 0, stock: 7 },
+          { label: "經典黑", extra: 0, stock: 5, art: { body: "#2c2c31", body2: "#0e0e11", pg: "#ffffff" } },
+          { label: "珍珠白", extra: 100, stock: 2, art: { body: "#f6f3ea", body2: "#cdc6b2", pg: "#1a1a1a" } },
+          { label: "湖水藍", extra: 100, stock: 0, art: { body: "#43aacb", body2: "#1b6c8a", pg: "#f4efe0" } }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "練習 Combo（10W 音箱 + 導線 + Pick）", extra: 2400 }] },
+      { id: 7, name: "LP 型電吉他（雙雙拾音）", category: "電吉他", basePrice: 9800, sold: 118,
+        desc: "厚實渾圓的琴身搭配雙 Humbucker 拾音器，音色飽滿、延音悠長。",
+        art: { t: "lp", body: "#b3182f", body2: "#5a0a15", neck: "#c9a26a", board: "#3a2414", bind: "#f3e6c4" },
+        sizes: [
+          { label: "櫻桃紅", extra: 0, stock: 3 },
+          { label: "金色漸層", extra: 200, stock: 6, art: { body: "#edc455", body2: "#98650f" } },
+          { label: "經典黑", extra: 0, stock: 1, art: { body: "#2a2a2e", body2: "#0b0b0d" } }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "演出 Combo（硬殼琴盒 + 揹帶 + 導線）", extra: 1800 }] },
+      { id: 8, name: "入門電吉他 ST 型", category: "電吉他", basePrice: 4200, sold: 301, hot: true,
+        desc: "輕量琴身、好上手的入門款，價格實惠，讓你輕鬆開始搖滾夢。",
+        art: { t: "strat", body: "#2c2c31", body2: "#0e0e11", pg: "#ffffff", neck: "#d9b27a", board: "#5b3a22" },
+        sizes: [
+          { label: "經典黑", extra: 0, stock: 12 },
+          { label: "熱情紅", extra: 0, stock: 9, art: { body: "#d6262f", body2: "#7d0f16", pg: "#f4efe0" } }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "新手 Combo（10W 音箱 + 導線 + 背帶）", extra: 2100 }] },
+      { id: 9, name: "入門電吉他 LP 型", category: "電吉他", basePrice: 5500, sold: 86,
+        desc: "渾厚溫暖的 LP 外型入門款，適合練習搖滾與藍調。",
+        art: { t: "lp", body: "#d1893a", body2: "#6a3512", neck: "#c9a26a", board: "#3a2414", bind: "#f3e6c4" },
+        sizes: [
+          { label: "棕色漸層", extra: 0, stock: 8 },
+          { label: "經典黑", extra: 0, stock: 4, art: { body: "#2a2a2e", body2: "#0b0b0d" } }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "新手 Combo（10W 音箱 + 導線）", extra: 2200 }] },
+
+      /* ---------- 烏克麗麗 ---------- */
+      { id: 10, name: "夏威夷相思木烏克麗麗", category: "烏克麗麗", basePrice: 2300, sold: 356, hot: true,
+        desc: "音色明亮輕快，體積小巧好攜帶，零基礎也能快速上手彈奏。",
+        art: { t: "uke", top: "#d79a52", top2: "#a8672a", side: "#6b3e16", board: "#2b1a0f", neck: "#9a6a3a" },
+        sizes: [
+          { label: "21 吋 Soprano", extra: 0, stock: 12 },
+          { label: "23 吋 Concert", extra: 250, stock: 7 },
+          { label: "26 吋 Tenor", extra: 500, stock: 0 }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "隨行 Combo（琴袋 + 夾式調音器 + Pick）", extra: 350 }] },
+      { id: 11, name: "桃花心木全單板烏克麗麗", category: "烏克麗麗", basePrice: 4600, sold: 74,
+        desc: "全單板桃花心木，音色溫潤厚實，越彈越好聽。",
+        art: { t: "uke", top: "#b8703c", top2: "#7e4220", side: "#43200f", board: "#24150b", neck: "#7a4a26" },
+        sizes: [
+          { label: "23 吋 Concert", extra: 0, stock: 5 },
+          { label: "26 吋 Tenor", extra: 400, stock: 2 }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "附硬殼琴盒", extra: 700 }] },
+      { id: 12, name: "彩色入門烏克麗麗 21 吋", category: "烏克麗麗", basePrice: 1280, sold: 389, hot: true,
+        desc: "繽紛烤漆，價格親民，送禮自用兩相宜，是最受歡迎的入門款。",
+        art: { t: "uke", top: "#f08fb0", side: "#c0507a", board: "#2b1a0f", neck: "#d9b27a" },
+        sizes: [
+          { label: "粉紅", extra: 0, stock: 15 },
+          { label: "天空藍", extra: 0, stock: 9, art: { top: "#7ec3ea", side: "#3a86b6" } },
+          { label: "薄荷綠", extra: 0, stock: 3, art: { top: "#8fd9b5", side: "#3c9a73" } },
+          { label: "檸檬黃", extra: 0, stock: 0, art: { top: "#f6d94a", side: "#bd9a10" } }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "入門 Combo（琴袋 + 調音器）", extra: 280 }] },
+      { id: 13, name: "電箱烏克麗麗 EQ 款", category: "烏克麗麗", basePrice: 3900, sold: 39,
+        desc: "內建拾音系統，可接音箱演出，街頭表演與舞台都適用。",
+        art: { t: "uke", top: "#e3b873", top2: "#b8803a", side: "#5e3416", board: "#2b1a0f", neck: "#9a6a3a" },
+        sizes: [
+          { label: "23 吋 Concert EQ", extra: 0, stock: 4 },
+          { label: "26 吋 Tenor EQ", extra: 300, stock: 2 }
+        ],
+        bundles: [{ label: "單琴主機", extra: 0 }, { label: "附導線", extra: 300 }] },
+
+      /* ---------- Capo ---------- */
+      { id: 14, name: "鋁合金快夾 Capo（木吉他 / 電吉他）", category: "Capo 變調夾", basePrice: 390, sold: 233, hot: true,
+        desc: "彈簧力道均勻不跑音，單手即可快速夾放，輕量鋁合金材質。",
+        art: { t: "capo", c: "#222", neck: "#9a6a3a" },
+        sizes: [
+          { label: "曜石黑", extra: 0, stock: 20 },
+          { label: "香檳金", extra: 30, stock: 6, art: { c: "#d4b06a" } },
+          { label: "玫瑰金", extra: 30, stock: 2, art: { c: "#d98a8a" } },
+          { label: "銀色", extra: 0, stock: 0, art: { c: "#c9ccd1" } }
+        ] },
+      { id: 15, name: "弧形指板專用 Capo", category: "Capo 變調夾", basePrice: 520, sold: 52,
+        desc: "貼合電吉他弧形指板，夾持穩固、不易按壞音準。",
+        art: { t: "capo", c: "#3a3a40", neck: "#d9b27a", bg: "gray" },
+        sizes: [
+          { label: "霧黑", extra: 0, stock: 10 },
+          { label: "銀色", extra: 0, stock: 4, art: { c: "#c9ccd1" } }
+        ] },
+      { id: 16, name: "烏克麗麗專用迷你 Capo", category: "Capo 變調夾", basePrice: 260, sold: 71,
+        desc: "輕巧迷你，專為烏克麗麗窄指板設計，不會影響手感。",
+        art: { t: "capo", c: "#2f6f9f", neck: "#b8803a", bg: "blue" },
+        sizes: [
+          { label: "海洋藍", extra: 0, stock: 14 },
+          { label: "活力橘", extra: 0, stock: 5, art: { c: "#e8742a" } }
+        ] },
+
+      /* ---------- 琴弦 ---------- */
+      { id: 17, name: "磷青銅木吉他弦", category: "琴弦", basePrice: 420, sold: 198,
+        desc: "磷青銅材質，音色溫暖明亮，防鏽塗層延長使用壽命。",
+        art: { t: "strings", pack: "#8a5a22", coil: "#e2b657", brand: "ACOUSTIC", label: "磷青銅木吉他弦", sub: "Phosphor Bronze", bg: "warm" },
+        sizes: [
+          { label: "010-047 特輕", extra: 0, stock: 15, art: { sub: "010-047 特輕" } },
+          { label: "011-052 輕", extra: 0, stock: 9, art: { sub: "011-052 輕" } },
+          { label: "012-053 中", extra: 0, stock: 3, art: { sub: "012-053 中" } }
+        ] },
+      { id: 18, name: "鍍鎳電吉他弦", category: "琴弦", basePrice: 380, sold: 124,
+        desc: "鍍鎳鋼芯琴弦，音色清脆、回應快速，適合各種電吉他曲風。",
+        art: { t: "strings", pack: "#24467a", coil: "#d6d9de", brand: "ELECTRIC", label: "鍍鎳電吉他弦", sub: "Nickel Plated", bg: "blue" },
+        sizes: [
+          { label: "009-042 特輕", extra: 0, stock: 14, art: { sub: "009-042 特輕" } },
+          { label: "010-046 標準", extra: 0, stock: 8, art: { sub: "010-046 標準" } }
+        ] },
+      { id: 19, name: "烏克麗麗尼龍弦", category: "琴弦", basePrice: 250, sold: 88,
+        desc: "柔軟尼龍材質，音色圓潤，手感舒適不傷指。",
+        art: { t: "strings", pack: "#2f7a5a", coil: "#f3f0e6", brand: "UKULELE", label: "烏克麗麗尼龍弦", sub: "Nylon Strings", bg: "green" },
+        sizes: [
+          { label: "Soprano / Concert 通用", extra: 0, stock: 16 },
+          { label: "Tenor 專用", extra: 0, stock: 7 }
+        ] },
+      { id: 20, name: "磷青銅木吉他弦 3 入囤貨組", category: "琴弦", basePrice: 1050, sold: 66,
+        desc: "一次買齊三套，換弦不用愁，比單買更划算。",
+        art: { t: "strings", pack: "#6b4216", coil: "#e2b657", brand: "ACOUSTIC x3", label: "木吉他弦 3 入組", sub: "Phosphor Bronze ×3", bg: "sand" },
+        sizes: [
+          { label: "011-052 輕 ×3", extra: 0, stock: 6 },
+          { label: "010-047 特輕 ×3", extra: 0, stock: 0 }
+        ] },
+
+      /* ---------- 琴袋與琴架 ---------- */
+      { id: 21, name: "加厚防撞木吉他琴袋", category: "琴袋與琴架", basePrice: 890, sold: 175,
+        desc: "20mm 高密度泡棉內襯與雙肩背帶設計，前袋可收納樂譜與配件。",
+        art: { t: "bag", kind: "guitar", c: "#3b3f48", dark: "#15171b" },
+        sizes: [
+          { label: "41 吋木吉他適用", extra: 0, stock: 12 },
+          { label: "36 / 38 吋旅行琴適用", extra: -90, stock: 5 }
+        ] },
+      { id: 22, name: "電吉他專用琴袋", category: "琴袋與琴架", basePrice: 990, sold: 92,
+        desc: "針對電吉他琴身設計，加厚防震，雙肩可背，外出演出更安心。",
+        art: { t: "bag", kind: "guitar", c: "#2e4a3a", dark: "#101b15" },
+        sizes: [
+          { label: "經典黑", extra: 0, stock: 10, art: { c: "#2a2a2e", dark: "#0c0c0e" } },
+          { label: "軍綠", extra: 0, stock: 3 }
+        ] },
+      { id: 23, name: "烏克麗麗防潑水琴袋", category: "琴袋與琴架", basePrice: 420, sold: 109,
+        desc: "防潑水布料搭配泡棉內襯，輕巧好背，保護小琴不受碰撞。",
+        art: { t: "bag", kind: "uke", c: "#c25a78", dark: "#4a1c2c", bg: "rose" },
+        sizes: [
+          { label: "21 吋 Soprano 適用", extra: 0, stock: 14 },
+          { label: "23 吋 Concert 適用", extra: 50, stock: 8 },
+          { label: "26 吋 Tenor 適用", extra: 100, stock: 0 }
+        ] },
+      { id: 24, name: "折疊吉他落地架", category: "琴袋與琴架", basePrice: 680, sold: 144,
+        desc: "接觸面包覆柔軟泡棉保護琴身烤漆，底部防滑設計，居家練琴必備。",
+        art: { t: "stand", c: "#e8742a" },
+        sizes: [
+          { label: "木吉他 / 電吉他通用款", extra: 0, stock: 25 },
+          { label: "加高加固款", extra: 120, stock: 4, art: { c: "#2f8f6a" } }
+        ] },
+
+      /* ---------- 其他配件 ---------- */
+      { id: 25, name: "夾式吉他調音器", category: "其他配件", basePrice: 320, sold: 221,
+        desc: "高靈敏度夾式調音器，彩色大螢幕，吉他、貝斯、烏克麗麗皆適用。",
+        art: { t: "tuner", c: "#1b1b1e" },
+        sizes: [
+          { label: "經典黑", extra: 0, stock: 30 },
+          { label: "珍珠白", extra: 0, stock: 11, art: { c: "#e9e7e1" } },
+          { label: "櫻花粉", extra: 0, stock: 2, art: { c: "#ef9ab5" } }
+        ] },
+      { id: 26, name: "吉他 Pick 彈片組（12 入）", category: "其他配件", basePrice: 120, sold: 267,
+        desc: "多色混搭 12 片裝，一次試遍不同厚度，找到最適合你的手感。",
+        art: { t: "picks", cols: ["#e8742a", "#2f8f6a", "#2f6f9f", "#d6262f", "#f2c230"] },
+        sizes: [
+          { label: "0.46mm 薄", extra: 0, stock: 40 },
+          { label: "0.71mm 中", extra: 0, stock: 22 },
+          { label: "1.00mm 厚", extra: 0, stock: 0 }
+        ] },
+      { id: 27, name: "皮革吉他背帶", category: "其他配件", basePrice: 480, sold: 83,
+        desc: "柔軟仿皮材質，加寬肩墊減輕壓力，適用木吉他與電吉他。",
+        art: { t: "strap", c: "#7b4a24", dk: "#3b2412" },
+        sizes: [
+          { label: "經典棕", extra: 0, stock: 9 },
+          { label: "沉穩黑", extra: 0, stock: 5, art: { c: "#2b2b2e", dk: "#111" } },
+          { label: "酒紅", extra: 0, stock: 1, art: { c: "#7a1f2e", dk: "#3a0d15" } }
+        ] },
+      { id: 28, name: "吉他導線 3 米", category: "其他配件", basePrice: 350, sold: 77,
+        desc: "高屏蔽低雜訊導線，耐拉扯接頭，連接電吉他與音箱必備。",
+        art: { t: "cable", c: "#1f1f23" },
+        sizes: [
+          { label: "直頭 - 直頭", extra: 0, stock: 15 },
+          { label: "直頭 - L 型頭", extra: 50, stock: 4 }
+        ] },
+      { id: 29, name: "練習用電吉他音箱", category: "其他配件", basePrice: 1980, sold: 194, hot: true,
+        desc: "體積小、音色乾淨，內建破音效果與耳機孔，居家練習不擾鄰。",
+        art: { t: "amp", c: "#1d1d20", w: "10W" },
+        sizes: [
+          { label: "10W 入門款", extra: 0, stock: 6, art: { w: "10W" } },
+          { label: "20W 含破音", extra: 1000, stock: 3, art: { w: "20W", c: "#3b2a1a", grill: "#c9b98e" } }
+        ] }
+    ];
+    products.forEach(p => { if (!p.bundles) p.bundles = [{ label: "單品", extra: 0 }]; });
+    const pById = id => products.find(p => p.id === id);
+
+    /* =========================================================
+       庫存系統
+       ========================================================= */
+    function initialStock() {
+      const o = {};
+      products.forEach(p => p.sizes.forEach((s, i) => { o[p.id + "_" + i] = s.stock; }));
+      return o;
+    }
+    let stockState = lsGet(KEYS.stock, null);
+    (function ensureStock() {
+      const init = initialStock();
+      if (!stockState) stockState = init;
+      Object.keys(init).forEach(k => { if (typeof stockState[k] !== "number") stockState[k] = init[k]; });
+      lsSet(KEYS.stock, stockState);
+    })();
+    function getStock(pid, idx) { return stockState[pid + "_" + idx] || 0; }
+    function saveStock() { lsSet(KEYS.stock, stockState); }
+    function cartQtyFor(pid, idx) { return cart.filter(i => i.pid === pid && i.sizeIdx === idx).reduce((a, b) => a + b.qty, 0); }
+    function remaining(pid, idx) { return Math.max(0, getStock(pid, idx) - cartQtyFor(pid, idx)); }
+    function totalStock(p) { return p.sizes.reduce((a, s, i) => a + getStock(p.id, i), 0); }
+
+    /* =========================================================
+       狀態
+       ========================================================= */
+    let currentCategory = "ALL";
+    let activeProduct = null, selectedSizeIndex = 0, selectedBundleIndex = 0, modalQty = 1;
+    let currentUser = null;
+    let cart = ssGet(KEYS.cart, []);
+    let appliedVoucher = null, couponMessage = "", couponIsError = false;
+    let pendingVerification = null;
+    let isAdmin = ssGet("ss_admin", false);
+    let adminTab = "fb";
+
+    function getAccounts() { return lsGet(KEYS.accounts, {}); }
+    function saveAccounts(o) { lsSet(KEYS.accounts, o); }
+    function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+    function saveCart() { ssSet(KEYS.cart, cart); }
+
+    /* =========================================================
+       會員：註冊 / 登入（Email 驗證碼為本機示範）
+       ========================================================= */
+    function openAuthModal(tab = "register") { switchAuthTab(tab); document.getElementById("authModal").classList.add("show"); }
+    function switchAuthTab(tab) {
+      const isReg = tab === "register";
+      document.getElementById("tabRegister").classList.toggle("active", isReg);
+      document.getElementById("tabLogin").classList.toggle("active", !isReg);
+      document.getElementById("registerPanel").style.display = isReg ? "block" : "none";
+      document.getElementById("loginPanel").style.display = isReg ? "none" : "block";
+      document.getElementById("authModalTitle").textContent = isReg ? "會員註冊與 Email 驗證" : "會員帳號登入";
+      document.getElementById("regFeedback").textContent = "";
+      document.getElementById("loginFeedback").textContent = "";
+    }
+    function fbMsg(id, ok, msg) { const el = document.getElementById(id); el.style.color = ok ? "var(--success)" : "var(--danger)"; el.textContent = msg; }
+
+    function sendEmailVerificationCode() {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const password = document.getElementById("regPassword").value;
+      if (!name) return fbMsg("regFeedback", false, "請先填寫會員姓名或暱稱。");
+      if (!isValidEmail(email)) return fbMsg("regFeedback", false, "請輸入有效的 Email 格式（例如 example@gmail.com）。");
+      if (password.length < 6) return fbMsg("regFeedback", false, "密碼長度至少需要 6 個字元。");
+      if (getAccounts()[email]) return fbMsg("regFeedback", false, "此 Email 已經註冊過，請切換至「已有帳號登入」。");
+
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      pendingVerification = { name, email, password, code, expiresAt: Date.now() + 5 * 60 * 1000 };
+      document.getElementById("otpSection").style.display = "block";
+      document.getElementById("otpHintText").innerHTML =
+        `已向 <strong>${esc(email)}</strong> 發送驗證碼（5 分鐘內有效）。<br /><span style="color: var(--accent-dark);">[本機 Demo 驗證碼：<strong>${code}</strong>]</span>`;
+      fbMsg("regFeedback", true, `驗證碼已發送至 ${email}，請輸入 6 位數驗證碼完成註冊。`);
+    }
+
+    function verifyAndCreateAccount() {
+      const input = document.getElementById("regOtpInput").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      if (!pendingVerification || pendingVerification.email !== email) return fbMsg("regFeedback", false, "請先點擊「發送驗證碼」並填寫正確的 Email。");
+      if (Date.now() > pendingVerification.expiresAt) return fbMsg("regFeedback", false, "驗證碼已過期，請重新發送。");
+      if (input !== pendingVerification.code) return fbMsg("regFeedback", false, "驗證碼錯誤，請重新確認。");
+
+      const accounts = getAccounts();
+      accounts[email] = {
+        name: pendingVerification.name, email, password: pendingVerification.password, emailVerified: true,
+        vouchers: [{ code: "WELCOME100", amount: 100, label: "首次登入見面禮", used: false }]
+      };
+      saveAccounts(accounts);
+      pendingVerification = null;
+      activateUser(accounts[email], true);
+      closeModal("authModal");
+    }
+
+    function loginWithRegisteredAccount() {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      if (!isValidEmail(email) || !password) return fbMsg("loginFeedback", false, "請輸入已註冊的 Email 與密碼。");
+      const acc = getAccounts()[email];
+      if (!acc || acc.password !== password) return fbMsg("loginFeedback", false, "Email 或密碼不正確；若尚未註冊請先完成 Email 驗證註冊。");
+      activateUser(acc, false);
+      closeModal("authModal");
+    }
+
+    function activateUser(acc, isNew) {
+      currentUser = acc;
+      ssSet(KEYS.session, acc.email);
+      if (isNew) {
+        appliedVoucher = { code: "WELCOME100", amount: 100 };
+        couponIsError = false;
+        couponMessage = "🎉 首次登入成功！已自動贈送 NT$ 100 折價券 (WELCOME100)";
+        alert(`🎉 歡迎 ${acc.name}（${acc.email}）首次登入！\n系統已自動發放 NT$ 100 折價券（代碼：WELCOME100），結帳時可直接抵用！`);
+      } else {
+        couponMessage = ""; couponIsError = false;
+        toast(`歡迎回來，${acc.name}！`);
+      }
+      renderAuthState(); renderCatalogAll(); renderCart();
+      if (activeProduct) renderModalAll();
+    }
+
+    function logoutUser() {
+      currentUser = null; appliedVoucher = null; couponMessage = "";
+      ssSet(KEYS.session, null);
+      renderAuthState(); renderCart();
+      if (activeProduct) renderModalAll();
+    }
+
+    function refreshUser() { // 從儲存庫重新讀取目前使用者（票券狀態變動後）
+      if (currentUser) currentUser = getAccounts()[currentUser.email] || currentUser;
+    }
+    function unusedVouchers() {
+      refreshUser();
+      return currentUser ? (currentUser.vouchers || []).filter(v => !v.used) : [];
+    }
+
+    function renderAuthState() {
+      const h = document.getElementById("headerAuthArea");
+      const notice = document.getElementById("guestNotice");
+      const promoBtn = document.getElementById("heroPromoBtn");
+      const qty = cart.reduce((a, i) => a + i.qty, 0);
+      const adminBtn = isAdmin ? `<button class="auth-btn" style="border-color:var(--accent);color:var(--accent-dark);" onclick="openAdmin()">🛠 店長後台</button>` : "";
+      const cartBtn = `<button class="cart-btn" onclick="openCart()"><span>購物車</span><span class="cart-count">${qty}</span></button>`;
+
+      if (currentUser) {
+        const hasWelcome = unusedVouchers().some(v => v.code === "WELCOME100");
+        h.innerHTML = `${adminBtn}<span class="user-chip">✉️ ${esc(currentUser.name)}</span>
+          <button class="auth-btn" onclick="openOrders()">我的訂單</button>
+          <button class="logout-btn" onclick="logoutUser()">登出</button>${cartBtn}`;
+        notice.className = "guest-notice logged-in";
+        notice.innerHTML = `<div>✅ 已以已驗證信箱 <strong>${esc(currentUser.email)}</strong> 登入，可正常加入購物車並結帳${hasWelcome ? "（您有一張 <strong>NT$ 100</strong> 新人折價券 <code>WELCOME100</code> 可使用）" : ""}。</div>
+          <button class="btn-view" onclick="openCart()">查看購物車</button>`;
+        promoBtn.textContent = hasWelcome ? "已領取 NT$ 100 折價券（前往購物車）" : "前往購物車";
+        promoBtn.onclick = openCart;
+      } else {
+        h.innerHTML = `${adminBtn}<button class="auth-btn" onclick="openAuthModal('register')">註冊 / 登入</button>${cartBtn}`;
+        notice.className = "guest-notice";
+        notice.innerHTML = `<div>🔒 <strong>訪客瀏覽模式：</strong>目前僅可瀏覽商品資訊，<strong>完成 Email 驗證並登入後才可購買</strong>，首次登入直接送 <strong>NT$ 100</strong> 折價券！</div>
+          <button class="btn-view" onclick="openAuthModal('register')">立即驗證註冊</button>`;
+        promoBtn.textContent = "立即註冊 / 登入領 NT$ 100";
+        promoBtn.onclick = () => openAuthModal("register");
+      }
+    }
+
+    /* =========================================================
+       商品列表
+       ========================================================= */
+    function cardHtml(p, rank) {
+      const total = totalStock(p);
+      const sold = total === 0;
+      const low = !sold && total <= 5;
+      const minP = p.basePrice + Math.min(...p.sizes.map(s => s.extra));
+      return `<article class="card ${sold ? "soldout" : ""}">
+        <div class="card-img-wrap">
+          <img src="${productImg(p, 0)}" alt="${esc(p.name)}" />
+          <span class="cat-tag">${esc(p.category)}</span>
+          ${rank ? `<span class="rank-badge">🔥 熱銷 No.${rank}</span>` : ""}
+          ${sold ? `<div class="soldout-mask">已售完</div>` : ""}
+          ${low ? `<span class="low-badge">⚠ 僅剩 ${total} 件</span>` : ""}
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${esc(p.name)}</h3>
+          <p class="card-desc">${esc(p.desc)}</p>
+          ${p.sold ? `<div class="sold-count">已售出 ${p.sold} 件</div>` : ""}
+          <div class="card-footer">
+            <span class="price">${formatNTD(minP)} 起</span>
+            <button class="btn-view" onclick="openProductModal(${p.id})">查看詳情</button>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderFilterBar() {
+      const items = [{ key: "ALL", label: "全部商品" }, ...CATS.map(c => ({ key: c.key, label: c.key }))];
+      document.getElementById("filterBar").innerHTML = items.map(i =>
+        `<button class="filter-btn ${currentCategory === i.key ? "active" : ""}" onclick="selectCategory('${i.key}')">${i.label}</button>`).join("");
+    }
+
+    function renderHot() {
+      const hot = products.filter(p => p.hot).sort((a, b) => b.sold - a.sold).slice(0, 6);
+      document.getElementById("hotGrid").innerHTML = hot.map((p, i) => cardHtml(p, i + 1)).join("");
+    }
+
+    function renderCatalog() {
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+      document.getElementById("hotSection").style.display = (currentCategory === "ALL" && !kw) ? "" : "none";
+      let html = "";
+      CATS.forEach(c => {
+        if (currentCategory !== "ALL" && currentCategory !== c.key) return;
+        const list = products.filter(p => p.category === c.key && (!kw || p.name.toLowerCase().includes(kw) || p.desc.toLowerCase().includes(kw) || p.category.toLowerCase().includes(kw)));
+        if (!list.length) return;
+        html += `<section class="cat-section" id="cat-${esc(c.key)}">
+          <div class="section-head" style="margin-top:6px;"><h2 class="section-title">${c.title}<span class="section-sub">${c.sub}</span></h2></div>
+          <div class="grid">${list.map(p => cardHtml(p)).join("")}</div></section>`;
+      });
+      document.getElementById("catalog").innerHTML = html || `<div class="empty-msg">找不到符合的商品，請嘗試其他關鍵字。</div>`;
+    }
+    function renderCatalogAll() { renderHot(); renderCatalog(); renderFilterBar(); }
+
+    function selectCategory(key) {
+      currentCategory = key;
+      renderFilterBar(); renderCatalog();
+      document.getElementById("catalogTop").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function resetFilters() {
+      currentCategory = "ALL";
+      document.getElementById("searchInput").value = "";
+      renderCatalogAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================
+       商品詳情
+       ========================================================= */
+    function openProductModal(id) {
+      activeProduct = pById(id);
+      selectedBundleIndex = 0; modalQty = 1;
+      const first = activeProduct.sizes.findIndex((s, i) => remaining(id, i) > 0);
+      selectedSizeIndex = first >= 0 ? first : 0;
+      document.getElementById("modalTitle").textContent = activeProduct.name;
+      document.getElementById("modalDesc").textContent = activeProduct.desc;
+      renderModalAll();
+      document.getElementById("productModal").classList.add("show");
+    }
+
+    function renderModalAll() {
+      const p = activeProduct; if (!p) return;
+      document.getElementById("modalImg").src = productImg(p, selectedSizeIndex);
+      document.getElementById("modalImg").alt = p.name;
+
+      document.getElementById("sizeOptions").innerHTML = p.sizes.map((s, idx) => {
+        const rem = remaining(p.id, idx);
+        const extra = s.extra > 0 ? ` (+${formatNTD(s.extra)})` : s.extra < 0 ? ` (-${formatNTD(-s.extra)})` : "";
+        const tag = rem === 0 ? ` <small>（售完）</small>` : rem <= 3 ? ` <small>（僅剩 ${rem}）</small>` : "";
+        return `<button class="opt-pill ${idx === selectedSizeIndex ? "active" : ""} ${rem === 0 ? "disabled" : ""}" onclick="pickSize(${idx})">${esc(s.label)}${extra}${tag}</button>`;
+      }).join("");
+
+      const rem = remaining(p.id, selectedSizeIndex);
+      const line = document.getElementById("stockLine");
+      if (rem === 0) { line.className = "stock-line stock-out"; line.textContent = getStock(p.id, selectedSizeIndex) === 0 ? "❌ 此款式已售完" : "此款式的剩餘數量都已在您的購物車中"; }
+      else if (rem <= 5) { line.className = "stock-line stock-low"; line.textContent = `🔥 熱賣中！此款式僅剩 ${rem} 件，欲購從速！`; }
+      else { line.className = "stock-line stock-ok"; line.textContent = `✅ 現貨供應，目前尚餘 ${rem} 件`; }
+
+      const showBundle = p.bundles.length > 1;
+      document.getElementById("bundleGroup").style.display = showBundle ? "" : "none";
+      document.getElementById("bundleOptions").innerHTML = p.bundles.map((b, idx) => {
+        const extra = b.extra > 0 ? ` (+${formatNTD(b.extra)})` : "";
+        return `<button class="opt-pill ${idx === selectedBundleIndex ? "active" : ""}" onclick="pickBundle(${idx})">${esc(b.label)}${extra}</button>`;
+      }).join("");
+
+      if (modalQty > rem) modalQty = Math.max(1, rem);
+      document.getElementById("modalQtyText").textContent = modalQty;
+      document.getElementById("modalPrice").textContent = formatNTD(getConfiguredPrice() * modalQty);
+      renderModalAction(rem);
+    }
+
+    function renderModalAction(rem) {
+      const wrap = document.getElementById("modalActionWrap");
+      if (!currentUser) wrap.innerHTML = `<button class="btn-locked" onclick="promptAuthFromProduct()">🔒 請先完成 Email 驗證並登入才能購買</button>`;
+      else if (rem === 0) wrap.innerHTML = `<button class="btn-primary-action" disabled>無法加入（無庫存）</button>`;
+      else wrap.innerHTML = `<button class="btn-primary-action" onclick="addConfiguredToCart()">加入購物車</button>`;
+    }
+    function promptAuthFromProduct() { closeModal("productModal"); openAuthModal("register"); }
+    function pickSize(i) { if (remaining(activeProduct.id, i) === 0) { toast("此款式目前無庫存"); return; } selectedSizeIndex = i; modalQty = 1; renderModalAll(); }
+    function pickBundle(i) { selectedBundleIndex = i; renderModalAll(); }
+    function changeModalQty(d) {
+      const rem = remaining(activeProduct.id, selectedSizeIndex);
+      const n = modalQty + d;
+      if (n < 1) return;
+      if (n > rem) { toast(`庫存只剩 ${rem} 件，無法再增加`); return; }
+      modalQty = n; renderModalAll();
+    }
+    function getConfiguredPrice() {
+      const p = activeProduct;
+      return p.basePrice + p.sizes[selectedSizeIndex].extra + p.bundles[selectedBundleIndex].extra;
+    }
+
+    function addConfiguredToCart() {
+      if (!currentUser) return openAuthModal("register");
+      const p = activeProduct;
+      const rem = remaining(p.id, selectedSizeIndex);
+      if (rem < modalQty) { toast("很抱歉，庫存不足！"); renderModalAll(); return; }
+      const key = `${p.id}_${selectedSizeIndex}_${selectedBundleIndex}`;
+      const found = cart.find(i => i.key === key);
+      if (found) found.qty += modalQty;
+      else cart.push({ key, pid: p.id, sizeIdx: selectedSizeIndex, bundleIdx: selectedBundleIndex, unitPrice: getConfiguredPrice(), qty: modalQty });
+      saveCart();
+      closeModal("productModal");
+      renderAuthState(); renderCatalogAll(); renderCart(); openCart();
+    }
+
+    /* =========================================================
+       購物車
+       ========================================================= */
+    function openCart() { renderCart(); document.getElementById("cartDrawer").classList.add("show"); }
+    function closeCart() { document.getElementById("cartDrawer").classList.remove("show"); }
+    function closeDrawerBackdrop(e) { if (e.target.id === "cartDrawer") closeCart(); }
+
+    function changeQty(idx, d) {
+      const it = cart[idx];
+      if (d > 0 && remaining(it.pid, it.sizeIdx) < 1) { toast("已達庫存上限，無法再增加"); return; }
+      it.qty += d;
+      if (it.qty <= 0) cart.splice(idx, 1);
+      saveCart(); renderAuthState(); renderCart(); renderCatalogAll();
+    }
+    function removeItem(idx) { cart.splice(idx, 1); saveCart(); renderAuthState(); renderCart(); renderCatalogAll(); }
+
+    function cartSubtotal() { return cart.reduce((a, i) => a + i.unitPrice * i.qty, 0); }
+
+    function voucherDiscount(subtotal) {
+      if (!appliedVoucher || subtotal <= 0) return 0;
+      if (appliedVoucher.code === "MUSIC50" && subtotal < 1500) return 0;
+      if (appliedVoucher.code === "WELCOME100" && !unusedVouchers().some(v => v.code === "WELCOME100")) return 0;
+      return Math.min(appliedVoucher.amount, subtotal);
+    }
+
+    function applyCouponCode(input) {
+      const code = (input || document.getElementById("couponInput")?.value || "").trim().toUpperCase();
+      if (!currentUser) { couponIsError = true; couponMessage = "請先登入會員才能使用折價券"; return renderCart(); }
+      if (!cart.length) { couponIsError = true; couponMessage = "購物車內尚無商品"; return renderCart(); }
+      if (code === "WELCOME100") {
+        if (unusedVouchers().some(v => v.code === "WELCOME100")) {
+          appliedVoucher = { code, amount: 100 }; couponIsError = false; couponMessage = "已套用 WELCOME100，折抵 NT$ 100！";
+        } else { appliedVoucher = null; couponIsError = true; couponMessage = "您沒有可使用的 WELCOME100（新人券僅限一次）"; }
+      } else if (code === "MUSIC50") {
+        if (cartSubtotal() >= 1500) { appliedVoucher = { code, amount: 50 }; couponIsError = false; couponMessage = "已套用 MUSIC50，折抵 NT$ 50！"; }
+        else { appliedVoucher = null; couponIsError = true; couponMessage = "MUSIC50 需商品小計滿 NT$ 1,500 才可使用"; }
+      } else { appliedVoucher = null; couponIsError = true; couponMessage = "折價券無效，請輸入 WELCOME100 或 MUSIC50"; }
+      renderCart();
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById("cartItems");
+      const footerEl = document.getElementById("cartFooterArea");
+      if (!currentUser) {
+        itemsEl.innerHTML = `<div class="empty-msg"><div style="font-size:1.8rem;margin-bottom:8px;">🔒</div>
+          <p style="margin-bottom:14px;">您目前尚未登入會員，無法加入商品或結帳。<br />完成 Email 驗證並首次登入即贈 <strong>NT$ 100</strong> 折價券！</p>
+          <button class="btn-primary-action" onclick="closeCart(); openAuthModal('register');">前往註冊 / 登入</button></div>`;
+        footerEl.innerHTML = ""; return;
+      }
+      if (!cart.length) {
+        itemsEl.innerHTML = `<div class="empty-msg">購物車目前是空的，快挑選喜歡的樂器吧！</div>`;
+        footerEl.innerHTML = ""; return;
+      }
+      itemsEl.innerHTML = cart.map((it, idx) => {
+        const p = pById(it.pid);
+        const rem = remaining(it.pid, it.sizeIdx);
+        return `<div class="cart-item">
+          <img src="${productImg(p, it.sizeIdx)}" alt="${esc(p.name)}" />
+          <div class="cart-item-main">
+            <div class="cart-item-title">${esc(p.name)}</div>
+            <div class="cart-item-meta">${esc(p.sizes[it.sizeIdx].label)}｜${esc(p.bundles[it.bundleIdx].label)}${rem <= 3 ? `｜<span style="color:#b91c1c;font-weight:700;">庫存僅剩 ${getStock(it.pid, it.sizeIdx)} 件</span>` : ""}</div>
+            <div class="cart-item-row">
+              <div class="qty-box"><button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button><span>${it.qty}</span><button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button></div>
+              <div><strong>${formatNTD(it.unitPrice * it.qty)}</strong><button class="remove-btn" style="margin-left:8px;" onclick="removeItem(${idx})">移除</button></div>
+            </div>
+          </div></div>`;
+      }).join("");
+
+      const subtotal = cartSubtotal();
+      const discount = voucherDiscount(subtotal);
+      const hasWelcome = unusedVouchers().some(v => v.code === "WELCOME100");
+      footerEl.innerHTML = `
+        <div style="margin-bottom:6px;">
+          ${hasWelcome ? `<span class="quick-voucher-chip" onclick="applyCouponCode('WELCOME100')">套用新人券 WELCOME100 (-NT$ 100)</span>` : ""}
+          <span class="quick-voucher-chip" onclick="applyCouponCode('MUSIC50')">滿 1,500 折券 MUSIC50 (-NT$ 50)</span>
+        </div>
+        <div class="coupon-row"><input id="couponInput" type="text" value="${appliedVoucher ? appliedVoucher.code : ""}" placeholder="輸入折價券代碼" /><button onclick="applyCouponCode()">套用</button></div>
+        <div class="status-note" style="color:${couponIsError ? "var(--danger)" : "var(--success)"};">${esc(couponMessage)}</div>
+        <div class="summary-line"><span>商品小計</span><span>${formatNTD(subtotal)}</span></div>
+        ${discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>折價券優惠 (${appliedVoucher.code})</span><span>-${formatNTD(discount)}</span></div>` : ""}
+        <div class="summary-line" style="color:var(--muted);font-size:0.8rem;"><span>運費</span><span>${subtotal >= FREE_SHIP ? "已達免運門檻" : "結帳時依取貨方式計算"}</span></div>
+        <div class="summary-total"><span>預估合計</span><span>${formatNTD(Math.max(0, subtotal - discount))}</span></div>
+        <button class="checkout-btn" onclick="openCheckout()">前往結帳</button>`;
+    }
+
+    /* =========================================================
+       結帳流程（3 步驟）
+       ========================================================= */
+    const SHIP = {
+      seven: { label: "7-ELEVEN 超商取貨", fee: 60, hint: "約 2–3 個工作天到店", field: "取貨門市（店名或店號）", ph: "例如：高雄三信門市" },
+      family: { label: "全家便利商店取貨", fee: 60, hint: "約 2–3 個工作天到店", field: "取貨門市（店名或店號）", ph: "例如：全家高雄民族店" },
+      home: { label: "宅配到府", fee: 100, hint: "約 1–3 個工作天送達", field: "收件地址", ph: "例如：高雄市三民區○○路 1 號" },
+      campus: { label: "校園面交（三信家商）", fee: 0, hint: "限三信家商校內，免運費", field: "面交班級／地點", ph: "例如：資處三甲 / 校門口警衛室" }
+    };
+    const PAY = {
+      cod: { label: "貨到付款 / 取貨付款", desc: "收貨（取貨、面交）時以現金付款" },
+      mobile: { label: "行動支付 QR Code", desc: "送出訂單後顯示 QR Code，用手機掃描付款（示範）" },
+      card: { label: "信用卡", desc: "輸入卡片資料即時付款（示範，請勿輸入真實卡號）" },
+      atm: { label: "ATM 轉帳", desc: "送出訂單後取得專屬虛擬帳號，3 天內完成轉帳" }
+    };
+    let ck = null;
+
+    function openCheckout() {
+      if (!currentUser) return openAuthModal("register");
+      if (!cart.length) return toast("購物車是空的");
+      for (const it of cart) {
+        if (getStock(it.pid, it.sizeIdx) < it.qty) { toast(`「${pById(it.pid).name}」庫存不足，請調整數量`); return; }
+      }
+      ck = { step: 1, ship: "seven", name: currentUser.name, phone: "", addr: "", pay: "cod", cardNo: "", cardExp: "", cardCvc: "", agree: false, order: null };
+      closeCart();
+      renderCheckout();
+      document.getElementById("checkoutModal").classList.add("show");
+    }
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("show");
+      if (ck && ck.order) { ck = null; }
+    }
+
+    function calcTotals() {
+      const subtotal = cartSubtotal();
+      let shipping = SHIP[ck.ship].fee;
+      if (ck.ship !== "campus" && subtotal >= FREE_SHIP) shipping = 0;
+      const discount = voucherDiscount(subtotal);
+      return { subtotal, shipping, discount, total: Math.max(0, subtotal + shipping - discount) };
+    }
+
+    function stepsBar() {
+      const names = ["收件方式", "付款方式", "確認訂單"];
+      return `<div class="steps">${names.map((n, i) => `<div class="step ${ck.step === i + 1 ? "active" : ck.step > i + 1 ? "done" : ""}">${i + 1}. ${n}</div>`).join("")}</div>`;
+    }
+
+    function grabStepInputs() {
+      const g = id => document.getElementById(id);
+      if (ck.step === 1) {
+        if (g("ckName")) ck.name = g("ckName").value.trim();
+        if (g("ckPhone")) ck.phone = g("ckPhone").value.trim();
+        if (g("ckAddr")) ck.addr = g("ckAddr").value.trim();
+      } else if (ck.step === 2) {
+        if (g("ckCardNo")) { ck.cardNo = g("ckCardNo").value; ck.cardExp = g("ckCardExp").value.trim(); ck.cardCvc = g("ckCardCvc").value.trim(); }
+      } else if (ck.step === 3) {
+        if (g("ckAgree")) ck.agree = g("ckAgree").checked;
+      }
+    }
+
+    function ckSetShip(k) { grabStepInputs(); ck.ship = k; renderCheckout(); }
+    function ckSetPay(k) { grabStepInputs(); ck.pay = k; renderCheckout(); }
+    function ckBack() { grabStepInputs(); ck.step = Math.max(1, ck.step - 1); renderCheckout(); }
+
+    function ckNext() {
+      grabStepInputs();
+      if (ck.step === 1) {
+        if (!ck.name) return toast("請填寫收件人姓名");
+        if (!/^09\d{8}$/.test(ck.phone)) return toast("請輸入正確的手機號碼（09 開頭共 10 碼）");
+        if (!ck.addr) return toast(`請填寫${SHIP[ck.ship].field}`);
+        ck.step = 2;
+      } else if (ck.step === 2) {
+        if (ck.pay === "card") {
+          const digits = ck.cardNo.replace(/\s|-/g, "");
+          if (!/^\d{16}$/.test(digits)) return toast("請輸入 16 位數卡號（示範用）");
+          if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(ck.cardExp)) return toast("有效期限格式為 MM/YY");
+          if (!/^\d{3}$/.test(ck.cardCvc)) return toast("安全碼為 3 位數字");
+        }
+        ck.step = 3;
+      }
+      renderCheckout();
+    }
+
+    function renderCheckout() {
+      const body = document.getElementById("checkoutBody");
+      const title = document.getElementById("ckTitle");
+      if (ck.order) { title.textContent = "訂單完成"; body.innerHTML = renderOrderDone(ck.order); return; }
+      title.textContent = "結帳";
+      let html = stepsBar();
+
+      if (ck.step === 1) {
+        html += Object.keys(SHIP).map(k => {
+          const s = SHIP[k];
+          const fee = (k !== "campus" && cartSubtotal() >= FREE_SHIP) ? 0 : s.fee;
+          return `<label class="choice ${ck.ship === k ? "active" : ""}" onclick="ckSetShip('${k}')"><input type="radio" name="ship" ${ck.ship === k ? "checked" : ""} /><div><b>${s.label}</b><small>${s.hint}</small></div><span class="fee">${fee === 0 ? "免運費" : formatNTD(fee)}</span></label>`;
+        }).join("");
+        html += `<div class="form-row"><div class="form-group"><label for="ckName">收件人姓名</label><input id="ckName" value="${esc(ck.name)}" /></div>
+          <div class="form-group"><label for="ckPhone">手機號碼</label><input id="ckPhone" value="${esc(ck.phone)}" maxlength="10" placeholder="0912345678" /></div></div>
+          <div class="form-group"><label for="ckAddr">${SHIP[ck.ship].field}</label><input id="ckAddr" value="${esc(ck.addr)}" placeholder="${SHIP[ck.ship].ph}" /></div>
+          <div class="nav-row"><button class="btn-ghost" onclick="closeCheckout()">取消</button><button class="btn-primary-action" onclick="ckNext()">下一步：選擇付款方式</button></div>`;
+      }
+
+      if (ck.step === 2) {
+        html += Object.keys(PAY).map(k => `<label class="choice ${ck.pay === k ? "active" : ""}" onclick="ckSetPay('${k}')"><input type="radio" name="pay" ${ck.pay === k ? "checked" : ""} /><div><b>${PAY[k].label}</b><small>${PAY[k].desc}</small></div></label>`).join("");
+        if (ck.pay === "card") {
+          html += `<div class="info-box"><div class="form-group" style="margin-top:0;"><label for="ckCardNo">卡號（16 碼）</label><input id="ckCardNo" value="${esc(ck.cardNo)}" maxlength="19" placeholder="1234 5678 9012 3456" /></div>
+            <div class="form-row"><div class="form-group"><label for="ckCardExp">有效期限 (MM/YY)</label><input id="ckCardExp" value="${esc(ck.cardExp)}" maxlength="5" placeholder="08/29" /></div>
+            <div class="form-group"><label for="ckCardCvc">安全碼 (3 碼)</label><input id="ckCardCvc" type="password" value="${esc(ck.cardCvc)}" maxlength="3" placeholder="123" /></div></div>
+            <p style="font-size:0.76rem;color:var(--muted);margin-top:8px;">※ 此為作業示範網站，卡片資料不會被儲存或傳送，請勿輸入真實卡號。</p></div>`;
+        }
+        html += `<div class="nav-row"><button class="btn-ghost" onclick="ckBack()">上一步</button><button class="btn-primary-action" onclick="ckNext()">下一步：確認訂單</button></div>`;
+      }
+
+      if (ck.step === 3) {
+        const t = calcTotals();
+        html += `<table class="order-table"><thead><tr><th>商品</th><th>款式</th><th>數量</th><th>小計</th></tr></thead><tbody>
+          ${cart.map(it => { const p = pById(it.pid); return `<tr><td>${esc(p.name)}</td><td>${esc(p.sizes[it.sizeIdx].label)}<br /><small style="color:var(--muted)">${esc(p.bundles[it.bundleIdx].label)}</small></td><td>${it.qty}</td><td>${formatNTD(it.unitPrice * it.qty)}</td></tr>`; }).join("")}
+          </tbody></table>
+          <div class="info-box"><b>收件資訊</b><br />${SHIP[ck.ship].label}｜${esc(ck.name)}｜${esc(ck.phone)}<br />${SHIP[ck.ship].field}：${esc(ck.addr)}<br /><b>付款方式：</b>${PAY[ck.pay].label}</div>
+          <div style="margin-top:12px;">
+            <div class="summary-line"><span>商品小計</span><span>${formatNTD(t.subtotal)}</span></div>
+            <div class="summary-line"><span>運費</span><span>${t.shipping === 0 ? "免運費" : formatNTD(t.shipping)}</span></div>
+            ${t.discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>折價券優惠 (${appliedVoucher.code})</span><span>-${formatNTD(t.discount)}</span></div>` : ""}
+            <div class="summary-total"><span>應付總額</span><span>${formatNTD(t.total)}</span></div>
+          </div>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.86rem;cursor:pointer;"><input id="ckAgree" type="checkbox" ${ck.agree ? "checked" : ""} style="margin-top:4px;accent-color:var(--accent);" /><span>我已了解並同意：<strong>本店所有商品皆為高品質商品，享「免退換」保證</strong>，已確認款式與尺寸無誤。</span></label>
+          <div class="nav-row"><button class="btn-ghost" onclick="ckBack()">上一步</button><button class="btn-primary-action" onclick="submitOrder()">確認送出訂單</button></div>`;
+      }
+      body.innerHTML = html;
+    }
+
+    function pseudoRandom(seedStr) {
+      let h = 2166136261;
+      for (const ch of seedStr) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+      return () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
+    }
+    function fakeQrSvg(seed, size = 190) {
+      const rnd = pseudoRandom(seed), n = 25, c = size / n;
+      let r = "";
+      const inFinder = (x, y) => (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!inFinder(x, y) && rnd() > 0.52) r += `<rect x="${x * c}" y="${y * c}" width="${c}" height="${c}" fill="#111"/>`;
+      [[0, 0], [n - 7, 0], [0, n - 7]].forEach(p => {
+        r += `<rect x="${p[0] * c}" y="${p[1] * c}" width="${7 * c}" height="${7 * c}" fill="#111"/><rect x="${(p[0] + 1) * c}" y="${(p[1] + 1) * c}" width="${5 * c}" height="${5 * c}" fill="#fff"/><rect x="${(p[0] + 2) * c}" y="${(p[1] + 2) * c}" width="${3 * c}" height="${3 * c}" fill="#111"/>`;
+      });
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="#fff"/>${r}</svg>`;
+    }
+
+    function submitOrder() {
+      grabStepInputs();
+      if (!ck.agree) return toast("請先勾選同意「免退換」條款");
+      // 最後一次庫存檢查
+      for (const it of cart) {
+        if (getStock(it.pid, it.sizeIdx) < it.qty) {
+          toast(`很抱歉，「${pById(it.pid).name}」已被搶購，庫存不足！`);
+          closeCheckout(); renderCatalogAll(); openCart(); return;
+        }
+      }
+      const t = calcTotals();
+      const d = new Date();
+      const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+      const id = "SY" + ymd + String(Math.floor(1000 + Math.random() * 9000));
+      const order = {
+        id, email: currentUser.email, name: ck.name, phone: ck.phone,
+        shipKey: ck.ship, addr: ck.addr, payKey: ck.pay,
+        items: cart.map(it => { const p = pById(it.pid); return { name: p.name, size: p.sizes[it.sizeIdx].label, bundle: p.bundles[it.bundleIdx].label, qty: it.qty, unitPrice: it.unitPrice }; }),
+        subtotal: t.subtotal, shipping: t.shipping, discount: t.discount, voucher: t.discount > 0 ? appliedVoucher.code : "", total: t.total,
+        status: ck.pay === "cod" ? "待出貨（取貨付款）" : ck.pay === "card" ? "已付款（示範）" : "待付款",
+        createdAt: nowStr()
+      };
+      if (ck.pay === "atm") order.vaccount = "812-" + String(Math.floor(Math.random() * 1e13)).padStart(13, "0");
+
+      // 扣庫存
+      cart.forEach(it => { stockState[it.pid + "_" + it.sizeIdx] -= it.qty; });
+      saveStock();
+      // 使用掉新人券
+      if (order.voucher === "WELCOME100") {
+        const accounts = getAccounts();
+        const acc = accounts[currentUser.email];
+        (acc.vouchers || []).forEach(v => { if (v.code === "WELCOME100") v.used = true; });
+        saveAccounts(accounts);
+        refreshUser();
+      }
+      const orders = lsGet(KEYS.orders, []);
+      orders.unshift(order);
+      lsSet(KEYS.orders, orders);
+
+      cart = []; saveCart(); appliedVoucher = null; couponMessage = "";
+      ck.order = order;
+      renderAuthState(); renderCatalogAll(); renderCart();
+      renderCheckout();
+    }
+
+    function orderPayInfo(o) {
+      if (o.payKey === "mobile") return `<div class="qr-wrap">${fakeQrSvg(o.id)}<div style="font-size:0.82rem;">請使用手機行動支付掃描上方 QR Code 付款 ${formatNTD(o.total)}</div><div style="font-size:0.74rem;color:var(--muted);">（作業示範用 QR Code，非真實付款連結）</div></div>`;
+      if (o.payKey === "atm") return `<div class="info-box"><b>ATM 轉帳資訊</b><br />銀行代碼：812（示範）<br />虛擬帳號：<strong style="font-size:1.05rem;">${o.vaccount}</strong><br />轉帳金額：<strong>${formatNTD(o.total)}</strong><br />請於 3 天內完成轉帳，逾期訂單將自動取消。</div>`;
+      if (o.payKey === "card") return `<div class="info-box">✅ 信用卡付款成功（示範），金額 ${formatNTD(o.total)}。</div>`;
+      return `<div class="info-box">💵 請於${o.shipKey === "campus" ? "面交" : o.shipKey === "home" ? "收貨" : "取貨"}時以現金支付 <strong>${formatNTD(o.total)}</strong>。</div>`;
+    }
+    function renderOrderDone(o) {
+      return `<div class="success-ico">🎉</div>
+        <h3 style="text-align:center;margin:6px 0;">感謝您的購買！訂單已成立</h3>
+        <p style="text-align:center;color:var(--muted);font-size:0.88rem;">訂單編號：<strong style="color:var(--ink);">${o.id}</strong>｜狀態：${esc(o.status)}</p>
+        ${orderPayInfo(o)}
+        <div class="info-box">${SHIP[o.shipKey].label}｜${esc(o.name)}｜${esc(o.phone)}<br />${SHIP[o.shipKey].field}：${esc(o.addr)}<br />訂單金額：<strong>${formatNTD(o.total)}</strong></div>
+        <div class="nav-row"><button class="btn-ghost" onclick="closeCheckout(); openOrders();">查看我的訂單</button><button class="btn-primary-action" onclick="closeCheckout();">繼續逛逛</button></div>`;
+    }
+
+    /* =========================================================
+       我的訂單
+       ========================================================= */
+    function orderCard(o, admin) {
+      return `<div class="fb-item"><div class="fb-meta"><strong style="color:var(--ink);">${o.id}</strong><span>${o.createdAt}</span><span class="fb-type">${esc(o.status)}</span>${admin ? `<span>${esc(o.name)}｜${esc(o.phone)}｜${esc(o.email)}</span>` : ""}</div>
+        <div style="font-size:0.86rem;">${o.items.map(i => `${esc(i.name)}（${esc(i.size)}）× ${i.qty}`).join("<br />")}</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">${SHIP[o.shipKey].label}｜${esc(o.addr)}｜${PAY[o.payKey].label}</div>
+        <div style="margin-top:4px;font-weight:800;color:var(--accent-dark);">合計 ${formatNTD(o.total)}</div>
+        ${admin ? `<div style="margin-top:6px;"><select onchange="adminSetStatus('${o.id}', this.value)">${["待付款", "已付款（示範）", "待出貨（取貨付款）", "已出貨", "已完成", "已取消"].map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>` : (o.payKey === "mobile" && o.status === "待付款" ? `<div class="qr-wrap">${fakeQrSvg(o.id, 130)}</div>` : "")}
+      </div>`;
+    }
+    function openOrders() {
+      if (!currentUser) return openAuthModal("login");
+      const list = lsGet(KEYS.orders, []).filter(o => o.email === currentUser.email);
+      document.getElementById("ordersBody").innerHTML = list.length ? list.map(o => orderCard(o, false)).join("") : `<div class="empty-msg">您目前沒有任何訂單。</div>`;
+      document.getElementById("ordersModal").classList.add("show");
+    }
+
+    /* =========================================================
+       顧客意見 & 店長回覆
+       ========================================================= */
+    function submitFeedback() {
+      const name = document.getElementById("fbName").value.trim() || (currentUser ? currentUser.name : "");
+      const type = document.getElementById("fbType").value;
+      const email = document.getElementById("fbEmail").value.trim();
+      const content = document.getElementById("fbContent").value.trim();
+      if (!name) return fbMsg("fbFeedback", false, "請填寫您的暱稱。");
+      if (email && !isValidEmail(email)) return fbMsg("fbFeedback", false, "Email 格式不正確（此欄位可留空）。");
+      if (content.length < 5) return fbMsg("fbFeedback", false, "意見內容請至少輸入 5 個字。");
+      const list = lsGet(KEYS.fb, []);
+      list.unshift({ id: "FB" + Date.now(), name, email, type, content, time: nowStr(), reply: "", replyTime: "" });
+      lsSet(KEYS.fb, list);
+      document.getElementById("fbContent").value = "";
+      fbMsg("fbFeedback", true, "✅ 已收到您的意見，謝謝！店長回覆後會顯示在右側。");
+      renderFeedback();
+      if (isAdmin) renderAdmin();
+    }
+    function renderFeedback() {
+      const list = lsGet(KEYS.fb, []);
+      document.getElementById("fbList").innerHTML = list.length ? list.slice(0, 30).map(f => `<div class="fb-item">
+          <div class="fb-meta"><span class="fb-type">${esc(f.type)}</span><strong style="color:var(--ink);">${esc(f.name)}</strong><span>${f.time}</span></div>
+          <div style="font-size:0.9rem;white-space:pre-wrap;">${esc(f.content)}</div>
+          ${f.reply ? `<div class="fb-reply"><strong>🎸 店長回覆</strong>（${f.replyTime}）<br />${esc(f.reply).replace(/\n/g, "<br />")}</div>` : `<div class="fb-wait">⏳ 等待店長回覆中…</div>`}
+        </div>`).join("") : `<div class="empty-msg">目前還沒有留言，歡迎成為第一位留言的顧客！</div>`;
+    }
+
+    /* =========================================================
+       店長後台
+       ========================================================= */
+    function openAdminLogin() {
+      if (isAdmin) return openAdmin();
+      document.getElementById("adminPwd").value = ""; document.getElementById("adminLoginFb").textContent = "";
+      document.getElementById("adminLoginModal").classList.add("show");
+    }
+    function adminLogin() {
+      if (document.getElementById("adminPwd").value === ADMIN_PASSWORD) {
+        isAdmin = true; ssSet("ss_admin", true);
+        closeModal("adminLoginModal"); renderAuthState(); openAdmin();
+      } else fbMsg("adminLoginFb", false, "密碼錯誤，請再試一次。");
+    }
+    function adminLogout() { isAdmin = false; ssSet("ss_admin", false); closeModal("adminModal"); renderAuthState(); toast("已登出店長後台"); }
+    function openAdmin() { renderAdmin(); document.getElementById("adminModal").classList.add("show"); }
+    function setAdminTab(t) { adminTab = t; renderAdmin(); }
+
+    function renderAdmin() {
+      const fbs = lsGet(KEYS.fb, []);
+      const pending = fbs.filter(f => !f.reply).length;
+      const orders = lsGet(KEYS.orders, []);
+      document.getElementById("adminTabs").innerHTML =
+        `<button class="admin-tab ${adminTab === "fb" ? "active" : ""}" onclick="setAdminTab('fb')">顧客意見（待回覆 ${pending}）</button>
+         <button class="admin-tab ${adminTab === "orders" ? "active" : ""}" onclick="setAdminTab('orders')">訂單管理（${orders.length}）</button>
+         <button class="admin-tab ${adminTab === "stock" ? "active" : ""}" onclick="setAdminTab('stock')">庫存管理</button>`;
+      const body = document.getElementById("adminBody");
+
+      if (adminTab === "fb") {
+        body.innerHTML = fbs.length ? fbs.map(f => `<div class="fb-item admin-reply">
+            <div class="fb-meta"><span class="fb-type">${esc(f.type)}</span><strong style="color:var(--ink);">${esc(f.name)}</strong>${f.email ? `<span>✉ ${esc(f.email)}</span>` : ""}<span>${f.time}</span>${f.reply ? "" : `<span style="color:#b91c1c;font-weight:700;">● 待回覆</span>`}</div>
+            <div style="font-size:0.9rem;white-space:pre-wrap;">${esc(f.content)}</div>
+            <textarea id="rp_${f.id}" rows="2" placeholder="輸入回覆內容…">${esc(f.reply)}</textarea>
+            <button class="small-btn" onclick="adminReply('${f.id}')">${f.reply ? "更新回覆" : "送出回覆"}</button>
+            <button class="small-btn danger" onclick="adminDeleteFb('${f.id}')">刪除</button>
+          </div>`).join("") : `<div class="empty-msg">目前沒有顧客意見。</div>`;
+      } else if (adminTab === "orders") {
+        body.innerHTML = orders.length ? orders.map(o => orderCard(o, true)).join("") : `<div class="empty-msg">目前沒有訂單。</div>`;
+      } else {
+        let rows = "";
+        products.forEach(p => p.sizes.forEach((s, i) => {
+          rows += `<tr><td>${esc(p.name)}</td><td>${esc(s.label)}</td><td><input class="stock-input" type="number" min="0" value="${getStock(p.id, i)}" onchange="adminSetStock(${p.id}, ${i}, this.value)" /></td></tr>`;
+        }));
+        body.innerHTML = `<button class="small-btn danger" onclick="adminResetStock()">全部重置為初始庫存</button>
+          <div style="max-height:52vh;overflow:auto;margin-top:8px;"><table class="order-table"><thead><tr><th>商品</th><th>款式</th><th>庫存</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      }
+    }
+    function adminReply(id) {
+      const text = document.getElementById("rp_" + id).value.trim();
+      if (!text) return toast("請先輸入回覆內容");
+      const list = lsGet(KEYS.fb, []);
+      const f = list.find(x => x.id === id);
+      if (f) { f.reply = text; f.replyTime = nowStr(); lsSet(KEYS.fb, list); }
+      toast("✅ 已回覆顧客"); renderAdmin(); renderFeedback();
+    }
+    function adminDeleteFb(id) {
+      if (!confirm("確定要刪除這則意見嗎？")) return;
+      lsSet(KEYS.fb, lsGet(KEYS.fb, []).filter(x => x.id !== id));
+      renderAdmin(); renderFeedback();
+    }
+    function adminSetStatus(id, status) {
+      const list = lsGet(KEYS.orders, []);
+      const o = list.find(x => x.id === id);
+      if (o) { o.status = status; lsSet(KEYS.orders, list); toast("訂單狀態已更新"); }
+    }
+    function adminSetStock(pid, idx, v) {
+      stockState[pid + "_" + idx] = Math.max(0, parseInt(v, 10) || 0);
+      saveStock(); renderCatalogAll(); toast("庫存已更新");
+    }
+    function adminResetStock() {
+      if (!confirm("確定要將所有庫存重置為初始值嗎？")) return;
+      stockState = initialStock(); saveStock(); renderAdmin(); renderCatalogAll(); renderCart(); toast("庫存已重置");
+    }
+
+    /* =========================================================
+       共用：關閉視窗
+       ========================================================= */
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+      if (id === "productModal") activeProduct = null;
+    }
+    function closeBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    /* =========================================================
+       初始化
+       ========================================================= */
+    (function init() {
+      const em = ssGet(KEYS.session, null);
+      if (em) { const acc = getAccounts()[em]; if (acc) currentUser = acc; }
+      if (!currentUser) cart = [];
+      renderAuthState();
+      renderCatalogAll();
+      renderCart();
+      renderFeedback();
+    })();
+  </script>
+</body>
+</html>
