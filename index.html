@@ -25,6 +25,8 @@
       background: var(--bg); color: var(--ink); line-height: 1.55;
     }
     button { font-family: inherit; }
+    .demo-bar { background: #b91c1c; color: #fff; font-size: 0.85rem; font-weight: 700; padding: 8px 20px; text-align: center; }
+    .demo-foot { background: #b91c1c; color: #fff; font-size: 0.85rem; font-weight: 700; padding: 10px 20px; text-align: center; margin-top: 14px; border-radius: 10px; }
     .top-bar { background: var(--ink); color: #f5efe6; font-size: 0.82rem; padding: 7px 20px; text-align: center; }
     .top-bar strong { color: #fbbf24; }
 
@@ -228,6 +230,10 @@
 </head>
 <body>
 
+  <div class="demo-bar">
+    ⚠️ 本網站為學校作業示範（資訊處理科專題），並非真實商店｜不會真的出貨或扣款，請勿輸入真實信用卡或個人資料
+  </div>
+
   <div class="top-bar">
     🎉 <strong>新會員專屬好康：</strong>完成 Email 驗證並首次登入即贈 <strong>NT$ 100</strong> 折價券｜全館滿 <strong>NT$ 2,000</strong> 免運費｜高品質保證・<strong>免退換</strong>
   </div>
@@ -361,6 +367,9 @@
   <footer>
     <div>© 2026 聲韻樂器 Acoustic & Music Shop｜高雄市 三信家商</div>
     <div style="margin-top:6px;">所有商品皆為高品質商品，享免退換保證｜<a onclick="openAdminLogin()">店長後台登入</a></div>
+    <div class="demo-foot">
+      ⚠️ 本網站為學校作業示範（資訊處理科專題），並非真實商店，無法真正下單、出貨或扣款。請勿輸入真實信用卡號、密碼或個人資料。
+    </div>
   </footer>
 
   <!-- 商品詳情 -->
@@ -476,6 +485,24 @@
           <button class="close-btn" onclick="closeCheckout()">✕</button>
         </div>
         <div id="checkoutBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 信用卡示範提醒 -->
+  <div class="modal-backdrop" id="cardNoticeModal" style="z-index: 90;">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-content">
+        <div style="font-size: 2.6rem; text-align: center;">⚠️</div>
+        <h2 style="text-align: center; margin: 6px 0 10px;">溫馨提醒</h2>
+        <p style="font-size: 0.92rem; line-height: 1.7;">
+          本網站<strong>僅為學校作業／專題示範</strong>，<strong style="color: var(--danger);">無法真正下單，也不會扣款或出貨</strong>。<br />
+          請<strong>不要輸入真實的信用卡資料</strong>，若已輸入真實卡號，請返回修改為任意測試數字。
+        </p>
+        <div class="nav-row">
+          <button class="btn-ghost" onclick="closeModal('cardNoticeModal')">返回修改</button>
+          <button class="btn-primary-action" onclick="closeModal('cardNoticeModal'); submitOrder(true);">我了解了，繼續（示範）</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1634,7 +1661,7 @@
           html += `<div class="info-box"><div class="form-group" style="margin-top:0;"><label for="ckCardNo">卡號（16 碼）</label><input id="ckCardNo" value="${esc(ck.cardNo)}" maxlength="19" placeholder="1234 5678 9012 3456" /></div>
             <div class="form-row"><div class="form-group"><label for="ckCardExp">有效期限 (MM/YY)</label><input id="ckCardExp" value="${esc(ck.cardExp)}" maxlength="5" placeholder="08/29" /></div>
             <div class="form-group"><label for="ckCardCvc">安全碼 (3 碼)</label><input id="ckCardCvc" type="password" value="${esc(ck.cardCvc)}" maxlength="3" placeholder="123" /></div></div>
-            <p style="font-size:0.76rem;color:var(--muted);margin-top:8px;">※ 此為作業示範網站，卡片資料不會被儲存或傳送，請勿輸入真實卡號。</p></div>`;
+            <p style="font-size:0.76rem;color:var(--danger);font-weight:700;margin-top:8px;">※ 此為作業示範網站，卡片資料不會被儲存或傳送，請勿輸入真實卡號。</p></div>`;
         }
         html += `<div class="nav-row"><button class="btn-ghost" onclick="ckBack()">上一步</button><button class="btn-primary-action" onclick="ckNext()">下一步：確認訂單</button></div>`;
       }
@@ -1673,9 +1700,14 @@
       return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="#fff"/>${r}</svg>`;
     }
 
-    function submitOrder() {
+    function submitOrder(skipCardNotice) {
       grabStepInputs();
       if (!ck.agree) return toast("請先勾選同意「免退換」條款");
+      // 信用卡付款：送出前先跳出作業示範提醒
+      if (ck.pay === "card" && skipCardNotice !== true) {
+        document.getElementById("cardNoticeModal").classList.add("show");
+        return;
+      }
       // 最後一次庫存檢查
       for (const it of cart) {
         if (getStock(it.pid, it.sizeIdx) < it.qty) {
@@ -1730,6 +1762,7 @@
         <p style="text-align:center;color:var(--muted);font-size:0.88rem;">訂單編號：<strong style="color:var(--ink);">${o.id}</strong>｜狀態：${esc(o.status)}</p>
         ${orderPayInfo(o)}
         <div class="info-box">${SHIP[o.shipKey].label}｜${esc(o.name)}｜${esc(o.phone)}<br />${SHIP[o.shipKey].field}：${esc(o.addr)}<br />訂單金額：<strong>${formatNTD(o.total)}</strong></div>
+        <p style="text-align:center;color:var(--danger);font-size:0.8rem;font-weight:700;margin-top:10px;">※ 本網站為作業示範，此訂單不會真的出貨或扣款。</p>
         <div class="nav-row"><button class="btn-ghost" onclick="closeCheckout(); openOrders();">查看我的訂單</button><button class="btn-primary-action" onclick="closeCheckout();">繼續逛逛</button></div>`;
     }
 
