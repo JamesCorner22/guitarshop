@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <!-- © 2026 許光輝｜三信家商 三年 317 班｜聲韻樂器 學生專題作品，未經同意請勿轉載或抄襲 -->
 <html lang="zh-Hant">
@@ -351,6 +352,11 @@
     .pi-grid dd { color: #f5efe6; margin: 0; line-height: 1.6; }
     .pi-copy { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.18); font-size: 0.78rem; color: #a8a094; text-align: center; line-height: 1.7; }
     @media (max-width: 560px) { .pi-grid { grid-template-columns: 78px 1fr; gap: 6px 10px; font-size: 0.82rem; } .project-info { padding: 16px 16px 12px; } }
+    .email-suggest { position: absolute; z-index: 30; display: none; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 24px rgba(24,22,20,0.16); overflow: hidden; }
+    .email-suggest.show { display: block; animation: fadeIn 0.12s ease; }
+    .email-suggest div { padding: 9px 13px; font-size: 0.9rem; cursor: pointer; color: var(--muted); }
+    .email-suggest div b { color: var(--ink); font-weight: 700; }
+    .email-suggest div.on, .email-suggest div:hover { background: var(--accent-soft); }
     .ig-icon { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; background: linear-gradient(45deg, #f9a03f 0%, #e1306c 50%, #833ab4 100%); transition: transform 0.2s, box-shadow 0.2s; }
     .ig-icon:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 6px 14px rgba(225,48,108,0.35); }
     .ig-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; color: #fff !important; text-decoration: none !important; font-weight: 800; font-size: 0.9rem; background: linear-gradient(45deg, #f9a03f 0%, #e1306c 50%, #833ab4 100%); transition: transform 0.2s, box-shadow 0.2s; }
@@ -2473,6 +2479,55 @@
     }
 
     /* =========================================================
+       Email 輸入：輸入 @ 時自動跳出網域建議（gmail.com 優先）
+       ========================================================= */
+    const EMAIL_DOMAINS = ["gmail.com", "yahoo.com.tw", "hotmail.com", "outlook.com", "icloud.com"];
+    function attachEmailSuggest(id) {
+      const input = document.getElementById(id);
+      if (!input) return;
+      const parent = input.parentElement;
+      if (getComputedStyle(parent).position === "static") parent.style.position = "relative";
+      const box = document.createElement("div");
+      box.className = "email-suggest";
+      parent.appendChild(box);
+      let items = [], active = 0;
+
+      function close() { box.classList.remove("show"); items = []; }
+      function render() {
+        const v = input.value, at = v.indexOf("@");
+        if (at < 1 || v.indexOf("@", at + 1) !== -1) return close();
+        const local = v.slice(0, at), typed = v.slice(at + 1).toLowerCase();
+        items = EMAIL_DOMAINS.filter(d => d.startsWith(typed) && d !== typed);
+        if (!items.length) return close();
+        active = Math.min(active, items.length - 1);
+        box.innerHTML = items.map((d, i) => `<div class="${i === active ? "on" : ""}" data-d="${d}"><b>${esc(local)}@${esc(d.slice(0, typed.length))}</b>${esc(d.slice(typed.length))}</div>`).join("");
+        box.style.left = input.offsetLeft + "px";
+        box.style.top = (input.offsetTop + input.offsetHeight + 4) + "px";
+        box.style.width = input.offsetWidth + "px";
+        box.classList.add("show");
+      }
+      function pick(d) {
+        const v = input.value;
+        input.value = v.slice(0, v.indexOf("@") + 1) + d;
+        close();
+        input.focus();
+      }
+      input.addEventListener("input", () => { active = 0; render(); });
+      input.addEventListener("keydown", e => {
+        if (!box.classList.contains("show")) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % items.length; render(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + items.length) % items.length; render(); }
+        else if (e.key === "Tab" || e.key === "Enter") { e.preventDefault(); pick(items[active]); }
+        else if (e.key === "Escape") { e.stopPropagation(); close(); }
+      });
+      box.addEventListener("mousedown", e => {
+        const el = e.target.closest("div[data-d]");
+        if (el) { e.preventDefault(); pick(el.dataset.d); }
+      });
+      input.addEventListener("blur", () => setTimeout(close, 120));
+    }
+
+    /* =========================================================
        共用：關閉視窗
        ========================================================= */
     function closeModal(id) {
@@ -2495,6 +2550,7 @@
       document.querySelectorAll(".about-item, .ig-about, .panel").forEach(el => el.classList.add("reveal"));
       initHero();
       observeReveals();
+      ["regEmail", "loginEmail", "fbEmail"].forEach(attachEmailSuggest);
     })();
   </script>
 </body>
