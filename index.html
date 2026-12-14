@@ -1,4 +1,6 @@
 
+index.html
+100%
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -219,6 +221,49 @@
 
     footer { background: var(--ink); color: #d6cfc4; margin-top: 50px; padding: 26px 20px; text-align: center; font-size: 0.85rem; }
     footer a { color: #fbbf24; cursor: pointer; text-decoration: underline; }
+    .card-rate { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; margin-bottom: 6px; color: var(--muted); }
+    .stars { color: #f59e0b; letter-spacing: 1px; }
+    .card-rate b { color: var(--ink); }
+    .wish-btn { position: absolute; right: 12px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(255,255,255,0.95); color: #9ca3af; font-size: 1.15rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: transform 0.15s; }
+    .wish-btn:hover { transform: scale(1.12); }
+    .wish-btn.on { color: #e11d48; }
+    .wish-chip { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; color: var(--ink); }
+    .wish-chip.on { background: #fff1f2; border-color: #fda4af; color: #e11d48; }
+    .rv-sec { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .rv-sum { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+    .rv-big { text-align: center; min-width: 96px; }
+    .rv-big .num { font-size: 2.3rem; font-weight: 800; line-height: 1; }
+    .rv-bars { flex: 1; min-width: 180px; }
+    .rv-bar { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--muted); margin: 3px 0; }
+    .rv-track { flex: 1; height: 7px; background: #eee8dc; border-radius: 999px; overflow: hidden; }
+    .rv-fill { height: 100%; background: #f59e0b; }
+    .rv-note { font-size: 0.74rem; color: var(--muted); margin-top: 10px; }
+    .rv-item { border: 1px solid var(--border); background: var(--surface-2); border-radius: 12px; padding: 10px 13px; margin-top: 10px; }
+    .rv-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+    .rv-meta strong { color: var(--ink); font-size: 0.86rem; }
+    .rv-tag { background: #f3f4f6; color: #6b7280; padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .rv-tag.mine { background: var(--accent-soft); color: var(--accent-dark); }
+    .rv-text { font-size: 0.88rem; margin-top: 4px; }
+    .rv-form { margin-top: 14px; border: 1px dashed var(--accent); background: #fffbeb; border-radius: 12px; padding: 12px 14px; }
+    .rv-pick { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; font-size: 0.84rem; font-weight: 700; }
+    .rv-star { background: none; border: none; font-size: 1.7rem; line-height: 1; color: #d1d5db; cursor: pointer; padding: 0 2px; }
+    .rv-star.on { color: #f59e0b; }
+    .rv-pick span { margin-left: 8px; color: var(--accent-dark); }
+    .rv-form textarea { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; font-size: 0.88rem; resize: vertical; min-height: 70px; }
+    .rv-done { margin-top: 14px; background: #ecfdf5; border: 1px solid #86efac; color: #166534; padding: 10px 14px; border-radius: 12px; font-size: 0.86rem; font-weight: 700; }
+    .rv-more { margin-top: 10px; background: none; border: none; color: var(--accent-dark); font-weight: 700; font-size: 0.84rem; cursor: pointer; text-decoration: underline; }
+    .rel-sec { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 10px; }
+    .rel-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .rel-card:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(24,22,20,0.1); }
+    .rel-card img { width: 100%; height: 76px; object-fit: cover; display: block; background: #ece7df; }
+    .rel-card div { padding: 6px 8px 8px; font-size: 0.76rem; }
+    .rel-card .rn { font-weight: 700; line-height: 1.35; height: 2.9em; overflow: hidden; }
+    .rel-card .rp { color: var(--accent-dark); font-weight: 800; margin-top: 2px; }
+    .wish-row { display: flex; gap: 12px; align-items: center; border: 1px solid var(--border); background: var(--surface-2); border-radius: 14px; padding: 10px; margin-top: 10px; }
+    .wish-row img { width: 84px; height: 66px; object-fit: cover; border-radius: 10px; background: #ece7df; flex-shrink: 0; }
+    .wish-row .wi { flex: 1; min-width: 0; font-size: 0.88rem; }
+    .wish-row .wi b { display: block; }
     .ig-icon { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; background: linear-gradient(45deg, #f9a03f 0%, #e1306c 50%, #833ab4 100%); transition: transform 0.2s, box-shadow 0.2s; }
     .ig-icon:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 6px 14px rgba(225,48,108,0.35); }
     .ig-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; color: #fff !important; text-decoration: none !important; font-weight: 800; font-size: 0.9rem; background: linear-gradient(45deg, #f9a03f 0%, #e1306c 50%, #833ab4 100%); transition: transform 0.2s, box-shadow 0.2s; }
@@ -401,7 +446,10 @@
             <h2 id="modalTitle"></h2>
             <p id="modalDesc" style="color: var(--muted); font-size: 0.88rem; margin-top: 4px;"></p>
           </div>
-          <button class="close-btn" onclick="closeModal('productModal')">✕</button>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <button class="wish-chip" id="modalWishBtn" onclick="toggleWish(activeProduct.id)">♡ 加入最愛</button>
+            <button class="close-btn" onclick="closeModal('productModal')">✕</button>
+          </div>
         </div>
         <div class="option-group">
           <span class="option-label">選擇尺寸 / 款式 / 顏色</span>
@@ -428,6 +476,21 @@
           <div id="modalActionWrap" style="flex: 1; display: flex;"></div>
         </div>
         <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">※ 本店商品皆為高品質商品，享免退換保證，請確認款式後再下單。</p>
+        <div class="rv-sec" id="reviewSection"></div>
+        <div class="rel-sec" id="relatedSection"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 我的最愛 -->
+  <div class="modal-backdrop" id="wishModal" onclick="closeBackdrop(event, 'wishModal')">
+    <div class="modal wide">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h2>❤️ 我的最愛</h2>
+          <button class="close-btn" onclick="closeModal('wishModal')">✕</button>
+        </div>
+        <div id="wishBody"></div>
       </div>
     </div>
   </div>
@@ -597,11 +660,13 @@
 
     const KEYS = {
       accounts: "ss_accounts_v3",
-      stock: "ss_stock_v3",
+      stock: "ss_stock_v4",
       orders: "ss_orders_v3",
       fb: "ss_feedback_v3",
       session: "ss_session_v3",
-      cart: "ss_cart_v3"
+      cart: "ss_cart_v3",
+      reviews: "ss_reviews_v3",
+      wish: "ss_wish_v3"
     };
 
     function lsGet(k, def) {
@@ -909,6 +974,9 @@
     const imgCache = {};
     function productImg(p, sizeIdx) {
       const idx = sizeIdx || 0;
+      // 有放自己的照片就優先使用：先找該款式的 img，再找商品共用的 img
+      if (p.sizes[idx] && p.sizes[idx].img) return p.sizes[idx].img;
+      if (p.img) return p.img;
       const key = p.id + "_" + idx;
       if (!imgCache[key]) {
         const art = Object.assign({}, p.art, (p.sizes[idx] && p.sizes[idx].art) || {});
@@ -938,11 +1006,12 @@
     const products = [
       /* ---------- 木吉他 ---------- */
       { id: 1, name: "入門合板民謠吉他 41 吋", category: "木吉他", basePrice: 2680, sold: 412, hot: true,
+        // img: "images/guitar-1.jpg",   // ← 把這行前面的 // 刪掉，並換成你自己的照片檔名
         desc: "雲杉合板面板，音色明亮、價格親民，初學者首選的第一把吉他。",
         art: { t: "acoustic", ...NAT },
         sizes: [
-          { label: "原木色", extra: 0, stock: 14 },
-          { label: "經典黑", extra: 0, stock: 6, art: BLK },
+          { label: "原木色", extra: 0, stock: 6 },
+          { label: "經典黑", extra: 0, stock: 3, art: BLK },
           { label: "日落漸層", extra: 100, stock: 0, art: SUN }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "新手全配 Combo（琴袋 + Capo + 調音器 + Pick）", extra: 650 }] },
@@ -950,32 +1019,32 @@
         desc: "西加雲杉單板面板，共鳴飽滿、低頻沉穩，適合彈唱與指彈。",
         art: { t: "acoustic", top: "#efd49c", side: "#6b3a1b", board: "#2b1a0f", neck: "#9a6a3a" },
         sizes: [
-          { label: "41 吋標準桶身", extra: 0, stock: 9 },
-          { label: "40 吋旅行桶身", extra: -200, stock: 3 }
+          { label: "41 吋標準桶身", extra: 0, stock: 4 },
+          { label: "40 吋旅行桶身", extra: -200, stock: 2 }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "進階 Combo（加厚琴袋 + Capo + 調音器）", extra: 800 }] },
       { id: 3, name: "桃花心木全單板吉他 OM 桶", category: "木吉他", basePrice: 7200, sold: 143,
         desc: "溫暖細膩的中高頻表現，琴頸手感滑順，長時間練習也不易疲勞。",
         art: { t: "acoustic", top: "#c9824a", top2: "#8e4a22", side: "#4a2410", board: "#24150b", neck: "#7a4a26" },
         sizes: [
-          { label: "41 吋 OM 桶身", extra: 0, stock: 5 },
-          { label: "缺角 Cutaway（高把位好按）", extra: 500, stock: 2 }
+          { label: "41 吋 OM 桶身", extra: 0, stock: 3 },
+          { label: "缺角 Cutaway（高把位好按）", extra: 500, stock: 1 }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "進階演出 Combo（硬殼琴盒 + 揹帶 + 備用弦）", extra: 1200 }] },
       { id: 4, name: "旅行木吉他 36 吋", category: "木吉他", basePrice: 3200, sold: 97,
         desc: "輕巧小琴身，露營、旅行、通勤都方便攜帶，音量依然足夠。",
         art: { t: "acoustic", top: "#e6c88c", side: "#80502a", board: "#2b1a0f", neck: "#a8763f" },
         sizes: [
-          { label: "36 吋旅行款", extra: 0, stock: 8 },
-          { label: "34 吋兒童款", extra: -200, stock: 4 }
+          { label: "36 吋旅行款", extra: 0, stock: 30 },
+          { label: "34 吋兒童款", extra: -200, stock: 18 }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "附加厚琴袋", extra: 450 }] },
       { id: 5, name: "電箱木吉他 EQ 拾音款", category: "木吉他", basePrice: 8900, sold: 61,
         desc: "內建拾音器與等化器，可直接接音箱或混音器，舞台演出首選。",
         art: { t: "acoustic", ...SUN },
         sizes: [
-          { label: "41 吋缺角 EQ 款", extra: 0, stock: 4 },
-          { label: "12 弦電箱款", extra: 800, stock: 1 }
+          { label: "41 吋缺角 EQ 款", extra: 0, stock: 45 },
+          { label: "12 弦電箱款", extra: 800, stock: 25 }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "演出 Combo（導線 + 硬殼琴盒）", extra: 1500 }] },
 
@@ -984,9 +1053,9 @@
         desc: "經典雙切角琴身與三顆單線圈拾音器，清脆明亮，百搭各種曲風。",
         art: { t: "strat", body: "#ee8a2e", body2: "#b8530f", pg: "#f4efe0", neck: "#d9b27a", board: "#5b3a22" },
         sizes: [
-          { label: "日落橘", extra: 0, stock: 7 },
-          { label: "經典黑", extra: 0, stock: 5, art: { body: "#2c2c31", body2: "#0e0e11", pg: "#ffffff" } },
-          { label: "珍珠白", extra: 100, stock: 2, art: { body: "#f6f3ea", body2: "#cdc6b2", pg: "#1a1a1a" } },
+          { label: "日落橘", extra: 0, stock: 4 },
+          { label: "經典黑", extra: 0, stock: 3, art: { body: "#2c2c31", body2: "#0e0e11", pg: "#ffffff" } },
+          { label: "珍珠白", extra: 100, stock: 1, art: { body: "#f6f3ea", body2: "#cdc6b2", pg: "#1a1a1a" } },
           { label: "湖水藍", extra: 100, stock: 0, art: { body: "#43aacb", body2: "#1b6c8a", pg: "#f4efe0" } }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "練習 Combo（10W 音箱 + 導線 + Pick）", extra: 2400 }] },
@@ -995,7 +1064,7 @@
         art: { t: "lp", body: "#b3182f", body2: "#5a0a15", neck: "#c9a26a", board: "#3a2414", bind: "#f3e6c4" },
         sizes: [
           { label: "櫻桃紅", extra: 0, stock: 3 },
-          { label: "金色漸層", extra: 200, stock: 6, art: { body: "#edc455", body2: "#98650f" } },
+          { label: "金色漸層", extra: 200, stock: 4, art: { body: "#edc455", body2: "#98650f" } },
           { label: "經典黑", extra: 0, stock: 1, art: { body: "#2a2a2e", body2: "#0b0b0d" } }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "演出 Combo（硬殼琴盒 + 揹帶 + 導線）", extra: 1800 }] },
@@ -1003,16 +1072,16 @@
         desc: "輕量琴身、好上手的入門款，價格實惠，讓你輕鬆開始搖滾夢。",
         art: { t: "strat", body: "#2c2c31", body2: "#0e0e11", pg: "#ffffff", neck: "#d9b27a", board: "#5b3a22" },
         sizes: [
-          { label: "經典黑", extra: 0, stock: 12 },
-          { label: "熱情紅", extra: 0, stock: 9, art: { body: "#d6262f", body2: "#7d0f16", pg: "#f4efe0" } }
+          { label: "經典黑", extra: 0, stock: 14 },
+          { label: "熱情紅", extra: 0, stock: 11, art: { body: "#d6262f", body2: "#7d0f16", pg: "#f4efe0" } }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "新手 Combo（10W 音箱 + 導線 + 背帶）", extra: 2100 }] },
       { id: 9, name: "入門電吉他 LP 型", category: "電吉他", basePrice: 5500, sold: 86,
         desc: "渾厚溫暖的 LP 外型入門款，適合練習搖滾與藍調。",
         art: { t: "lp", body: "#d1893a", body2: "#6a3512", neck: "#c9a26a", board: "#3a2414", bind: "#f3e6c4" },
         sizes: [
-          { label: "棕色漸層", extra: 0, stock: 8 },
-          { label: "經典黑", extra: 0, stock: 4, art: { body: "#2a2a2e", body2: "#0b0b0d" } }
+          { label: "棕色漸層", extra: 0, stock: 30 },
+          { label: "經典黑", extra: 0, stock: 22, art: { body: "#2a2a2e", body2: "#0b0b0d" } }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "新手 Combo（10W 音箱 + 導線）", extra: 2200 }] },
 
@@ -1021,8 +1090,8 @@
         desc: "音色明亮輕快，體積小巧好攜帶，零基礎也能快速上手彈奏。",
         art: { t: "uke", top: "#d79a52", top2: "#a8672a", side: "#6b3e16", board: "#2b1a0f", neck: "#9a6a3a" },
         sizes: [
-          { label: "21 吋 Soprano", extra: 0, stock: 12 },
-          { label: "23 吋 Concert", extra: 250, stock: 7 },
+          { label: "21 吋 Soprano", extra: 0, stock: 6 },
+          { label: "23 吋 Concert", extra: 250, stock: 3 },
           { label: "26 吋 Tenor", extra: 500, stock: 0 }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "隨行 Combo（琴袋 + 夾式調音器 + Pick）", extra: 350 }] },
@@ -1030,16 +1099,16 @@
         desc: "全單板桃花心木，音色溫潤厚實，越彈越好聽。",
         art: { t: "uke", top: "#b8703c", top2: "#7e4220", side: "#43200f", board: "#24150b", neck: "#7a4a26" },
         sizes: [
-          { label: "23 吋 Concert", extra: 0, stock: 5 },
-          { label: "26 吋 Tenor", extra: 400, stock: 2 }
+          { label: "23 吋 Concert", extra: 0, stock: 3 },
+          { label: "26 吋 Tenor", extra: 400, stock: 1 }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "附硬殼琴盒", extra: 700 }] },
       { id: 12, name: "彩色入門烏克麗麗 21 吋", category: "烏克麗麗", basePrice: 1280, sold: 389, hot: true,
         desc: "繽紛烤漆，價格親民，送禮自用兩相宜，是最受歡迎的入門款。",
         art: { t: "uke", top: "#f08fb0", side: "#c0507a", board: "#2b1a0f", neck: "#d9b27a" },
         sizes: [
-          { label: "粉紅", extra: 0, stock: 15 },
-          { label: "天空藍", extra: 0, stock: 9, art: { top: "#7ec3ea", side: "#3a86b6" } },
+          { label: "粉紅", extra: 0, stock: 12 },
+          { label: "天空藍", extra: 0, stock: 8, art: { top: "#7ec3ea", side: "#3a86b6" } },
           { label: "薄荷綠", extra: 0, stock: 3, art: { top: "#8fd9b5", side: "#3c9a73" } },
           { label: "檸檬黃", extra: 0, stock: 0, art: { top: "#f6d94a", side: "#bd9a10" } }
         ],
@@ -1048,8 +1117,8 @@
         desc: "內建拾音系統，可接音箱演出，街頭表演與舞台都適用。",
         art: { t: "uke", top: "#e3b873", top2: "#b8803a", side: "#5e3416", board: "#2b1a0f", neck: "#9a6a3a" },
         sizes: [
-          { label: "23 吋 Concert EQ", extra: 0, stock: 4 },
-          { label: "26 吋 Tenor EQ", extra: 300, stock: 2 }
+          { label: "23 吋 Concert EQ", extra: 0, stock: 110 },
+          { label: "26 吋 Tenor EQ", extra: 300, stock: 70 }
         ],
         bundles: [{ label: "單琴主機", extra: 0 }, { label: "附導線", extra: 300 }] },
 
@@ -1058,24 +1127,24 @@
         desc: "彈簧力道均勻不跑音，單手即可快速夾放，輕量鋁合金材質。",
         art: { t: "capo", c: "#222", neck: "#9a6a3a" },
         sizes: [
-          { label: "曜石黑", extra: 0, stock: 20 },
-          { label: "香檳金", extra: 30, stock: 6, art: { c: "#d4b06a" } },
-          { label: "玫瑰金", extra: 30, stock: 2, art: { c: "#d98a8a" } },
+          { label: "曜石黑", extra: 0, stock: 8 },
+          { label: "香檳金", extra: 30, stock: 3, art: { c: "#d4b06a" } },
+          { label: "玫瑰金", extra: 30, stock: 1, art: { c: "#d98a8a" } },
           { label: "銀色", extra: 0, stock: 0, art: { c: "#c9ccd1" } }
         ] },
       { id: 15, name: "弧形指板專用 Capo", category: "Capo 變調夾", basePrice: 520, sold: 52,
         desc: "貼合電吉他弧形指板，夾持穩固、不易按壞音準。",
         art: { t: "capo", c: "#3a3a40", neck: "#d9b27a", bg: "gray" },
         sizes: [
-          { label: "霧黑", extra: 0, stock: 10 },
-          { label: "銀色", extra: 0, stock: 4, art: { c: "#c9ccd1" } }
+          { label: "霧黑", extra: 0, stock: 40 },
+          { label: "銀色", extra: 0, stock: 25, art: { c: "#c9ccd1" } }
         ] },
       { id: 16, name: "烏克麗麗專用迷你 Capo", category: "Capo 變調夾", basePrice: 260, sold: 71,
         desc: "輕巧迷你，專為烏克麗麗窄指板設計，不會影響手感。",
         art: { t: "capo", c: "#2f6f9f", neck: "#b8803a", bg: "blue" },
         sizes: [
-          { label: "海洋藍", extra: 0, stock: 14 },
-          { label: "活力橘", extra: 0, stock: 5, art: { c: "#e8742a" } }
+          { label: "海洋藍", extra: 0, stock: 30 },
+          { label: "活力橘", extra: 0, stock: 15, art: { c: "#e8742a" } }
         ] },
 
       /* ---------- 琴弦 ---------- */
@@ -1083,29 +1152,29 @@
         desc: "磷青銅材質，音色溫暖明亮，防鏽塗層延長使用壽命。",
         art: { t: "strings", pack: "#8a5a22", coil: "#e2b657", brand: "ACOUSTIC", label: "磷青銅木吉他弦", sub: "Phosphor Bronze", bg: "warm" },
         sizes: [
-          { label: "010-047 特輕", extra: 0, stock: 15, art: { sub: "010-047 特輕" } },
-          { label: "011-052 輕", extra: 0, stock: 9, art: { sub: "011-052 輕" } },
-          { label: "012-053 中", extra: 0, stock: 3, art: { sub: "012-053 中" } }
+          { label: "010-047 特輕", extra: 0, stock: 25, art: { sub: "010-047 特輕" } },
+          { label: "011-052 輕", extra: 0, stock: 15, art: { sub: "011-052 輕" } },
+          { label: "012-053 中", extra: 0, stock: 8, art: { sub: "012-053 中" } }
         ] },
       { id: 18, name: "鍍鎳電吉他弦", category: "琴弦", basePrice: 380, sold: 124,
         desc: "鍍鎳鋼芯琴弦，音色清脆、回應快速，適合各種電吉他曲風。",
         art: { t: "strings", pack: "#24467a", coil: "#d6d9de", brand: "ELECTRIC", label: "鍍鎳電吉他弦", sub: "Nickel Plated", bg: "blue" },
         sizes: [
-          { label: "009-042 特輕", extra: 0, stock: 14, art: { sub: "009-042 特輕" } },
-          { label: "010-046 標準", extra: 0, stock: 8, art: { sub: "010-046 標準" } }
+          { label: "009-042 特輕", extra: 0, stock: 35, art: { sub: "009-042 特輕" } },
+          { label: "010-046 標準", extra: 0, stock: 25, art: { sub: "010-046 標準" } }
         ] },
       { id: 19, name: "烏克麗麗尼龍弦", category: "琴弦", basePrice: 250, sold: 88,
         desc: "柔軟尼龍材質，音色圓潤，手感舒適不傷指。",
         art: { t: "strings", pack: "#2f7a5a", coil: "#f3f0e6", brand: "UKULELE", label: "烏克麗麗尼龍弦", sub: "Nylon Strings", bg: "green" },
         sizes: [
-          { label: "Soprano / Concert 通用", extra: 0, stock: 16 },
-          { label: "Tenor 專用", extra: 0, stock: 7 }
+          { label: "Soprano / Concert 通用", extra: 0, stock: 90 },
+          { label: "Tenor 專用", extra: 0, stock: 60 }
         ] },
       { id: 20, name: "磷青銅木吉他弦 3 入囤貨組", category: "琴弦", basePrice: 1050, sold: 66,
         desc: "一次買齊三套，換弦不用愁，比單買更划算。",
         art: { t: "strings", pack: "#6b4216", coil: "#e2b657", brand: "ACOUSTIC x3", label: "木吉他弦 3 入組", sub: "Phosphor Bronze ×3", bg: "sand" },
         sizes: [
-          { label: "011-052 輕 ×3", extra: 0, stock: 6 },
+          { label: "011-052 輕 ×3", extra: 0, stock: 4 },
           { label: "010-047 特輕 ×3", extra: 0, stock: 0 }
         ] },
 
@@ -1114,30 +1183,30 @@
         desc: "20mm 高密度泡棉內襯與雙肩背帶設計，前袋可收納樂譜與配件。",
         art: { t: "bag", kind: "guitar", c: "#3b3f48", dark: "#15171b" },
         sizes: [
-          { label: "41 吋木吉他適用", extra: 0, stock: 12 },
-          { label: "36 / 38 吋旅行琴適用", extra: -90, stock: 5 }
+          { label: "41 吋木吉他適用", extra: 0, stock: 5 },
+          { label: "36 / 38 吋旅行琴適用", extra: -90, stock: 3 }
         ] },
       { id: 22, name: "電吉他專用琴袋", category: "琴袋與琴架", basePrice: 990, sold: 92,
         desc: "針對電吉他琴身設計，加厚防震，雙肩可背，外出演出更安心。",
         art: { t: "bag", kind: "guitar", c: "#2e4a3a", dark: "#101b15" },
         sizes: [
-          { label: "經典黑", extra: 0, stock: 10, art: { c: "#2a2a2e", dark: "#0c0c0e" } },
-          { label: "軍綠", extra: 0, stock: 3 }
+          { label: "經典黑", extra: 0, stock: 18, art: { c: "#2a2a2e", dark: "#0c0c0e" } },
+          { label: "軍綠", extra: 0, stock: 10 }
         ] },
       { id: 23, name: "烏克麗麗防潑水琴袋", category: "琴袋與琴架", basePrice: 420, sold: 109,
         desc: "防潑水布料搭配泡棉內襯，輕巧好背，保護小琴不受碰撞。",
         art: { t: "bag", kind: "uke", c: "#c25a78", dark: "#4a1c2c", bg: "rose" },
         sizes: [
-          { label: "21 吋 Soprano 適用", extra: 0, stock: 14 },
-          { label: "23 吋 Concert 適用", extra: 50, stock: 8 },
+          { label: "21 吋 Soprano 適用", extra: 0, stock: 25 },
+          { label: "23 吋 Concert 適用", extra: 50, stock: 15 },
           { label: "26 吋 Tenor 適用", extra: 100, stock: 0 }
         ] },
       { id: 24, name: "折疊吉他落地架", category: "琴袋與琴架", basePrice: 680, sold: 144,
         desc: "接觸面包覆柔軟泡棉保護琴身烤漆，底部防滑設計，居家練琴必備。",
         art: { t: "stand", c: "#e8742a" },
         sizes: [
-          { label: "木吉他 / 電吉他通用款", extra: 0, stock: 25 },
-          { label: "加高加固款", extra: 120, stock: 4, art: { c: "#2f8f6a" } }
+          { label: "木吉他 / 電吉他通用款", extra: 0, stock: 7 },
+          { label: "加高加固款", extra: 120, stock: 3, art: { c: "#2f8f6a" } }
         ] },
 
       /* ---------- 其他配件 ---------- */
@@ -1145,39 +1214,39 @@
         desc: "高靈敏度夾式調音器，彩色大螢幕，吉他、貝斯、烏克麗麗皆適用。",
         art: { t: "tuner", c: "#1b1b1e" },
         sizes: [
-          { label: "經典黑", extra: 0, stock: 30 },
-          { label: "珍珠白", extra: 0, stock: 11, art: { c: "#e9e7e1" } },
+          { label: "經典黑", extra: 0, stock: 9 },
+          { label: "珍珠白", extra: 0, stock: 4, art: { c: "#e9e7e1" } },
           { label: "櫻花粉", extra: 0, stock: 2, art: { c: "#ef9ab5" } }
         ] },
       { id: 26, name: "吉他 Pick 彈片組（12 入）", category: "其他配件", basePrice: 120, sold: 267,
         desc: "多色混搭 12 片裝，一次試遍不同厚度，找到最適合你的手感。",
         art: { t: "picks", cols: ["#e8742a", "#2f8f6a", "#2f6f9f", "#d6262f", "#f2c230"] },
         sizes: [
-          { label: "0.46mm 薄", extra: 0, stock: 40 },
-          { label: "0.71mm 中", extra: 0, stock: 22 },
+          { label: "0.46mm 薄", extra: 0, stock: 10 },
+          { label: "0.71mm 中", extra: 0, stock: 6 },
           { label: "1.00mm 厚", extra: 0, stock: 0 }
         ] },
       { id: 27, name: "皮革吉他背帶", category: "其他配件", basePrice: 480, sold: 83,
         desc: "柔軟仿皮材質，加寬肩墊減輕壓力，適用木吉他與電吉他。",
         art: { t: "strap", c: "#7b4a24", dk: "#3b2412" },
         sizes: [
-          { label: "經典棕", extra: 0, stock: 9 },
-          { label: "沉穩黑", extra: 0, stock: 5, art: { c: "#2b2b2e", dk: "#111" } },
-          { label: "酒紅", extra: 0, stock: 1, art: { c: "#7a1f2e", dk: "#3a0d15" } }
+          { label: "經典棕", extra: 0, stock: 60 },
+          { label: "沉穩黑", extra: 0, stock: 40, art: { c: "#2b2b2e", dk: "#111" } },
+          { label: "酒紅", extra: 0, stock: 20, art: { c: "#7a1f2e", dk: "#3a0d15" } }
         ] },
       { id: 28, name: "吉他導線 3 米", category: "其他配件", basePrice: 350, sold: 77,
         desc: "高屏蔽低雜訊導線，耐拉扯接頭，連接電吉他與音箱必備。",
         art: { t: "cable", c: "#1f1f23" },
         sizes: [
-          { label: "直頭 - 直頭", extra: 0, stock: 15 },
-          { label: "直頭 - L 型頭", extra: 50, stock: 4 }
+          { label: "直頭 - 直頭", extra: 0, stock: 110 },
+          { label: "直頭 - L 型頭", extra: 50, stock: 80 }
         ] },
       { id: 29, name: "練習用電吉他音箱", category: "其他配件", basePrice: 1980, sold: 194, hot: true,
         desc: "體積小、音色乾淨，內建破音效果與耳機孔，居家練習不擾鄰。",
         art: { t: "amp", c: "#1d1d20", w: "10W" },
         sizes: [
-          { label: "10W 入門款", extra: 0, stock: 6, art: { w: "10W" } },
-          { label: "20W 含破音", extra: 1000, stock: 3, art: { w: "20W", c: "#3b2a1a", grill: "#c9b98e" } }
+          { label: "10W 入門款", extra: 0, stock: 22, art: { w: "10W" } },
+          { label: "20W 含破音", extra: 1000, stock: 12, art: { w: "20W", c: "#3b2a1a", grill: "#c9b98e" } }
         ] }
     ];
     products.forEach(p => { if (!p.bundles) p.bundles = [{ label: "單品", extra: 0 }]; });
@@ -1325,6 +1394,7 @@
       if (currentUser) {
         const hasWelcome = unusedVouchers().some(v => v.code === "WELCOME100");
         h.innerHTML = `${igBtn}${adminBtn}<span class="user-chip">✉️ ${esc(currentUser.name)}</span>
+          <button class="auth-btn" onclick="openWish()">❤️ 我的最愛${wishList().length ? " (" + wishList().length + ")" : ""}</button>
           <button class="auth-btn" onclick="openOrders()">我的訂單</button>
           <button class="logout-btn" onclick="logoutUser()">登出</button>${cartBtn}`;
         notice.className = "guest-notice logged-in";
@@ -1354,6 +1424,7 @@
         <div class="card-img-wrap">
           <img src="${productImg(p, 0)}" alt="${esc(p.name)}" />
           <span class="cat-tag">${esc(p.category)}</span>
+          <button class="wish-btn ${isWished(p.id) ? "on" : ""}" onclick="toggleWish(${p.id})" title="加入我的最愛" aria-label="加入我的最愛">${isWished(p.id) ? "♥" : "♡"}</button>
           ${rank ? `<span class="rank-badge">🔥 熱銷 No.${rank}</span>` : ""}
           ${sold ? `<div class="soldout-mask">已售完</div>` : ""}
           ${low ? `<span class="low-badge">⚠ 僅剩 ${total} 件</span>` : ""}
@@ -1361,6 +1432,7 @@
         <div class="card-body">
           <h3 class="card-title">${esc(p.name)}</h3>
           <p class="card-desc">${esc(p.desc)}</p>
+          ${rateLine(p.id)}
           ${p.sold ? `<div class="sold-count">已售出 ${p.sold} 件</div>` : ""}
           <div class="card-footer">
             <span class="price">${formatNTD(minP)} 起</span>
@@ -1419,8 +1491,11 @@
       selectedSizeIndex = first >= 0 ? first : 0;
       document.getElementById("modalTitle").textContent = activeProduct.name;
       document.getElementById("modalDesc").textContent = activeProduct.desc;
+      rvShowAll = false; rvDraft = { rating: 0, text: "" };
       renderModalAll();
+      renderRelated();
       document.getElementById("productModal").classList.add("show");
+      document.querySelector("#productModal .modal").scrollTop = 0;
     }
 
     function renderModalAll() {
@@ -1452,6 +1527,8 @@
       document.getElementById("modalQtyText").textContent = modalQty;
       document.getElementById("modalPrice").textContent = formatNTD(getConfiguredPrice() * modalQty);
       renderModalAction(rem);
+      renderModalWish();
+      renderReviewSection();
     }
 
     function renderModalAction(rem) {
@@ -1893,6 +1970,7 @@
       document.getElementById("adminTabs").innerHTML =
         `<button class="admin-tab ${adminTab === "fb" ? "active" : ""}" onclick="setAdminTab('fb')">顧客意見（待回覆 ${pending}）</button>
          <button class="admin-tab ${adminTab === "orders" ? "active" : ""}" onclick="setAdminTab('orders')">訂單管理（${orders.length}）</button>
+         <button class="admin-tab ${adminTab === "reviews" ? "active" : ""}" onclick="setAdminTab('reviews')">評價管理（${userReviews().length}）</button>
          <button class="admin-tab ${adminTab === "stock" ? "active" : ""}" onclick="setAdminTab('stock')">庫存管理</button>`;
       const body = document.getElementById("adminBody");
 
@@ -1906,6 +1984,9 @@
           </div>`).join("") : `<div class="empty-msg">目前沒有顧客意見。</div>`;
       } else if (adminTab === "orders") {
         body.innerHTML = orders.length ? orders.map(o => orderCard(o, true)).join("") : `<div class="empty-msg">目前沒有訂單。</div>`;
+      } else if (adminTab === "reviews") {
+        const ur = userReviews();
+        body.innerHTML = `<p style="font-size:0.82rem;color:var(--muted);">此處只顯示顧客實際留下的評價；標示「示範資料」的範例評價不在此管理。</p>` + (ur.length ? ur.map(r => `<div class="rv-item"><div class="rv-meta"><strong>${esc(r.name)}</strong><span class="stars">${stars(r.rating)}</span><span>${esc(pById(r.pid) ? pById(r.pid).name : "")}</span><span>${esc(r.time)}</span><span>✉ ${esc(r.email)}</span></div><div class="rv-text">${esc(r.text)}</div><button class="small-btn danger" onclick="adminDeleteReview('${r.id}')">刪除</button></div>`).join("") : `<div class="empty-msg">目前沒有顧客留下的評價。</div>`);
       } else {
         let rows = "";
         products.forEach(p => p.sizes.forEach((s, i) => {
@@ -1933,13 +2014,219 @@
       const o = list.find(x => x.id === id);
       if (o) { o.status = status; lsSet(KEYS.orders, list); toast("訂單狀態已更新"); }
     }
+    const MAX_STOCK_PER_PRODUCT = 200; // 每個商品（所有款式合計）庫存上限
     function adminSetStock(pid, idx, v) {
-      stockState[pid + "_" + idx] = Math.max(0, parseInt(v, 10) || 0);
-      saveStock(); renderCatalogAll(); toast("庫存已更新");
+      let n = Math.max(0, parseInt(v, 10) || 0);
+      const p = pById(pid);
+      const others = p.sizes.reduce((a, s, i) => a + (i === idx ? 0 : getStock(pid, i)), 0);
+      const room = Math.max(0, MAX_STOCK_PER_PRODUCT - others);
+      const clamped = n > room;
+      if (clamped) n = room;
+      stockState[pid + "_" + idx] = n;
+      saveStock(); renderCatalogAll();
+      if (clamped) { toast(`每個商品庫存合計上限為 ${MAX_STOCK_PER_PRODUCT} 件，已自動調整為 ${n}`); renderAdmin(); }
+      else toast("庫存已更新");
     }
     function adminResetStock() {
       if (!confirm("確定要將所有庫存重置為初始值嗎？")) return;
       stockState = initialStock(); saveStock(); renderAdmin(); renderCatalogAll(); renderCart(); toast("庫存已重置");
+    }
+
+    /* =========================================================
+       商品評價（含示範資料）／我的最愛／搭配推薦
+       ========================================================= */
+    // 各商品的示範評分（作業示範用，頁面上會標示「示範資料」）
+    const SEED_RATINGS = {
+      1: [5,5,4,5,4,5,4,5,5,4,5,4], 2: [5,4,5,5,4,5,4,5], 3: [5,5,4,5,5], 4: [4,4,5,3,4,4], 5: [4,3,5,4,3],
+      6: [5,4,5,4,5,5,4,4,5,5], 7: [5,5,4,5,5,4], 8: [4,5,4,4,5,4,3,5], 9: [4,4,3,4,5],
+      10: [5,4,5,5,4,5,4,5,5], 11: [5,5,4,5], 12: [4,5,4,5,5,4,3,5,4], 13: [3,2,4,3,3],
+      14: [5,5,4,5,4,4,5,5], 15: [4,4,5,3], 16: [5,4,4,5,3],
+      17: [4,5,4,4,5,4], 18: [4,4,5,3,4], 19: [3,4,3,4,3], 20: [5,4,5,5],
+      21: [5,5,4,5,4,5], 22: [4,4,5,4], 23: [4,5,4,3,5], 24: [5,4,4,5,5],
+      25: [5,5,4,5,4,5,5], 26: [5,5,4,4,5,5], 27: [4,3,4,3,4], 28: [3,3,4,2,3], 29: [4,5,4,4,3,5,4]
+    };
+    const SEED_POOL = {
+      "木吉他": {
+        5: ["音色比預期好很多，新手練習完全夠用！","做工很細緻，琴頸手感順，愛不釋手","包裝完整，到貨音準穩定，超滿意","彈唱很有共鳴，朋友都說好聽","外型漂亮，拍照也好看，CP 值很高","琴身沒有瑕疵，出貨也很快，推薦"],
+        4: ["整體不錯，CP 值高，只是弦距稍高","音色溫暖，新弦要多調幾次音","外觀很美，細看有一點點小瑕疵","適合入門，進階後可能想升級","出貨速度快，音色中規中矩"],
+        3: ["價格合理但音色普通，期待沒那麼高","新琴弦距偏高，需要自己再調整","做工尚可，細節處理還能更好"] },
+      "電吉他": {
+        5: ["音色清脆有力，搭配破音很搖滾！","琴頸很順手，拾音器反應好","外型帥氣，彈起來很有感覺","以這個價位來說非常超值","到貨狀態良好，馬上就能開彈","電路安靜，雜音很少，滿意"],
+        4: ["整體不錯，出廠弦偏舊，建議換新弦","手感很好，只是旋鈕有點鬆","音色多變，適合新手練習各種風格","外觀漂亮，烤漆有一點點小瑕疵","CP 值高，進階可考慮升級拾音器"],
+        3: ["音色普通，需要自己再調拾音器高度","旋鈕和接頭質感一般，價格看得出來","出廠音準與弦高要自己調整"] },
+      "烏克麗麗": {
+        5: ["音色明亮好聽，新手一天就學會幾首歌！","琴身很輕巧，帶出門超方便","顏色漂亮，送朋友對方很喜歡","音準穩定，不容易跑音","做工細緻，摸起來很溫潤","彈唱很有成就感，推薦給新手"],
+        4: ["整體不錯，新琴弦會慢慢拉開，要多調音","外觀可愛，音量中等","CP 值高，適合入門","手感好，琴頭小瑕疵不影響使用","出貨快，包裝安全"],
+        3: ["音量偏小，期待值太高有點落差","前期很容易跑音，要常調音","做工普通，價格算合理"] },
+      "Capo 變調夾": {
+        5: ["夾得很穩，不會悶音，超好用","單手就能操作，彈唱很方便","質感比預期好，沒有雜音","價格便宜又耐用","顏色好看，夾在琴頸上很搭","彈簧力道剛好，不會把音夾偏"],
+        4: ["好用，只是顏色跟圖片稍有色差","夾力夠，但有點偏緊","性價比高，每個吉他手都該備一個","外觀簡潔，輕巧不佔空間","整體不錯，細節還能更精緻"],
+        3: ["夾力普通，高把位偶爾會悶音","外觀普通，希望再多一點顏色","用起來還可以，不太耐用的感覺"] },
+      "琴弦": {
+        5: ["音色清亮，手感滑順，換完差很多","防鏽塗層很實用，兩週後還是亮亮的","價格實在，換弦就買這家","新弦穩定，不容易走音","包裝完整，出貨很快","手感舒服，不傷手指"],
+        4: ["音色不錯，剛換上要拉幾次才穩","整體很划算，磨耗速度正常","適合日常練習，錄音也夠用","手感好，有一根弦稍微偏緊","CP 值高，會回購"],
+        3: ["音色普通，壽命比預期短","剛換上容易走音","價格合理，但沒有特別驚喜"] },
+      "琴袋與琴架": {
+        5: ["厚度夠，保護力很放心","背起來很舒服，口袋容量大","做工扎實，拉鍊很順","支撐穩固，吉他放上去很安心","尺寸剛好，和描述一致","質感很好，性價比高"],
+        4: ["整體不錯，拉鍊有點緊","外觀好看，背帶稍細","收納方便，輕便好攜帶","防潑水效果不錯","CP 值高，只是氣味稍重"],
+        3: ["材質普通，容量比想像小","背帶有點不夠舒適","保護性尚可，不建議長期重載"] },
+      "其他配件": {
+        5: ["使用起來很順手，CP 值很高","質感比預期好，推薦！","精準好用，新手必備","到貨快，包裝完整","價格實在，功能完整","外觀好看，用起來沒問題"],
+        4: ["整體不錯，說明書可以再清楚些","好用，小缺點是顏色略有差異","適合入門，進階用還能再升級","出貨快，品質穩定","CP 值高，會再回購"],
+        3: ["功能普通，沒有特別亮點","用了一陣子有些小問題","價格合理，但質感一般"] }
+    };
+    const SEED_OVERRIDE = {
+      13: { 3: ["拾音器聲音有點悶，要調 EQ 很久","外型還行，但接音箱有些雜音","價格偏高，音色跟一般款差不多"], 2: ["接上音箱會有明顯電流聲，期待落差大"] },
+      28: { 3: ["導線偏硬，收納不好捲","用了一個月接頭有點鬆","有一點點雜音，價格普通"], 2: ["第二週接頭就接觸不良"] }
+    };
+    const SEED_NAMES = ["小明","阿豪","Emily","Kevin","小雨","志偉","Jessica","阿傑","Amy","大衛","小安","Wendy","阿宏","Peggy","Leo","小文","Joyce","阿凱","Mandy","Jason"];
+
+    const SEED = (function () {
+      const out = {};
+      products.forEach(p => {
+        const counters = {};
+        out[p.id] = (SEED_RATINGS[p.id] || []).map((r, i) => {
+          const pool = (SEED_OVERRIDE[p.id] && SEED_OVERRIDE[p.id][r]) || SEED_POOL[p.category][r] || SEED_POOL[p.category][3];
+          counters[r] = (counters[r] || 0) + 1;
+          return {
+            id: "S" + p.id + "_" + i, pid: p.id, rating: r, sample: true,
+            name: SEED_NAMES[(p.id * 5 + i * 7) % SEED_NAMES.length],
+            text: pool[(p.id + counters[r]) % pool.length],
+            time: "2026/12/" + String(1 + (p.id * 3 + i * 2) % 13).padStart(2, "0")
+          };
+        });
+      });
+      return out;
+    })();
+
+    function stars(avg) { const f = Math.round(avg); return "★".repeat(f) + "☆".repeat(5 - f); }
+    function userReviews() { return lsGet(KEYS.reviews, []); }
+    function reviewsFor(pid) { return userReviews().filter(r => r.pid === pid).concat(SEED[pid] || []); }
+    function ratingInfo(pid) {
+      const list = reviewsFor(pid);
+      const count = list.length;
+      return { count, avg: count ? list.reduce((a, r) => a + r.rating, 0) / count : 0 };
+    }
+    function rateLine(pid) {
+      const i = ratingInfo(pid);
+      if (!i.count) return `<div class="card-rate"><span>尚無評價</span></div>`;
+      return `<div class="card-rate"><span class="stars">${stars(i.avg)}</span><b>${i.avg.toFixed(1)}</b><span>(${i.count} 則評價)</span></div>`;
+    }
+
+    let rvShowAll = false, rvDraft = { rating: 0, text: "" };
+    function setRvRating(n) { rvDraft.rating = n; renderReviewSection(); }
+    function today() { const d = new Date(); return d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0"); }
+
+    function renderReviewSection() {
+      const box = document.getElementById("reviewSection");
+      const p = activeProduct;
+      if (!box || !p) return;
+      const all = reviewsFor(p.id), info = ratingInfo(p.id);
+      const bars = [5, 4, 3, 2, 1].map(n => {
+        const c = all.filter(r => r.rating === n).length;
+        return `<div class="rv-bar"><span>${n}★</span><div class="rv-track"><div class="rv-fill" style="width:${info.count ? Math.round(c / info.count * 100) : 0}%"></div></div><span>${c}</span></div>`;
+      }).join("");
+      const mine = currentUser ? userReviews().find(r => r.pid === p.id && r.email === currentUser.email) : null;
+      const labels = ["", "很差", "不太滿意", "普通", "滿意", "非常滿意"];
+      let form;
+      if (!currentUser) form = `<button class="btn-locked" style="width:100%;margin-top:14px;" onclick="promptAuthFromProduct()">🔒 登入會員後即可留下評價</button>`;
+      else if (mine) form = `<div class="rv-done">✅ 您已評價過此商品，感謝您的回饋！</div>`;
+      else {
+        const picks = [1, 2, 3, 4, 5].map(n => `<button type="button" class="rv-star ${n <= rvDraft.rating ? "on" : ""}" onclick="setRvRating(${n})" aria-label="${n} 星">★</button>`).join("");
+        form = `<div class="rv-form"><div class="rv-pick">${picks}<span>${rvDraft.rating ? labels[rvDraft.rating] : "請點選星等"}</span></div>
+          <textarea maxlength="200" placeholder="分享您的使用心得（至少 3 個字）" oninput="rvDraft.text = this.value">${esc(rvDraft.text)}</textarea>
+          <button class="btn-primary-action" style="width:100%;margin-top:8px;" onclick="submitReview()">送出評價</button></div>`;
+      }
+      const shown = rvShowAll ? all : all.slice(0, 5);
+      const items = shown.map(r => `<div class="rv-item"><div class="rv-meta"><strong>${esc(r.name)}</strong><span class="stars">${stars(r.rating)}</span><span>${esc(r.time)}</span>${r.sample ? `<span class="rv-tag">示範資料</span>` : (currentUser && r.email === currentUser.email ? `<span class="rv-tag mine">我的評價</span>` : "")}</div><div class="rv-text">${esc(r.text)}</div></div>`).join("");
+      box.innerHTML = `<h3>⭐ 顧客評價</h3>
+        <div class="rv-sum">
+          <div class="rv-big"><div class="num">${info.count ? info.avg.toFixed(1) : "-"}</div><div class="stars">${info.count ? stars(info.avg) : ""}</div><div style="font-size:0.76rem;color:var(--muted);">${info.count} 則評價</div></div>
+          <div class="rv-bars">${bars}</div>
+        </div>
+        <div class="rv-note">※ 標示「示範資料」的評價為作業示範用的範例內容，並非真實顧客留言；登入會員後您也可以留下自己的評價。</div>
+        ${form}${items}
+        ${all.length > 5 ? `<button class="rv-more" onclick="rvShowAll = !rvShowAll; renderReviewSection();">${rvShowAll ? "收合評價" : "顯示全部 " + all.length + " 則評價"}</button>` : ""}`;
+    }
+
+    function submitReview() {
+      if (!currentUser) return openAuthModal("register");
+      const p = activeProduct; if (!p) return;
+      if (userReviews().some(r => r.pid === p.id && r.email === currentUser.email)) return toast("您已評價過此商品");
+      if (!rvDraft.rating) return toast("請先點選星等（1～5 顆星）");
+      const text = rvDraft.text.trim();
+      if (text.length < 3) return toast("評價內容請至少輸入 3 個字");
+      const list = userReviews();
+      list.unshift({ id: "RV" + Date.now(), pid: p.id, email: currentUser.email, name: currentUser.name, rating: rvDraft.rating, text, time: today() });
+      lsSet(KEYS.reviews, list);
+      rvDraft = { rating: 0, text: "" };
+      toast("✅ 感謝您的評價！");
+      renderReviewSection(); renderCatalogAll();
+    }
+    function adminDeleteReview(id) {
+      if (!confirm("確定要刪除這則評價嗎？")) return;
+      lsSet(KEYS.reviews, userReviews().filter(r => r.id !== id));
+      renderAdmin(); renderCatalogAll(); if (activeProduct) renderReviewSection();
+    }
+
+    /* ---- 我的最愛 ---- */
+    function wishList() { return currentUser ? (lsGet(KEYS.wish, {})[currentUser.email] || []) : []; }
+    function isWished(id) { return wishList().includes(id); }
+    function toggleWish(id) {
+      if (!currentUser) { toast("請先註冊 / 登入會員，才能加入我的最愛"); return openAuthModal("register"); }
+      const all = lsGet(KEYS.wish, {});
+      let l = all[currentUser.email] || [];
+      if (l.includes(id)) { l = l.filter(x => x !== id); toast("已從我的最愛移除"); }
+      else { l = [id].concat(l); toast("❤️ 已加入我的最愛"); }
+      all[currentUser.email] = l;
+      lsSet(KEYS.wish, all);
+      renderCatalogAll(); renderAuthState();
+      if (activeProduct) renderModalWish();
+      if (document.getElementById("wishModal").classList.contains("show")) renderWish();
+    }
+    function renderModalWish() {
+      const b = document.getElementById("modalWishBtn");
+      if (!b || !activeProduct) return;
+      const on = isWished(activeProduct.id);
+      b.className = "wish-chip" + (on ? " on" : "");
+      b.textContent = on ? "♥ 已加入最愛" : "♡ 加入最愛";
+    }
+    function openWish() {
+      if (!currentUser) return openAuthModal("register");
+      renderWish();
+      document.getElementById("wishModal").classList.add("show");
+    }
+    function renderWish() {
+      const ids = wishList();
+      document.getElementById("wishBody").innerHTML = ids.length ? ids.map(id => {
+        const p = pById(id); if (!p) return "";
+        const minP = p.basePrice + Math.min(...p.sizes.map(s => s.extra));
+        return `<div class="wish-row"><img src="${productImg(p, 0)}" alt="${esc(p.name)}" />
+          <div class="wi"><b>${esc(p.name)}</b><span class="price">${formatNTD(minP)} 起</span>${rateLine(p.id)}</div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><button class="btn-view" onclick="closeModal('wishModal'); openProductModal(${p.id})">查看詳情</button><button class="remove-btn" onclick="toggleWish(${p.id})">移除</button></div></div>`;
+      }).join("") : `<div class="empty-msg">還沒有收藏任何商品，點商品圖片右下角的 ♡ 就能加入囉！</div>`;
+    }
+
+    /* ---- 搭配推薦 ---- */
+    // a = 木吉他、e = 電吉他、u = 烏克麗麗；用來判斷哪些商品適合搭配
+    const FAM = { 1:"a",2:"a",3:"a",4:"a",5:"a",6:"e",7:"e",8:"e",9:"e",10:"u",11:"u",12:"u",13:"u",14:"ae",15:"e",16:"u",17:"a",18:"e",19:"u",20:"a",21:"a",22:"e",23:"u",24:"ae",25:"aeu",26:"ae",27:"ae",28:"e",29:"e" };
+    function relatedProducts(p, n) {
+      const fam = FAM[p.id] || "";
+      return products
+        .filter(q => q.id !== p.id && [...fam].some(c => (FAM[q.id] || "").includes(c)))
+        .map(q => ({ q, score: (q.category !== p.category ? 3 : 1) + (q.sold || 0) / 1000 }))
+        .sort((a, b) => b.score - a.score).slice(0, n).map(x => x.q);
+    }
+    function renderRelated() {
+      const box = document.getElementById("relatedSection");
+      const p = activeProduct;
+      if (!box || !p) return;
+      const list = relatedProducts(p, 4);
+      box.innerHTML = list.length ? `<h3>🎁 搭配推薦｜你可能也喜歡</h3><div class="rel-grid">${list.map(q => {
+        const minP = q.basePrice + Math.min(...q.sizes.map(s => s.extra));
+        const i = ratingInfo(q.id);
+        return `<div class="rel-card" onclick="openProductModal(${q.id})"><img src="${productImg(q, 0)}" alt="${esc(q.name)}" /><div><div class="rn">${esc(q.name)}</div>${i.count ? `<div class="stars" style="font-size:0.72rem;">★ ${i.avg.toFixed(1)}</div>` : ""}<div class="rp">${formatNTD(minP)} 起</div></div></div>`;
+      }).join("")}</div>` : "";
     }
 
     /* =========================================================
