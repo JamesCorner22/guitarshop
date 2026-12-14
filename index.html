@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -218,6 +219,16 @@
 
     footer { background: var(--ink); color: #d6cfc4; margin-top: 50px; padding: 26px 20px; text-align: center; font-size: 0.85rem; }
     footer a { color: #fbbf24; cursor: pointer; text-decoration: underline; }
+    .ig-icon { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; background: linear-gradient(45deg, #f9a03f 0%, #e1306c 50%, #833ab4 100%); transition: transform 0.2s, box-shadow 0.2s; }
+    .ig-icon:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 6px 14px rgba(225,48,108,0.35); }
+    .ig-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; color: #fff !important; text-decoration: none !important; font-weight: 800; font-size: 0.9rem; background: linear-gradient(45deg, #f9a03f 0%, #e1306c 50%, #833ab4 100%); transition: transform 0.2s, box-shadow 0.2s; }
+    .ig-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(225,48,108,0.35); }
+    .ig-about { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; font-size: 0.9rem; }
+    .ig-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ig-claim { padding: 10px 18px; border-radius: 999px; border: none; background: var(--ink); color: #fff; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+    .ig-claim:hover { background: var(--accent); }
+    .ig-about b { display: block; font-size: 0.98rem; }
+    .ig-about span { color: var(--muted); font-size: 0.84rem; }
 
     .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(30px); background: var(--ink); color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 200; max-width: 90vw; text-align: center; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -303,6 +314,13 @@
           <p>因為對品質有十足把握，本店所有商品皆為「免退換」商品，下單前請確認款式與尺寸。</p>
         </div>
       </div>
+      <div class="ig-about">
+        <div><b>📸 追蹤我們的 Instagram</b><span>新品上架、樂器實拍與優惠活動，都會第一時間在 IG 公布。<strong style="color:var(--accent-dark);">追蹤後登入會員即可領 NT$ 100 折價券，並可與其他折價券同時使用！</strong></span></div>
+        <div class="ig-actions">
+          <a class="ig-btn" href="https://www.instagram.com/shengyun.music/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> @shengyun.music</a>
+          <button class="ig-claim" onclick="claimFollowCoupon()">🎁 我已追蹤，領取 NT$ 100 折價券</button>
+        </div>
+      </div>
     </section>
 
     <!-- 熱銷 -->
@@ -366,6 +384,7 @@
 
   <footer>
     <div>© 2026 聲韻樂器 Acoustic & Music Shop｜高雄市 三信家商</div>
+    <div style="margin-top:14px;"><a class="ig-btn" href="https://www.instagram.com/shengyun.music/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> 追蹤 Instagram @shengyun.music</a></div>
     <div style="margin-top:6px;">所有商品皆為高品質商品，享免退換保證｜<a onclick="openAdminLogin()">店長後台登入</a></div>
     <div class="demo-foot">
       ⚠️ 本網站為學校作業示範（資訊處理科專題），並非真實商店，無法真正下單、出貨或扣款。請勿輸入真實信用卡號、密碼或個人資料。
@@ -1192,7 +1211,7 @@
     let activeProduct = null, selectedSizeIndex = 0, selectedBundleIndex = 0, modalQty = 1;
     let currentUser = null;
     let cart = ssGet(KEYS.cart, []);
-    let appliedVoucher = null, couponMessage = "", couponIsError = false;
+    let appliedVouchers = [], couponMessage = "", couponIsError = false;
     let pendingVerification = null;
     let isAdmin = ssGet("ss_admin", false);
     let adminTab = "fb";
@@ -1267,7 +1286,7 @@
       currentUser = acc;
       ssSet(KEYS.session, acc.email);
       if (isNew) {
-        appliedVoucher = { code: "WELCOME100", amount: 100 };
+        appliedVouchers = [{ code: "WELCOME100", amount: 100 }];
         couponIsError = false;
         couponMessage = "🎉 首次登入成功！已自動贈送 NT$ 100 折價券 (WELCOME100)";
         alert(`🎉 歡迎 ${acc.name}（${acc.email}）首次登入！\n系統已自動發放 NT$ 100 折價券（代碼：WELCOME100），結帳時可直接抵用！`);
@@ -1280,7 +1299,7 @@
     }
 
     function logoutUser() {
-      currentUser = null; appliedVoucher = null; couponMessage = "";
+      currentUser = null; appliedVouchers = []; couponMessage = "";
       ssSet(KEYS.session, null);
       renderAuthState(); renderCart();
       if (activeProduct) renderModalAll();
@@ -1300,11 +1319,12 @@
       const promoBtn = document.getElementById("heroPromoBtn");
       const qty = cart.reduce((a, i) => a + i.qty, 0);
       const adminBtn = isAdmin ? `<button class="auth-btn" style="border-color:var(--accent);color:var(--accent-dark);" onclick="openAdmin()">🛠 店長後台</button>` : "";
+      const igBtn = `<a class="ig-icon" href="https://www.instagram.com/shengyun.music/" target="_blank" rel="noopener noreferrer" title="Instagram @shengyun.music" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>`;
       const cartBtn = `<button class="cart-btn" onclick="openCart()"><span>購物車</span><span class="cart-count">${qty}</span></button>`;
 
       if (currentUser) {
         const hasWelcome = unusedVouchers().some(v => v.code === "WELCOME100");
-        h.innerHTML = `${adminBtn}<span class="user-chip">✉️ ${esc(currentUser.name)}</span>
+        h.innerHTML = `${igBtn}${adminBtn}<span class="user-chip">✉️ ${esc(currentUser.name)}</span>
           <button class="auth-btn" onclick="openOrders()">我的訂單</button>
           <button class="logout-btn" onclick="logoutUser()">登出</button>${cartBtn}`;
         notice.className = "guest-notice logged-in";
@@ -1313,7 +1333,7 @@
         promoBtn.textContent = hasWelcome ? "已領取 NT$ 100 折價券（前往購物車）" : "前往購物車";
         promoBtn.onclick = openCart;
       } else {
-        h.innerHTML = `${adminBtn}<button class="auth-btn" onclick="openAuthModal('register')">註冊 / 登入</button>${cartBtn}`;
+        h.innerHTML = `${igBtn}${adminBtn}<button class="auth-btn" onclick="openAuthModal('register')">註冊 / 登入</button>${cartBtn}`;
         notice.className = "guest-notice";
         notice.innerHTML = `<div>🔒 <strong>訪客瀏覽模式：</strong>目前僅可瀏覽商品資訊，<strong>完成 Email 驗證並登入後才可購買</strong>，首次登入直接送 <strong>NT$ 100</strong> 折價券！</div>
           <button class="btn-view" onclick="openAuthModal('register')">立即驗證註冊</button>`;
@@ -1487,26 +1507,57 @@
 
     function cartSubtotal() { return cart.reduce((a, i) => a + i.unitPrice * i.qty, 0); }
 
+    const COUPON_DEFS = { WELCOME100: 100, FOLLOW100: 100, MUSIC50: 50 };
+    function isVoucherValid(v, subtotal) {
+      if (v.code === "MUSIC50") return subtotal >= 1500;
+      return unusedVouchers().some(x => x.code === v.code);
+    }
+    function activeVouchers(subtotal) { return appliedVouchers.filter(v => isVoucherValid(v, subtotal)); }
     function voucherDiscount(subtotal) {
-      if (!appliedVoucher || subtotal <= 0) return 0;
-      if (appliedVoucher.code === "MUSIC50" && subtotal < 1500) return 0;
-      if (appliedVoucher.code === "WELCOME100" && !unusedVouchers().some(v => v.code === "WELCOME100")) return 0;
-      return Math.min(appliedVoucher.amount, subtotal);
+      if (subtotal <= 0) return 0;
+      return Math.min(subtotal, activeVouchers(subtotal).reduce((a, v) => a + v.amount, 0));
+    }
+    function voucherLabel(subtotal) { return activeVouchers(subtotal).map(v => v.code).join(" + "); }
+
+    function toggleCoupon(code) {
+      if (appliedVouchers.some(v => v.code === code)) {
+        appliedVouchers = appliedVouchers.filter(v => v.code !== code);
+        couponIsError = false; couponMessage = `已取消套用 ${code}`;
+        return renderCart();
+      }
+      applyCouponCode(code);
     }
 
     function applyCouponCode(input) {
       const code = (input || document.getElementById("couponInput")?.value || "").trim().toUpperCase();
       if (!currentUser) { couponIsError = true; couponMessage = "請先登入會員才能使用折價券"; return renderCart(); }
       if (!cart.length) { couponIsError = true; couponMessage = "購物車內尚無商品"; return renderCart(); }
-      if (code === "WELCOME100") {
-        if (unusedVouchers().some(v => v.code === "WELCOME100")) {
-          appliedVoucher = { code, amount: 100 }; couponIsError = false; couponMessage = "已套用 WELCOME100，折抵 NT$ 100！";
-        } else { appliedVoucher = null; couponIsError = true; couponMessage = "您沒有可使用的 WELCOME100（新人券僅限一次）"; }
-      } else if (code === "MUSIC50") {
-        if (cartSubtotal() >= 1500) { appliedVoucher = { code, amount: 50 }; couponIsError = false; couponMessage = "已套用 MUSIC50，折抵 NT$ 50！"; }
-        else { appliedVoucher = null; couponIsError = true; couponMessage = "MUSIC50 需商品小計滿 NT$ 1,500 才可使用"; }
-      } else { appliedVoucher = null; couponIsError = true; couponMessage = "折價券無效，請輸入 WELCOME100 或 MUSIC50"; }
+      if (!(code in COUPON_DEFS)) { couponIsError = true; couponMessage = "折價券無效，請輸入 WELCOME100、FOLLOW100 或 MUSIC50"; return renderCart(); }
+      if (appliedVouchers.some(v => v.code === code)) { couponIsError = true; couponMessage = `${code} 已經套用過了`; return renderCart(); }
+      if (code === "MUSIC50") {
+        if (cartSubtotal() < 1500) { couponIsError = true; couponMessage = "MUSIC50 需商品小計滿 NT$ 1,500 才可使用"; return renderCart(); }
+      } else if (!unusedVouchers().some(v => v.code === code)) {
+        couponIsError = true;
+        couponMessage = code === "WELCOME100" ? "您沒有可使用的 WELCOME100（新人券僅限一次）" : "您尚未領取或已使用 FOLLOW100（請先到「關於聲韻樂器」區追蹤 IG 並領取）";
+        return renderCart();
+      }
+      appliedVouchers.push({ code, amount: COUPON_DEFS[code] });
+      couponIsError = false;
+      couponMessage = `已套用 ${code}，折抵 NT$ ${COUPON_DEFS[code]}！（可同時使用多張折價券）`;
       renderCart();
+    }
+
+    function claimFollowCoupon() {
+      if (!currentUser) { toast("請先註冊 / 登入會員，再領取追蹤禮"); return openAuthModal("register"); }
+      const accounts = getAccounts();
+      const acc = accounts[currentUser.email];
+      acc.vouchers = acc.vouchers || [];
+      if (acc.vouchers.some(v => v.code === "FOLLOW100")) return toast("您已經領取過 IG 追蹤禮囉！");
+      acc.vouchers.push({ code: "FOLLOW100", amount: 100, label: "追蹤 Instagram 禮", used: false });
+      saveAccounts(accounts);
+      refreshUser();
+      alert("🎁 感謝您追蹤 Instagram！\n已發放 NT$ 100 折價券（代碼：FOLLOW100），可與其他折價券同時使用，結帳時直接抵用！");
+      renderAuthState(); renderCart();
     }
 
     function renderCart() {
@@ -1540,15 +1591,19 @@
       const subtotal = cartSubtotal();
       const discount = voucherDiscount(subtotal);
       const hasWelcome = unusedVouchers().some(v => v.code === "WELCOME100");
+      const hasFollow = unusedVouchers().some(v => v.code === "FOLLOW100");
+      const chip = (code, show, text) => !show ? "" :
+        `<span class="quick-voucher-chip" style="${appliedVouchers.some(v => v.code === code) ? "background:var(--accent);color:#fff;border-style:solid;" : ""}" onclick="toggleCoupon('${code}')">${appliedVouchers.some(v => v.code === code) ? "✓ 已套用 " : "套用 "}${text}</span>`;
       footerEl.innerHTML = `
         <div style="margin-bottom:6px;">
-          ${hasWelcome ? `<span class="quick-voucher-chip" onclick="applyCouponCode('WELCOME100')">套用新人券 WELCOME100 (-NT$ 100)</span>` : ""}
-          <span class="quick-voucher-chip" onclick="applyCouponCode('MUSIC50')">滿 1,500 折券 MUSIC50 (-NT$ 50)</span>
+          ${chip("WELCOME100", hasWelcome, "新人券 WELCOME100 (-NT$ 100)")}
+          ${chip("FOLLOW100", hasFollow, "IG 追蹤禮 FOLLOW100 (-NT$ 100)")}
+          ${chip("MUSIC50", true, "滿 1,500 折券 MUSIC50 (-NT$ 50)")}
         </div>
-        <div class="coupon-row"><input id="couponInput" type="text" value="${appliedVoucher ? appliedVoucher.code : ""}" placeholder="輸入折價券代碼" /><button onclick="applyCouponCode()">套用</button></div>
+        <div class="coupon-row"><input id="couponInput" type="text" value="" placeholder="輸入折價券代碼（可多張疊加）" /><button onclick="applyCouponCode()">套用</button></div>
         <div class="status-note" style="color:${couponIsError ? "var(--danger)" : "var(--success)"};">${esc(couponMessage)}</div>
         <div class="summary-line"><span>商品小計</span><span>${formatNTD(subtotal)}</span></div>
-        ${discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>折價券優惠 (${appliedVoucher.code})</span><span>-${formatNTD(discount)}</span></div>` : ""}
+        ${discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>折價券優惠 (${voucherLabel(subtotal)})</span><span>-${formatNTD(discount)}</span></div>` : ""}
         <div class="summary-line" style="color:var(--muted);font-size:0.8rem;"><span>運費</span><span>${subtotal >= FREE_SHIP ? "已達免運門檻" : "結帳時依取貨方式計算"}</span></div>
         <div class="summary-total"><span>預估合計</span><span>${formatNTD(Math.max(0, subtotal - discount))}</span></div>
         <button class="checkout-btn" onclick="openCheckout()">前往結帳</button>`;
@@ -1675,7 +1730,7 @@
           <div style="margin-top:12px;">
             <div class="summary-line"><span>商品小計</span><span>${formatNTD(t.subtotal)}</span></div>
             <div class="summary-line"><span>運費</span><span>${t.shipping === 0 ? "免運費" : formatNTD(t.shipping)}</span></div>
-            ${t.discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>折價券優惠 (${appliedVoucher.code})</span><span>-${formatNTD(t.discount)}</span></div>` : ""}
+            ${t.discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>折價券優惠 (${voucherLabel(t.subtotal)})</span><span>-${formatNTD(t.discount)}</span></div>` : ""}
             <div class="summary-total"><span>應付總額</span><span>${formatNTD(t.total)}</span></div>
           </div>
           <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.86rem;cursor:pointer;"><input id="ckAgree" type="checkbox" ${ck.agree ? "checked" : ""} style="margin-top:4px;accent-color:var(--accent);" /><span>我已了解並同意：<strong>本店所有商品皆為高品質商品，享「免退換」保證</strong>，已確認款式與尺寸無誤。</span></label>
@@ -1723,7 +1778,7 @@
         id, email: currentUser.email, name: ck.name, phone: ck.phone,
         shipKey: ck.ship, addr: ck.addr, payKey: ck.pay,
         items: cart.map(it => { const p = pById(it.pid); return { name: p.name, size: p.sizes[it.sizeIdx].label, bundle: p.bundles[it.bundleIdx].label, qty: it.qty, unitPrice: it.unitPrice }; }),
-        subtotal: t.subtotal, shipping: t.shipping, discount: t.discount, voucher: t.discount > 0 ? appliedVoucher.code : "", total: t.total,
+        subtotal: t.subtotal, shipping: t.shipping, discount: t.discount, voucher: t.discount > 0 ? voucherLabel(t.subtotal) : "", total: t.total,
         status: ck.pay === "cod" ? "待出貨（取貨付款）" : ck.pay === "card" ? "已付款（示範）" : "待付款",
         createdAt: nowStr()
       };
@@ -1733,10 +1788,11 @@
       cart.forEach(it => { stockState[it.pid + "_" + it.sizeIdx] -= it.qty; });
       saveStock();
       // 使用掉新人券
-      if (order.voucher === "WELCOME100") {
+      const usedCodes = order.voucher ? order.voucher.split(" + ") : [];
+      if (usedCodes.some(c => c !== "MUSIC50")) {
         const accounts = getAccounts();
         const acc = accounts[currentUser.email];
-        (acc.vouchers || []).forEach(v => { if (v.code === "WELCOME100") v.used = true; });
+        (acc.vouchers || []).forEach(v => { if (usedCodes.includes(v.code)) v.used = true; });
         saveAccounts(accounts);
         refreshUser();
       }
@@ -1744,7 +1800,7 @@
       orders.unshift(order);
       lsSet(KEYS.orders, orders);
 
-      cart = []; saveCart(); appliedVoucher = null; couponMessage = "";
+      cart = []; saveCart(); appliedVouchers = []; couponMessage = "";
       ck.order = order;
       renderAuthState(); renderCatalogAll(); renderCart();
       renderCheckout();
@@ -1910,3 +1966,4 @@
   </script>
 </body>
 </html>
+Đang hiển thị index.html.
