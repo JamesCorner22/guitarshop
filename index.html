@@ -1,4 +1,6 @@
 
+index.html
+100%
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -2045,7 +2047,7 @@
     };
     const SEED_POOL = {
       "木吉他": {
-        5: ["音色比預期好很多，新手練習完全夠用！","做工很細緻，琴頸手感順，愛不釋手","包裝完整，到貨音準穩定，超滿意","彈唱很有共鳴，朋友都說好聽","外型漂亮，拍照也好看，CP 值很高","琴身沒有瑕疵，出貨也很快，推薦"],
+        5: ["音色比預期好很多，新手練習完全夠用！","做工很細緻，琴頸手感順，愛不釋手","包裝完整，到貨音準穩定，超滿意","彈唱很有共鳴，朋友都說好聽","外型漂亮，拍照也好看，CP 值很高","琴身沒有瑕疵，出貨也很快，推薦","價格親民，彈起來卻一點都不廉價"],
         4: ["整體不錯，CP 值高，只是弦距稍高","音色溫暖，新弦要多調幾次音","外觀很美，細看有一點點小瑕疵","適合入門，進階後可能想升級","出貨速度快，音色中規中矩"],
         3: ["價格合理但音色普通，期待沒那麼高","新琴弦距偏高，需要自己再調整","做工尚可，細節處理還能更好"] },
       "電吉他": {
@@ -2077,19 +2079,40 @@
       13: { 3: ["拾音器聲音有點悶，要調 EQ 很久","外型還行，但接音箱有些雜音","價格偏高，音色跟一般款差不多"], 2: ["接上音箱會有明顯電流聲，期待落差大"] },
       28: { 3: ["導線偏硬，收納不好捲","用了一個月接頭有點鬆","有一點點雜音，價格普通"], 2: ["第二週接頭就接觸不良"] }
     };
-    const SEED_NAMES = ["小明","阿豪","Emily","Kevin","小雨","志偉","Jessica","阿傑","Amy","大衛","小安","Wendy","阿宏","Peggy","Leo","小文","Joyce","阿凱","Mandy","Jason"];
+    // 示範評價的暱稱：全部虛構、互不重複；以有趣的中文暱稱為主，少數是簡單的英文名
+    const SEED_FUNNY = ["彈到手抽筋","和弦殺手","五音不全阿宏","路過的鼓手","只會彈小星星","晚睡晚起小廢柴","月底吃土中","下班才能練琴的社畜","雞排不要辣","珍奶半糖少冰","老王隔壁的小王","吉他是我老婆","琴弦斷了三根","彈錯也要彈完","不想上班的魚","三分鐘熱度","每天都在加班","鄰居請別報警","宅在家的阿宅","愛睡覺的貓","吃貨小圓","我媽說我很吵","永遠停在第一小節","指尖冒火","彈一首忘一首","失眠的夜貓","小星星大師","搖滾魂在燃燒","隔壁班那個誰","想紅的路人甲","月光下的吉他手","週末限定樂手","窮得只剩熱情","音準靠緣分","琴房遊俠","練琴先吃飯","只想買買買","退休的鼓棒","吉他英雄預備役","走音天后","沒有天分只有熱情","一彈就睡著","彈琴的社恐","右手比左手笨","小資族的夢想","假日才有空","手速慢半拍","凌晨三點練琴的人","抱著琴睡覺","努力不讓鄰居發現","節拍器的敵人","一起學琴吧","老闆我要折扣","最愛小吃攤","彈完收工","熱愛搖滾的阿嬤","下一個吉他手","不會彈但很愛買","佛系樂手","爆肝學生"];
+    const SEED_PRE = ["愛吃雞排的","凌晨三點的","月底吃土的","自學三天的","懶得換弦的","養貓的","加班中的","路過的","隔壁班的","考前崩潰的","睡不著的","愛喝珍奶的","手殘的","練了兩週的"];
+    const SEED_SUF = ["阿明","小美","阿傑","老王","阿嘉","學長","學弟","小陳","阿豪","阿姨"];
+    const SEED_EN = ["Emily","Kevin","Jessica","Jason","Amy","David","Wendy","Leo","Joyce","Mandy","Peggy","Ryan","Eric","Tina","Alex","Sophie","Daniel","Cindy","Brian","Vivian","Jerry","Angela","Chris","Grace","Tony","Nicole","Henry","Irene","Sam","Olivia","Ethan","Fiona","Jack","Lily","Kyle","Zoe","Nick","Hannah"];
+    function seededShuffle(arr, seed) {
+      const a = arr.slice(); let h = seed;
+      for (let i = a.length - 1; i > 0; i--) { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    const SEED_ZH = seededShuffle(SEED_FUNNY.concat(SEED_PRE.flatMap(pr => SEED_SUF.map(sf => pr + sf))), 20261214);
+    const SEED_ENS = seededShuffle(SEED_EN, 1214);
+    // 少數幽默的「嫌棄」評論（示範資料）：樂器類與配件類各一組
+    const FUNNY_BAD = {
+      inst: ["買來三天還是只會彈小星星，一定是琴的問題（開玩笑的）","老婆說我彈得比貓叫還難聽，這筆帳我算在琴頭上","本來想成為搖滾巨星，結果成了鄰居檢舉名單第一名","開箱後室友搬出去了，可能是音色太有魅力","說明書沒寫怎麼讓手變靈活，扣兩顆星","彈了一週指尖長繭，我的手比琴先退休","聽說買了就會變帥，目前還沒生效","免退換讓我睡不著，但琴還行，所以只扣一星"],
+      acc: ["說明書沒寫怎麼讓我變厲害，扣一星","買了以後還是彈不好，一定是配件的問題（開玩笑的）","我的錢包比我的音準更需要調整，扣一星","東西不錯，但我還是沒變帥，所以三星","用了一週，鄰居依然沒有鼓掌，扣分","免退換讓我全程小心翼翼使用，緊張到只給三星"]
+    };
 
     const SEED = (function () {
       const out = {};
+      let g = 0, zhN = 0, enN = 0, badN = 0;
       products.forEach(p => {
         const counters = {};
         out[p.id] = (SEED_RATINGS[p.id] || []).map((r, i) => {
-          const pool = (SEED_OVERRIDE[p.id] && SEED_OVERRIDE[p.id][r]) || SEED_POOL[p.category][r] || SEED_POOL[p.category][3];
-          counters[r] = (counters[r] || 0) + 1;
+          let pool = (SEED_OVERRIDE[p.id] && SEED_OVERRIDE[p.id][r]) || SEED_POOL[p.category][r] || SEED_POOL[p.category][3];
+          const funny = r <= 3 && badN++ % 2 === 0;
+          if (funny) pool = ["木吉他", "電吉他", "烏克麗麗"].includes(p.category) ? FUNNY_BAD.inst : FUNNY_BAD.acc;
+          const ck = funny ? "funny" : r;
+          counters[ck] = (counters[ck] || 0) + 1;
+          const idx = g++;
           return {
             id: "S" + p.id + "_" + i, pid: p.id, rating: r, sample: true,
-            name: SEED_NAMES[(p.id * 5 + i * 7) % SEED_NAMES.length],
-            text: pool[(p.id + counters[r]) % pool.length],
+            name: [3, 9].includes(idx % 12) ? SEED_ENS[enN++] : SEED_ZH[zhN++],
+            text: pool[(p.id + counters[ck]) % pool.length],
             time: "2026/12/" + String(1 + (p.id * 3 + i * 2) % 13).padStart(2, "0")
           };
         });
@@ -2251,4 +2274,4 @@
   </script>
 </body>
 </html>
-Đang hiển thị index.html.
+Đang hiển thị index.html. 
