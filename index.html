@@ -1,8 +1,10 @@
 
 <!DOCTYPE html>
+<!-- © 2026 許光輝｜三信家商 三年 317 班｜聲韻樂器 學生專題作品，未經同意請勿轉載或抄襲 -->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
+  <meta name="author" content="許光輝" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>聲韻樂器 Acoustic & Music Shop — 官方旗艦店</title>
   <style>
@@ -262,6 +264,94 @@
     .wish-row img { width: 84px; height: 66px; object-fit: cover; border-radius: 10px; background: #ece7df; flex-shrink: 0; }
     .wish-row .wi { flex: 1; min-width: 0; font-size: 0.88rem; }
     .wish-row .wi b { display: block; }
+    .ship-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .ship-tag.ok { background: #ecfdf5; color: #166534; }
+    .ship-tag.big { background: #fff7ed; color: #9a3412; }
+    .ship-note { margin-top: 12px; padding: 9px 13px; border-radius: 10px; font-size: 0.83rem; line-height: 1.5; }
+    .ship-note.ok { background: #ecfdf5; border: 1px solid #86efac; color: #166534; }
+    .ship-note.big { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; }
+    .choice.disabled { opacity: 0.5; cursor: not-allowed; background: #f3f4f6; }
+    .choice.disabled .fee { display: none; }
+    /* ---- 購物車勾選 ---- */
+    .cart-selall { display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; font-weight: 700; padding: 2px 4px 4px; }
+    .cart-selall label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .cart-selall span { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    .cart-check { display: flex; align-items: flex-start; padding-top: 4px; }
+    .cart-check input, .cart-selall input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .cart-item { transition: opacity 0.25s, background 0.25s; }
+    .cart-item.unsel { opacity: 0.55; background: #f3f4f6; }
+    .checkout-btn:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; }
+    /* ---- 首頁輪播 ---- */
+    .hero-main.hero-carousel { padding: 0; position: relative; overflow: hidden; display: block; min-height: 290px; }
+    .hero-track { display: flex; transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1); }
+    .hero-slide { flex: 0 0 100%; min-width: 0; padding: 34px 58px 58px 34px; min-height: 290px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-slide.prod { flex-direction: row; align-items: center; justify-content: flex-start; gap: 26px; }
+    .hero-slide.prod:nth-child(2) { background: linear-gradient(125deg, #2a1a0d 0%, #6b3a17 100%); }
+    .hero-slide.prod:nth-child(3) { background: linear-gradient(125deg, #3b1428 0%, #8a3558 100%); }
+    .hero-slide.prod:nth-child(4) { background: linear-gradient(125deg, #10283a 0%, #2f6a8f 100%); }
+    .hero-slide.prod:nth-child(5) { background: linear-gradient(125deg, #1c1c24 0%, #4a2a6a 100%); }
+    .hs-info { flex: 1; min-width: 0; }
+    .hs-tag { display: inline-block; background: #dc2626; color: #fff; font-weight: 800; font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; }
+    .hs-info h2 { font-size: 1.5rem; line-height: 1.28; margin: 12px 0 6px; }
+    .hs-info p { color: #f3e7d8; font-size: 0.88rem; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .hs-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; font-size: 0.84rem; color: #f3e7d8; }
+    .hs-price { font-size: 1.4rem; font-weight: 800; color: #fbbf24; }
+    .hs-btn { background: #fff; color: var(--ink); border: none; padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: transform 0.2s, background 0.2s; }
+    .hs-btn:hover { background: #fbbf24; transform: translateX(4px); }
+    .hs-img { width: 250px; height: 200px; flex-shrink: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 34px rgba(0,0,0,0.45); transform: rotate(2deg); background: #ece7df; }
+    .hs-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-slide.active .hs-img { animation: floaty 4.5s ease-in-out infinite; }
+    .hero-slide.active .hs-info > *, .hero-slide.brand.active > * { animation: fadeUp 0.7s both; }
+    .hero-slide.active .hs-info > *:nth-child(2) { animation-delay: 0.1s; }
+    .hero-slide.active .hs-info > *:nth-child(3) { animation-delay: 0.2s; }
+    .hero-slide.active .hs-info > *:nth-child(4) { animation-delay: 0.3s; }
+    .hero-slide.brand.active > *:nth-child(2) { animation-delay: 0.15s; }
+    .hero-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,255,255,0.16); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; backdrop-filter: blur(4px); transition: background 0.2s; z-index: 2; }
+    .hero-arrow:hover { background: rgba(255,255,255,0.34); }
+    .hero-arrow.prev { left: 10px; }
+    .hero-arrow.next { right: 10px; }
+    .hero-dots { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; gap: 8px; justify-content: center; z-index: 2; }
+    .hero-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(255,255,255,0.4); cursor: pointer; padding: 0; transition: width 0.35s, background 0.35s; }
+    .hero-dot.on { width: 28px; background: #fbbf24; }
+    /* ---- 其他動態效果 ---- */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .grid .reveal:nth-child(4n+2) { transition-delay: 0.07s; }
+    .grid .reveal:nth-child(4n+3) { transition-delay: 0.14s; }
+    .grid .reveal:nth-child(4n+4) { transition-delay: 0.21s; }
+    .card-img-wrap img { transition: transform 0.55s ease; }
+    .card:hover .card-img-wrap img { transform: scale(1.07); }
+    .modal-backdrop.show { animation: fadeIn 0.2s ease; }
+    .modal-backdrop.show .modal { animation: popIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+    .drawer-backdrop.show .drawer { animation: slideIn 0.32s ease; }
+    .btn-primary-action:active, .btn-view:active, .cart-btn:active, .promo-btn:active, .checkout-btn:active, .hs-btn:active { transform: scale(0.96); }
+    .promo-btn { animation: pulseGlow 2.6s ease-in-out infinite; }
+    .cart-count.bump { animation: bump 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.94) translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes slideIn { from { transform: translateX(100%); } to { transform: none; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes floaty { 0%, 100% { transform: rotate(2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-9px); } }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(180,83,9,0.45); } 50% { box-shadow: 0 0 0 9px rgba(180,83,9,0); } }
+    @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+    @media (max-width: 860px) {
+      .hero-slide { padding: 26px 20px 52px; }
+      .hero-slide.prod { flex-direction: column-reverse; align-items: flex-start; gap: 14px; }
+      .hs-img { width: 100%; height: 150px; }
+      .hero-arrow { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    .project-info { max-width: 780px; margin: 22px auto 0; text-align: left; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 20px 26px 16px; }
+    .project-info h3 { font-size: 1.05rem; color: #fbbf24; text-align: center; letter-spacing: 2px; }
+    .project-info .pi-sub { text-align: center; font-size: 0.72rem; color: #a8a094; letter-spacing: 3px; margin: 2px 0 14px; text-transform: uppercase; }
+    .pi-grid { display: grid; grid-template-columns: 96px 1fr; gap: 8px 16px; font-size: 0.88rem; margin: 0; }
+    .pi-grid dt { color: #a8a094; font-weight: 600; }
+    .pi-grid dd { color: #f5efe6; margin: 0; line-height: 1.6; }
+    .pi-copy { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.18); font-size: 0.78rem; color: #a8a094; text-align: center; line-height: 1.7; }
+    @media (max-width: 560px) { .pi-grid { grid-template-columns: 78px 1fr; gap: 6px 10px; font-size: 0.82rem; } .project-info { padding: 16px 16px 12px; } }
     .ig-icon { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; background: linear-gradient(45deg, #f9a03f 0%, #e1306c 50%, #833ab4 100%); transition: transform 0.2s, box-shadow 0.2s; }
     .ig-icon:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 6px 14px rgba(225,48,108,0.35); }
     .ig-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; color: #fff !important; text-decoration: none !important; font-weight: 800; font-size: 0.9rem; background: linear-gradient(45deg, #f9a03f 0%, #e1306c 50%, #833ab4 100%); transition: transform 0.2s, box-shadow 0.2s; }
@@ -307,16 +397,23 @@
 
   <div class="container">
     <section class="hero-grid">
-      <div class="hero-main">
-        <div>
-          <h1>純粹音色，從第一把樂器開始</h1>
-          <p>精選木吉他、電吉他、烏克麗麗與各式配件。瀏覽商品無需登入，完成 Email 驗證並登入會員後即可加入購物車與結帳。</p>
+      <div class="hero-main hero-carousel" id="heroCarousel">
+        <div class="hero-track" id="heroTrack">
+          <div class="hero-slide brand active">
+            <div>
+              <h1>純粹音色，從第一把樂器開始</h1>
+              <p>精選木吉他、電吉他、烏克麗麗與各式配件。瀏覽商品無需登入，完成 Email 驗證並登入會員後即可加入購物車與結帳。</p>
+            </div>
+            <div class="hero-badges">
+              <span class="hero-pill">✔ 小型商品可超商取貨</span>
+              <span class="hero-pill">✔ 校園面交（三信家商）</span>
+              <span class="hero-pill">✔ Email 驗證送 NT$ 100</span>
+            </div>
+          </div>
         </div>
-        <div class="hero-badges">
-          <span class="hero-pill">✔ 7-ELEVEN / 全家取貨</span>
-          <span class="hero-pill">✔ 校園面交（三信家商）</span>
-          <span class="hero-pill">✔ Email 驗證送 NT$ 100</span>
-        </div>
+        <button class="hero-arrow prev" onclick="heroStep(-1)" aria-label="上一張">‹</button>
+        <button class="hero-arrow next" onclick="heroStep(1)" aria-label="下一張">›</button>
+        <div class="hero-dots" id="heroDots"></div>
       </div>
       <aside class="promo-card">
         <div>
@@ -428,7 +525,23 @@
   <footer>
     <div>© 2026 聲韻樂器 Acoustic & Music Shop｜高雄市 三信家商</div>
     <div style="margin-top:14px;"><a class="ig-btn" href="https://www.instagram.com/shengyun.music/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> 追蹤 Instagram @shengyun.music</a></div>
+    <div style="margin-top:6px;">📦 超商取貨（7-ELEVEN / 全家）僅限小型商品，如 Capo、Pick、琴弦、調音器；吉他、烏克麗麗、琴袋、琴架與音箱等大型商品請選擇宅配或校園面交。</div>
     <div style="margin-top:6px;">所有商品皆為高品質商品，享免退換保證｜<a onclick="openAdminLogin()">店長後台登入</a></div>
+    <div class="project-info">
+      <h3>專題作品資訊</h3>
+      <div class="pi-sub">Project Information</div>
+      <dl class="pi-grid">
+        <dt>作品名稱</dt><dd>聲韻樂器 Acoustic &amp; Music Shop 購物網站</dd>
+        <dt>就讀學校</dt><dd>高雄市 三信家商</dd>
+        <dt>年級班級</dt><dd>三年 317 班</dd>
+        <dt>姓　　名</dt><dd>許光輝</dd>
+        <dt>學　　號</dt><dd>1130544</dd>
+        <dt>完成日期</dt><dd>2026 年 12 月</dd>
+        <dt>開發技術</dt><dd>HTML、CSS、JavaScript（純前端）｜以 GitHub Pages 發佈｜感謝 Claude AI（免費版）全力協助開發</dd>
+        <dt>主要功能</dt><dd>會員註冊與 Email 驗證、商品分類與搜尋、購物車（可勾選結帳）、折價券、結帳流程、商品評價、我的最愛、搭配推薦、庫存管理與店長後台、顧客意見留言與回覆</dd>
+      </dl>
+      <div class="pi-copy">© 2026 許光輝｜聲韻樂器 Acoustic &amp; Music Shop<br />本網站之程式碼、版面設計與文字內容皆為作者原創之學習作品，未經同意，請勿轉載、複製或抄襲。</div>
+    </div>
     <div class="demo-foot">
       ⚠️ 本網站為學校作業示範（資訊處理科專題），並非真實商店，無法真正下單、出貨或扣款。請勿輸入真實信用卡號、密碼或個人資料。
     </div>
@@ -449,6 +562,7 @@
             <button class="close-btn" onclick="closeModal('productModal')">✕</button>
           </div>
         </div>
+        <div id="modalShipNote"></div>
         <div class="option-group">
           <span class="option-label">選擇尺寸 / 款式 / 顏色</span>
           <div class="option-list" id="sizeOptions"></div>
@@ -1387,6 +1501,8 @@
       const qty = cart.reduce((a, i) => a + i.qty, 0);
       const adminBtn = isAdmin ? `<button class="auth-btn" style="border-color:var(--accent);color:var(--accent-dark);" onclick="openAdmin()">🛠 店長後台</button>` : "";
       const igBtn = `<a class="ig-icon" href="https://www.instagram.com/shengyun.music/" target="_blank" rel="noopener noreferrer" title="Instagram @shengyun.music" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>`;
+      const cartBump = qty > lastCartQty;
+      lastCartQty = qty;
       const cartBtn = `<button class="cart-btn" onclick="openCart()"><span>購物車</span><span class="cart-count">${qty}</span></button>`;
 
       if (currentUser) {
@@ -1408,6 +1524,7 @@
         promoBtn.textContent = "立即註冊 / 登入領 NT$ 100";
         promoBtn.onclick = () => openAuthModal("register");
       }
+      if (cartBump) { const cc = h.querySelector(".cart-count"); if (cc) cc.classList.add("bump"); }
     }
 
     /* =========================================================
@@ -1418,7 +1535,8 @@
       const sold = total === 0;
       const low = !sold && total <= 5;
       const minP = p.basePrice + Math.min(...p.sizes.map(s => s.extra));
-      return `<article class="card ${sold ? "soldout" : ""}">
+      const rk = (rank ? "h" : "c") + p.id;
+      return `<article class="card ${sold ? "soldout" : ""} ${revealed.has(rk) ? "" : "reveal"}" data-k="${rk}">
         <div class="card-img-wrap">
           <img src="${productImg(p, 0)}" alt="${esc(p.name)}" />
           <span class="cat-tag">${esc(p.category)}</span>
@@ -1431,6 +1549,7 @@
           <h3 class="card-title">${esc(p.name)}</h3>
           <p class="card-desc">${esc(p.desc)}</p>
           ${rateLine(p.id)}
+          ${shipTag(p)}
           ${p.sold ? `<div class="sold-count">已售出 ${p.sold} 件</div>` : ""}
           <div class="card-footer">
             <span class="price">${formatNTD(minP)} 起</span>
@@ -1465,7 +1584,7 @@
       });
       document.getElementById("catalog").innerHTML = html || `<div class="empty-msg">找不到符合的商品，請嘗試其他關鍵字。</div>`;
     }
-    function renderCatalogAll() { renderHot(); renderCatalog(); renderFilterBar(); }
+    function renderCatalogAll() { renderHot(); renderCatalog(); renderFilterBar(); observeReveals(); }
 
     function selectCategory(key) {
       currentCategory = key;
@@ -1489,6 +1608,7 @@
       selectedSizeIndex = first >= 0 ? first : 0;
       document.getElementById("modalTitle").textContent = activeProduct.name;
       document.getElementById("modalDesc").textContent = activeProduct.desc;
+      document.getElementById("modalShipNote").innerHTML = shipNoteHtml(activeProduct);
       rvShowAll = false; rvDraft = { rating: 0, text: "" };
       renderModalAll();
       renderRelated();
@@ -1580,7 +1700,12 @@
     }
     function removeItem(idx) { cart.splice(idx, 1); saveCart(); renderAuthState(); renderCart(); renderCatalogAll(); }
 
-    function cartSubtotal() { return cart.reduce((a, i) => a + i.unitPrice * i.qty, 0); }
+    // 勾選制：只有「已勾選」的商品會被結帳，沒勾的留在購物車
+    function selOf(it) { return it.sel !== false; }
+    function selectedItems() { return cart.filter(selOf); }
+    function toggleItemSel(idx) { cart[idx].sel = !selOf(cart[idx]); saveCart(); renderCart(); }
+    function toggleSelAll(v) { cart.forEach(it => { it.sel = v; }); saveCart(); renderCart(); }
+    function cartSubtotal() { return selectedItems().reduce((a, i) => a + i.unitPrice * i.qty, 0); }
 
     const COUPON_DEFS = { WELCOME100: 100, FOLLOW100: 100, MUSIC50: 50 };
     function isVoucherValid(v, subtotal) {
@@ -1606,7 +1731,7 @@
     function applyCouponCode(input) {
       const code = (input || document.getElementById("couponInput")?.value || "").trim().toUpperCase();
       if (!currentUser) { couponIsError = true; couponMessage = "請先登入會員才能使用折價券"; return renderCart(); }
-      if (!cart.length) { couponIsError = true; couponMessage = "購物車內尚無商品"; return renderCart(); }
+      if (!selectedItems().length) { couponIsError = true; couponMessage = "請先勾選要結帳的商品"; return renderCart(); }
       if (!(code in COUPON_DEFS)) { couponIsError = true; couponMessage = "折價券無效，請輸入 WELCOME100、FOLLOW100 或 MUSIC50"; return renderCart(); }
       if (appliedVouchers.some(v => v.code === code)) { couponIsError = true; couponMessage = `${code} 已經套用過了`; return renderCart(); }
       if (code === "MUSIC50") {
@@ -1648,10 +1773,13 @@
         itemsEl.innerHTML = `<div class="empty-msg">購物車目前是空的，快挑選喜歡的樂器吧！</div>`;
         footerEl.innerHTML = ""; return;
       }
-      itemsEl.innerHTML = cart.map((it, idx) => {
+      const nSel = selectedItems().length;
+      const selBar = `<div class="cart-selall"><label><input type="checkbox" ${nSel === cart.length ? "checked" : ""} onchange="toggleSelAll(this.checked)" /> 全選</label><span>已勾選 ${nSel} / ${cart.length} 項商品</span></div>`;
+      itemsEl.innerHTML = selBar + cart.map((it, idx) => {
         const p = pById(it.pid);
         const rem = remaining(it.pid, it.sizeIdx);
-        return `<div class="cart-item">
+        return `<div class="cart-item ${selOf(it) ? "" : "unsel"}">
+          <label class="cart-check"><input type="checkbox" ${selOf(it) ? "checked" : ""} onchange="toggleItemSel(${idx})" aria-label="勾選此商品結帳" /></label>
           <img src="${productImg(p, it.sizeIdx)}" alt="${esc(p.name)}" />
           <div class="cart-item-main">
             <div class="cart-item-title">${esc(p.name)}</div>
@@ -1670,6 +1798,7 @@
       const chip = (code, show, text) => !show ? "" :
         `<span class="quick-voucher-chip" style="${appliedVouchers.some(v => v.code === code) ? "background:var(--accent);color:#fff;border-style:solid;" : ""}" onclick="toggleCoupon('${code}')">${appliedVouchers.some(v => v.code === code) ? "✓ 已套用 " : "套用 "}${text}</span>`;
       footerEl.innerHTML = `
+        ${cartShipNotice()}
         <div style="margin-bottom:6px;">
           ${chip("WELCOME100", hasWelcome, "新人券 WELCOME100 (-NT$ 100)")}
           ${chip("FOLLOW100", hasFollow, "IG 追蹤禮 FOLLOW100 (-NT$ 100)")}
@@ -1677,19 +1806,19 @@
         </div>
         <div class="coupon-row"><input id="couponInput" type="text" value="" placeholder="輸入折價券代碼（可多張疊加）" /><button onclick="applyCouponCode()">套用</button></div>
         <div class="status-note" style="color:${couponIsError ? "var(--danger)" : "var(--success)"};">${esc(couponMessage)}</div>
-        <div class="summary-line"><span>商品小計</span><span>${formatNTD(subtotal)}</span></div>
+        <div class="summary-line"><span>已選商品小計（${nSel} 項）</span><span>${formatNTD(subtotal)}</span></div>
         ${discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>折價券優惠 (${voucherLabel(subtotal)})</span><span>-${formatNTD(discount)}</span></div>` : ""}
         <div class="summary-line" style="color:var(--muted);font-size:0.8rem;"><span>運費</span><span>${subtotal >= FREE_SHIP ? "已達免運門檻" : "結帳時依取貨方式計算"}</span></div>
         <div class="summary-total"><span>預估合計</span><span>${formatNTD(Math.max(0, subtotal - discount))}</span></div>
-        <button class="checkout-btn" onclick="openCheckout()">前往結帳</button>`;
+        <button class="checkout-btn" ${nSel ? "" : "disabled"} onclick="openCheckout()">${nSel ? "前往結帳（" + nSel + " 項）" : "請先勾選要結帳的商品"}</button>`;
     }
 
     /* =========================================================
        結帳流程（3 步驟）
        ========================================================= */
     const SHIP = {
-      seven: { label: "7-ELEVEN 超商取貨", fee: 60, hint: "約 2–3 個工作天到店", field: "取貨門市（店名或店號）", ph: "例如：高雄三信門市" },
-      family: { label: "全家便利商店取貨", fee: 60, hint: "約 2–3 個工作天到店", field: "取貨門市（店名或店號）", ph: "例如：全家高雄民族店" },
+      seven: { label: "7-ELEVEN 超商取貨", fee: 60, hint: "約 2–3 個工作天到店（僅限小型商品）", field: "取貨門市（店名或店號）", ph: "例如：高雄三信門市" },
+      family: { label: "全家便利商店取貨", fee: 60, hint: "約 2–3 個工作天到店（僅限小型商品）", field: "取貨門市（店名或店號）", ph: "例如：全家高雄民族店" },
       home: { label: "宅配到府", fee: 100, hint: "約 1–3 個工作天送達", field: "收件地址", ph: "例如：高雄市三民區○○路 1 號" },
       campus: { label: "校園面交（三信家商）", fee: 0, hint: "限三信家商校內，免運費", field: "面交班級／地點", ph: "例如：資處三甲 / 校門口警衛室" }
     };
@@ -1704,10 +1833,11 @@
     function openCheckout() {
       if (!currentUser) return openAuthModal("register");
       if (!cart.length) return toast("購物車是空的");
-      for (const it of cart) {
+      if (!selectedItems().length) return toast("請先勾選要結帳的商品");
+      for (const it of selectedItems()) {
         if (getStock(it.pid, it.sizeIdx) < it.qty) { toast(`「${pById(it.pid).name}」庫存不足，請調整數量`); return; }
       }
-      ck = { step: 1, ship: "seven", name: currentUser.name, phone: "", addr: "", pay: "cod", cardNo: "", cardExp: "", cardCvc: "", agree: false, order: null };
+      ck = { step: 1, ship: cartHasLarge() ? "home" : "seven", name: currentUser.name, phone: "", addr: "", pay: "cod", cardNo: "", cardExp: "", cardCvc: "", agree: false, order: null };
       closeCart();
       renderCheckout();
       document.getElementById("checkoutModal").classList.add("show");
@@ -1743,13 +1873,14 @@
       }
     }
 
-    function ckSetShip(k) { grabStepInputs(); ck.ship = k; renderCheckout(); }
+    function ckSetShip(k) { grabStepInputs(); if (!shipAllowed(k)) { toast("大型商品無法超商取貨，請選擇宅配或校園面交"); return; } ck.ship = k; renderCheckout(); }
     function ckSetPay(k) { grabStepInputs(); ck.pay = k; renderCheckout(); }
     function ckBack() { grabStepInputs(); ck.step = Math.max(1, ck.step - 1); renderCheckout(); }
 
     function ckNext() {
       grabStepInputs();
       if (ck.step === 1) {
+        if (!shipAllowed(ck.ship)) return toast("大型商品無法超商取貨，請改選宅配或校園面交");
         if (!ck.name) return toast("請填寫收件人姓名");
         if (!/^09\d{8}$/.test(ck.phone)) return toast("請輸入正確的手機號碼（09 開頭共 10 碼）");
         if (!ck.addr) return toast(`請填寫${SHIP[ck.ship].field}`);
@@ -1774,10 +1905,12 @@
       let html = stepsBar();
 
       if (ck.step === 1) {
+        html += cartShipNotice();
         html += Object.keys(SHIP).map(k => {
           const s = SHIP[k];
+          const blocked = !shipAllowed(k);
           const fee = (k !== "campus" && cartSubtotal() >= FREE_SHIP) ? 0 : s.fee;
-          return `<label class="choice ${ck.ship === k ? "active" : ""}" onclick="ckSetShip('${k}')"><input type="radio" name="ship" ${ck.ship === k ? "checked" : ""} /><div><b>${s.label}</b><small>${s.hint}</small></div><span class="fee">${fee === 0 ? "免運費" : formatNTD(fee)}</span></label>`;
+          return `<label class="choice ${ck.ship === k ? "active" : ""} ${blocked ? "disabled" : ""}" onclick="ckSetShip('${k}')"><input type="radio" name="ship" ${ck.ship === k ? "checked" : ""} ${blocked ? "disabled" : ""} /><div><b>${s.label}</b><small>${blocked ? "❌ 已勾選的商品含大型商品，無法使用超商取貨" : s.hint}</small></div><span class="fee">${fee === 0 ? "免運費" : formatNTD(fee)}</span></label>`;
         }).join("");
         html += `<div class="form-row"><div class="form-group"><label for="ckName">收件人姓名</label><input id="ckName" value="${esc(ck.name)}" /></div>
           <div class="form-group"><label for="ckPhone">手機號碼</label><input id="ckPhone" value="${esc(ck.phone)}" maxlength="10" placeholder="0912345678" /></div></div>
@@ -1799,7 +1932,7 @@
       if (ck.step === 3) {
         const t = calcTotals();
         html += `<table class="order-table"><thead><tr><th>商品</th><th>款式</th><th>數量</th><th>小計</th></tr></thead><tbody>
-          ${cart.map(it => { const p = pById(it.pid); return `<tr><td>${esc(p.name)}</td><td>${esc(p.sizes[it.sizeIdx].label)}<br /><small style="color:var(--muted)">${esc(p.bundles[it.bundleIdx].label)}</small></td><td>${it.qty}</td><td>${formatNTD(it.unitPrice * it.qty)}</td></tr>`; }).join("")}
+          ${selectedItems().map(it => { const p = pById(it.pid); return `<tr><td>${esc(p.name)}</td><td>${esc(p.sizes[it.sizeIdx].label)}<br /><small style="color:var(--muted)">${esc(p.bundles[it.bundleIdx].label)}</small></td><td>${it.qty}</td><td>${formatNTD(it.unitPrice * it.qty)}</td></tr>`; }).join("")}
           </tbody></table>
           <div class="info-box"><b>收件資訊</b><br />${SHIP[ck.ship].label}｜${esc(ck.name)}｜${esc(ck.phone)}<br />${SHIP[ck.ship].field}：${esc(ck.addr)}<br /><b>付款方式：</b>${PAY[ck.pay].label}</div>
           <div style="margin-top:12px;">
@@ -1832,6 +1965,7 @@
 
     function submitOrder(skipCardNotice) {
       grabStepInputs();
+      if (!shipAllowed(ck.ship)) { ck.step = 1; renderCheckout(); return toast("大型商品無法超商取貨，請改選宅配或校園面交"); }
       if (!ck.agree) return toast("請先勾選同意「免退換」條款");
       // 信用卡付款：送出前先跳出作業示範提醒
       if (ck.pay === "card" && skipCardNotice !== true) {
@@ -1839,7 +1973,7 @@
         return;
       }
       // 最後一次庫存檢查
-      for (const it of cart) {
+      for (const it of selectedItems()) {
         if (getStock(it.pid, it.sizeIdx) < it.qty) {
           toast(`很抱歉，「${pById(it.pid).name}」已被搶購，庫存不足！`);
           closeCheckout(); renderCatalogAll(); openCart(); return;
@@ -1852,7 +1986,7 @@
       const order = {
         id, email: currentUser.email, name: ck.name, phone: ck.phone,
         shipKey: ck.ship, addr: ck.addr, payKey: ck.pay,
-        items: cart.map(it => { const p = pById(it.pid); return { name: p.name, size: p.sizes[it.sizeIdx].label, bundle: p.bundles[it.bundleIdx].label, qty: it.qty, unitPrice: it.unitPrice }; }),
+        items: selectedItems().map(it => { const p = pById(it.pid); return { name: p.name, size: p.sizes[it.sizeIdx].label, bundle: p.bundles[it.bundleIdx].label, qty: it.qty, unitPrice: it.unitPrice }; }),
         subtotal: t.subtotal, shipping: t.shipping, discount: t.discount, voucher: t.discount > 0 ? voucherLabel(t.subtotal) : "", total: t.total,
         status: ck.pay === "cod" ? "待出貨（取貨付款）" : ck.pay === "card" ? "已付款（示範）" : "待付款",
         createdAt: nowStr()
@@ -1860,7 +1994,7 @@
       if (ck.pay === "atm") order.vaccount = "812-" + String(Math.floor(Math.random() * 1e13)).padStart(13, "0");
 
       // 扣庫存
-      cart.forEach(it => { stockState[it.pid + "_" + it.sizeIdx] -= it.qty; });
+      selectedItems().forEach(it => { stockState[it.pid + "_" + it.sizeIdx] -= it.qty; });
       saveStock();
       // 使用掉新人券
       const usedCodes = order.voucher ? order.voucher.split(" + ") : [];
@@ -1875,7 +2009,7 @@
       orders.unshift(order);
       lsSet(KEYS.orders, orders);
 
-      cart = []; saveCart(); appliedVouchers = []; couponMessage = "";
+      cart = cart.filter(it => !selOf(it)); saveCart(); appliedVouchers = []; couponMessage = "";
       ck.order = order;
       renderAuthState(); renderCatalogAll(); renderCart();
       renderCheckout();
@@ -1894,6 +2028,7 @@
         ${orderPayInfo(o)}
         <div class="info-box">${SHIP[o.shipKey].label}｜${esc(o.name)}｜${esc(o.phone)}<br />${SHIP[o.shipKey].field}：${esc(o.addr)}<br />訂單金額：<strong>${formatNTD(o.total)}</strong></div>
         <p style="text-align:center;color:var(--danger);font-size:0.8rem;font-weight:700;margin-top:10px;">※ 本網站為作業示範，此訂單不會真的出貨或扣款。</p>
+        ${cart.length ? `<p style="text-align:center;color:var(--muted);font-size:0.82rem;margin-top:6px;">🛒 購物車中未勾選的 ${cart.length} 項商品仍保留，可稍後再結帳。</p>` : ""}
         <div class="nav-row"><button class="btn-ghost" onclick="closeCheckout(); openOrders();">查看我的訂單</button><button class="btn-primary-action" onclick="closeCheckout();">繼續逛逛</button></div>`;
     }
 
@@ -2249,6 +2384,96 @@
     }
 
     /* =========================================================
+       配送限制：大型商品不能超商取貨
+       ========================================================= */
+    // 木吉他、電吉他、烏克麗麗、琴袋、琴架與音箱尺寸過大，超商（7-ELEVEN / 全家）無法收件
+    function isLargeItem(p) { return ["木吉他", "電吉他", "烏克麗麗", "琴袋與琴架"].includes(p.category) || p.id === 29; }
+    function cartLargeNames() { return [...new Set(selectedItems().filter(it => isLargeItem(pById(it.pid))).map(it => pById(it.pid).name))]; }
+    function cartHasLarge() { return cartLargeNames().length > 0; }
+    function shipAllowed(k) { return !((k === "seven" || k === "family") && cartHasLarge()); }
+    function shipTag(p) {
+      return isLargeItem(p) ? `<div class="ship-tag big">🚚 大型商品・僅限宅配 / 校園面交</div>` : `<div class="ship-tag ok">🏪 小型商品・可超商取貨</div>`;
+    }
+    function shipNoteHtml(p) {
+      return isLargeItem(p)
+        ? `<div class="ship-note big">🚚 <strong>大型商品：</strong>因尺寸過大，<strong>無法使用 7-ELEVEN / 全家超商取貨</strong>，僅提供「宅配到府」或「校園面交（三信家商）」。</div>`
+        : `<div class="ship-note ok">🏪 <strong>小型商品：</strong>可使用 7-ELEVEN / 全家超商取貨，也可選擇宅配或校園面交。</div>`;
+    }
+    function cartShipNotice() {
+      if (!selectedItems().length) return "";
+      if (cartHasLarge()) return `<div class="ship-note big" style="margin:0 0 10px;">⚠ 已勾選的商品中有大型商品（${cartLargeNames().map(esc).join("、")}），<strong>無法使用超商取貨</strong>，結帳時請選擇宅配或校園面交。若想用超商取貨，請取消勾選大型商品，只結帳小型商品（如 Capo、Pick）。</div>`;
+      return `<div class="ship-note ok" style="margin:0 0 10px;">✅ 已勾選的商品皆為小型商品，結帳時可選擇超商取貨。</div>`;
+    }
+
+    /* =========================================================
+       動態效果：首頁輪播、捲動淡入
+       ========================================================= */
+    let lastCartQty = 0;
+    const revealed = new Set();
+    const revealObs = ("IntersectionObserver" in window) ? new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        el.classList.add("in");
+        if (el.dataset.k) revealed.add(el.dataset.k);
+        revealObs.unobserve(el);
+        setTimeout(() => el.classList.remove("reveal", "in"), 900); // 動畫結束後還原，避免影響 hover 效果
+      });
+    }, { threshold: 0.1 }) : null;
+    function observeReveals() {
+      document.querySelectorAll(".reveal:not(.in)").forEach(el => { if (revealObs) revealObs.observe(el); else el.classList.remove("reveal"); });
+    }
+
+    let heroIdx = 0, heroCount = 1, heroTimer = null;
+    function heroGo(i) {
+      const track = document.getElementById("heroTrack");
+      if (!track) return;
+      heroIdx = (i + heroCount) % heroCount;
+      track.style.transform = `translateX(-${heroIdx * 100}%)`;
+      [...track.children].forEach((sl, n) => sl.classList.toggle("active", n === heroIdx));
+      [...document.querySelectorAll("#heroDots .hero-dot")].forEach((d, n) => d.classList.toggle("on", n === heroIdx));
+    }
+    function heroStep(d) { heroGo(heroIdx + d); heroRestart(); }
+    function heroRestart() {
+      clearInterval(heroTimer);
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      heroTimer = setInterval(() => heroGo(heroIdx + 1), 5500);
+    }
+    function initHero() {
+      const track = document.getElementById("heroTrack");
+      const box = document.getElementById("heroCarousel");
+      if (!track || !box) return;
+      products.filter(p => p.hot).sort((a, b) => b.sold - a.sold).slice(0, 4).forEach((p, i) => {
+        const minP = p.basePrice + Math.min(...p.sizes.map(s => s.extra));
+        const r = ratingInfo(p.id);
+        const d = document.createElement("div");
+        d.className = "hero-slide prod";
+        d.innerHTML = `<div class="hs-info">
+            <span class="hs-tag">🔥 熱銷 No.${i + 1}｜${esc(p.category)}</span>
+            <h2>${esc(p.name)}</h2>
+            <p>${esc(p.desc)}</p>
+            <div class="hs-meta"><span class="hs-price">${formatNTD(minP)} 起</span>${r.count ? `<span><span class="stars">${stars(r.avg)}</span> ${r.avg.toFixed(1)}</span>` : ""}<span>已售出 ${p.sold} 件</span></div>
+            <button class="hs-btn" onclick="openProductModal(${p.id})">查看詳情 →</button>
+          </div>
+          <div class="hs-img"><img src="${productImg(p, 0)}" alt="${esc(p.name)}" /></div>`;
+        track.appendChild(d);
+      });
+      heroCount = track.children.length;
+      document.getElementById("heroDots").innerHTML = Array.from({ length: heroCount }, (_, n) => `<button class="hero-dot" onclick="heroStep(${n} - heroIdx)" aria-label="第 ${n + 1} 張"></button>`).join("");
+      heroGo(0);
+      heroRestart();
+      box.addEventListener("mouseenter", () => clearInterval(heroTimer));
+      box.addEventListener("mouseleave", heroRestart);
+      let sx = null;
+      box.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener("touchend", e => {
+        if (sx === null) return;
+        const dx = e.changedTouches[0].clientX - sx; sx = null;
+        if (Math.abs(dx) > 50) heroStep(dx < 0 ? 1 : -1);
+      });
+    }
+
+    /* =========================================================
        共用：關閉視窗
        ========================================================= */
     function closeModal(id) {
@@ -2268,8 +2493,10 @@
       renderCatalogAll();
       renderCart();
       renderFeedback();
+      document.querySelectorAll(".about-item, .ig-about, .panel").forEach(el => el.classList.add("reveal"));
+      initHero();
+      observeReveals();
     })();
   </script>
 </body>
 </html>
-
