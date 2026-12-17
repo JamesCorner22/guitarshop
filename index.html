@@ -315,10 +315,14 @@
     .hero-dot.on { width: 28px; background: #fbbf24; }
     /* ---- 其他動態效果 ---- */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    /* 商品卡片：捲動到時由下往上浮現，圖片同時淡入並縮放 */
+    .card.reveal { transform: translateY(60px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .card.reveal .card-img-wrap img { opacity: 0; transform: scale(1.25); transition: opacity 1.1s ease 0.2s, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
+    .card.reveal.in .card-img-wrap img { opacity: 1; transform: none; }
     .reveal.in { opacity: 1; transform: none; }
-    .grid .reveal:nth-child(4n+2) { transition-delay: 0.07s; }
-    .grid .reveal:nth-child(4n+3) { transition-delay: 0.14s; }
-    .grid .reveal:nth-child(4n+4) { transition-delay: 0.21s; }
+    .grid .reveal:nth-child(4n+2) { transition-delay: 0.15s; }
+    .grid .reveal:nth-child(4n+3) { transition-delay: 0.3s; }
+    .grid .reveal:nth-child(4n+4) { transition-delay: 0.45s; }
     .card-img-wrap img { transition: transform 0.55s ease; }
     .card:hover .card-img-wrap img { transform: scale(1.07); }
     .modal-backdrop.show { animation: fadeIn 0.2s ease; }
@@ -342,7 +346,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
+      .reveal, .card.reveal { opacity: 1; transform: none; }
+      .card.reveal .card-img-wrap img { opacity: 1; transform: none; }
     }
     .project-info { max-width: 780px; margin: 22px auto 0; text-align: left; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 20px 26px 16px; }
     .project-info h3 { font-size: 1.05rem; color: #fbbf24; text-align: center; letter-spacing: 2px; }
@@ -375,6 +380,65 @@
       .hero-grid, .fb-layout, .about-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
     }
+
+    /* 排序與篩選 */
+    .sort-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 18px; font-size: 0.88rem; font-weight: 600; }
+    .sort-bar label { display: flex; align-items: center; gap: 6px; }
+    .sort-bar select { width: auto; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-family: inherit; }
+    .sort-bar input[type=checkbox] { width: auto; accent-color: var(--accent); }
+    .sort-bar .btn-ghost { flex: 0 0 auto; width: auto; padding: 6px 14px; }
+    #resultCount { color: var(--muted); font-weight: 400; margin-left: auto; }
+    /* 訂單追蹤 */
+    .track { display: grid; grid-template-columns: repeat(4, 1fr); margin: 10px 0 12px; font-size: 0.74rem; text-align: center; color: var(--muted); }
+    .track-step { position: relative; }
+    .track-step span { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 auto 4px; border-radius: 50%; background: var(--border); font-weight: 800; }
+    .track-step::before { content: ""; position: absolute; top: 11px; right: 50%; width: 100%; height: 3px; background: var(--border); }
+    .track-step:first-child::before { display: none; }
+    .track-step.done::before, .track-step.done span { background: var(--success); color: #fff; }
+    .track-step.now { color: var(--ink); font-weight: 800; }
+    .track-cancel { margin: 8px 0; color: var(--danger); font-size: 0.82rem; font-weight: 700; }
+    /* 營業報表 */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .kpi { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .kpi small { display: block; color: var(--muted); font-size: 0.74rem; }
+    .kpi b { font-size: 1.15rem; }
+    .rp-title { font-size: 0.95rem; margin: 18px 0 8px; }
+    .bar-row { display: grid; grid-template-columns: minmax(60px, 32%) 1fr auto; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 0.8rem; }
+    .bar-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .bar-track { background: var(--bg); border-radius: 6px; height: 14px; overflow: hidden; }
+    .bar-fill { background: var(--accent); height: 100%; border-radius: 6px; }
+    .bar-val { min-width: 72px; text-align: right; font-weight: 700; }
+    /* 試聽與選琴 */
+    .sound-box { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--accent); border-radius: 12px; font-size: 0.86rem; }
+    .sound-box small { width: 100%; color: var(--muted); }
+    .finder-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0; padding: 20px 24px; border-radius: 18px; border: 1px solid var(--accent); background: var(--surface); }
+    .finder-banner h2 { font-size: 1.15rem; }
+    .finder-banner p { color: var(--muted); font-size: 0.88rem; }
+    .finder-banner button { flex: 0 0 auto; width: auto; padding: 10px 24px; }
+    #finderBody .wi > * { display: block; }
+    @media (max-width: 560px) {
+      #finderBody .wish-row { flex-wrap: wrap; }
+      #finderBody .wi { flex: 1 1 0; min-width: 0; }
+      #finderBody .wish-row > div:last-child { width: 100%; flex-direction: row !important; justify-content: flex-end; }
+    }
+    /* 操作回饋動畫 */
+    .fly-img { position: fixed; z-index: 100; object-fit: cover; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); pointer-events: none; }
+    .note-fall { position: fixed; top: -40px; z-index: 100; pointer-events: none; animation: noteFall 2.6s linear both; }
+    @keyframes noteFall { from { transform: translateY(0) rotate(0); opacity: 1; } 80% { opacity: 1; } to { transform: translateY(105vh) rotate(300deg); opacity: 0; } }
+    .success-check { display: block; width: 76px; height: 76px; margin: 0 auto; fill: none; stroke: var(--success); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .success-check circle { stroke-dasharray: 145; animation: draw 0.6s ease both; }
+    .success-check path { stroke-dasharray: 36; animation: drawTick 0.4s ease 0.55s both; }
+    @keyframes draw { from { stroke-dashoffset: 145; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } }
+    @keyframes drawTick { from { stroke-dashoffset: 36; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } }
+    .wish-btn.pop, .wish-chip.pop { animation: heartPop 0.55s ease; }
+    @keyframes heartPop { 30% { transform: scale(1.5); } 55% { transform: scale(0.85); } 75% { transform: scale(1.15); } }
+    /* 訂單進度條依序亮起 */
+    .track-step.done::before { background: var(--border); }
+    .track-step.done:not(:first-child)::after { content: ""; position: absolute; top: 11px; right: 50%; width: 100%; height: 3px; background: var(--success); transform-origin: left; animation: growX 0.45s linear both; animation-delay: calc(var(--i) * 0.55s - 0.45s); }
+    .track-step.done span { animation: stepOn 0.35s ease both; animation-delay: calc(var(--i) * 0.55s); }
+    @keyframes stepOn { from { background: var(--border); color: var(--muted); } 60% { transform: scale(1.3); } }
+    @keyframes growX { from { transform: scaleX(0); } }
+    .bar-fill { transform-origin: left; animation: growX 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   </style>
 </head>
 <body>
@@ -384,7 +448,7 @@
   </div>
 
   <div class="top-bar">
-    🎉 <strong>新會員專屬好康：</strong>完成 Email 驗證並首次登入即贈 <strong>NT$ 100</strong> 折價券｜全館滿 <strong>NT$ 2,000</strong> 免運費｜高品質保證・<strong>免退換</strong>
+    🎉 <strong>新會員專屬好康：</strong>完成 Email 驗證並首次登入即贈 <strong>NT$ 100</strong> 折價券｜全館滿 <strong>NT$ 2,000</strong> 免運費｜高品質保證・<strong>七天鑑賞期</strong>
   </div>
 
   <header>
@@ -424,7 +488,7 @@
         <div>
           <span class="promo-badge">首次登入限定</span>
           <h2>新朋友見面禮<br />現折 <span>NT$ 100</span></h2>
-          <p>輸入真實 Email 取得驗證碼並完成註冊／首次登入，立即獲得新人折價券！</p>
+          <p>輸入任一 Email（示範用，驗證碼會直接顯示在畫面上）完成註冊，立即獲得新人折價券！</p>
         </div>
         <div>
           <div class="voucher-box">
@@ -454,9 +518,9 @@
           <p>店內所有商品皆為嚴選，出貨前逐一檢查，我們承諾提供高品質的樂器與配件。</p>
         </div>
         <div class="about-item highlight">
-          <div class="ico">🚫</div>
-          <h3>免退換保證</h3>
-          <p>因為對品質有十足把握，本店所有商品皆為「免退換」商品，下單前請確認款式與尺寸。</p>
+          <div class="ico">🔄</div>
+          <h3>七天鑑賞期</h3>
+          <p>依《消費者保護法》第 19 條，收到商品後 7 天內可申請退貨。請保留商品、配件與包裝，到「我的訂單」按「申請退貨」即可。</p>
         </div>
       </div>
       <div class="ig-about">
@@ -466,6 +530,12 @@
           <button class="ig-claim" onclick="claimFollowCoupon()">🎁 我已追蹤，領取 NT$ 100 折價券</button>
         </div>
       </div>
+    </section>
+
+    <!-- 選琴小幫手 -->
+    <section class="finder-banner">
+      <div><h2>🎯 不知道怎麼選第一把琴？</h2><p>回答 4 個問題，幫您挑出適合的樂器，還能先聽聽看音色。</p></div>
+      <button class="btn-primary-action" onclick="openFinder()">開始選琴</button>
     </section>
 
     <!-- 熱銷 -->
@@ -480,6 +550,29 @@
     <div class="section-head" id="catalogTop">
       <h2 class="section-title">商品分類<span class="section-sub">基礎款到進階款，一次逛完</span></h2>
       <div class="filter-bar" id="filterBar"></div>
+    </div>
+    <div class="sort-bar">
+      <label>排序
+        <select id="sortSelect" onchange="renderCatalog()">
+          <option value="default">預設（依分類）</option>
+          <option value="priceAsc">價格：低到高</option>
+          <option value="priceDesc">價格：高到低</option>
+          <option value="rating">評分最高</option>
+          <option value="sold">銷量最多</option>
+        </select>
+      </label>
+      <label>價格
+        <select id="priceSelect" onchange="renderCatalog()">
+          <option value="">不限</option>
+          <option value="0-499">NT$ 500 以下</option>
+          <option value="500-1999">NT$ 500 – 1,999</option>
+          <option value="2000-4999">NT$ 2,000 – 4,999</option>
+          <option value="5000-999999">NT$ 5,000 以上</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="stockOnly" onchange="renderCatalog()" /> 只看有現貨</label>
+      <button class="btn-ghost" onclick="clearSortFilter()">清除</button>
+      <span id="resultCount"></span>
     </div>
     <div id="catalog"></div>
 
@@ -531,7 +624,7 @@
     <div>© 2026 聲韻樂器 Acoustic & Music Shop｜高雄市 三信家商</div>
     <div style="margin-top:14px;"><a class="ig-btn" href="https://www.instagram.com/shengyun.music/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> 追蹤 Instagram @shengyun.music</a></div>
     <div style="margin-top:6px;">📦 超商取貨（7-ELEVEN / 全家）僅限小型商品，如 Capo、Pick、琴弦、調音器；吉他、烏克麗麗、琴袋、琴架與音箱等大型商品請選擇宅配或校園面交。</div>
-    <div style="margin-top:6px;">所有商品皆為高品質商品，享免退換保證｜<a onclick="openAdminLogin()">店長後台登入</a></div>
+    <div style="margin-top:6px;">所有商品皆為高品質商品，享七天鑑賞期｜<a onclick="openAdminLogin()">店長後台登入</a></div>
     <div class="project-info">
       <h3>專題作品資訊</h3>
       <div class="pi-sub">Project Information</div>
@@ -542,10 +635,10 @@
         <dt>姓　　名</dt><dd>許光輝</dd>
         <dt>學　　號</dt><dd>1130544</dd>
         <dt>完成日期</dt><dd>2026 年 12 月</dd>
-        <dt>開發技術</dt><dd>HTML、CSS、JavaScript（純前端）｜以 GitHub Pages 發佈｜感謝 Claude AI（免費版）全力協助開發</dd>
-        <dt>主要功能</dt><dd>會員註冊與 Email 驗證、商品分類與搜尋、購物車（可勾選結帳）、折價券、結帳流程、商品評價、我的最愛、搭配推薦、庫存管理與店長後台、顧客意見留言與回覆</dd>
+        <dt>開發技術</dt><dd>HTML、CSS、JavaScript（純前端）｜以 GitHub Pages 發佈｜使用 Claude AI（免費版）協助開發</dd>
+        <dt>主要功能</dt><dd>會員註冊與 Email 驗證、商品分類與搜尋、購物車（可勾選結帳）、折價券、結帳流程、商品評價、我的最愛、搭配推薦、庫存管理與店長後台、顧客意見留言與回覆、商品排序與篩選、訂單追蹤、取消與退貨、營業報表、音色試聽、選琴小幫手</dd>
       </dl>
-      <div class="pi-copy">© 2026 許光輝｜聲韻樂器 Acoustic &amp; Music Shop<br />本網站之程式碼、版面設計與文字內容皆為作者原創之學習作品，未經同意，請勿轉載、複製或抄襲。</div>
+      <div class="pi-copy">© 2026 許光輝｜聲韻樂器 Acoustic &amp; Music Shop<br />本網站為學校專題學習作品，開發過程使用 Claude AI 協助，未經同意請勿轉載、複製或抄襲。</div>
     </div>
     <div class="demo-foot">
       ⚠️ 本網站為學校作業示範（資訊處理科專題），並非真實商店，無法真正下單、出貨或扣款。請勿輸入真實信用卡號、密碼或個人資料。
@@ -567,6 +660,7 @@
             <button class="close-btn" onclick="closeModal('productModal')">✕</button>
           </div>
         </div>
+        <div id="soundBox"></div>
         <div id="modalShipNote"></div>
         <div class="option-group">
           <span class="option-label">選擇尺寸 / 款式 / 顏色</span>
@@ -592,9 +686,22 @@
           </div>
           <div id="modalActionWrap" style="flex: 1; display: flex;"></div>
         </div>
-        <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">※ 本店商品皆為高品質商品，享免退換保證，請確認款式後再下單。</p>
+        <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">※ 收到商品後 7 天內可申請退貨（消費者保護法第 19 條）。</p>
         <div class="rv-sec" id="reviewSection"></div>
         <div class="rel-sec" id="relatedSection"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 選琴小幫手 -->
+  <div class="modal-backdrop" id="finderModal" onclick="closeBackdrop(event, 'finderModal')">
+    <div class="modal wide">
+      <div class="modal-content">
+        <div class="modal-top">
+          <h2>🎯 選琴小幫手</h2>
+          <button class="close-btn" onclick="closeModal('finderModal')">✕</button>
+        </div>
+        <div id="finderBody"></div>
       </div>
     </div>
   </div>
@@ -766,13 +873,27 @@
     </div>
   </div>
 
+  <!-- 確認視窗 -->
+  <div class="modal-backdrop" id="confirmModal" style="z-index: 95;" onclick="closeBackdrop(event, 'confirmModal')">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-content">
+        <p id="confirmText" style="white-space: pre-line; line-height: 1.7;"></p>
+        <div class="nav-row">
+          <button class="btn-ghost" id="confirmNo" onclick="closeModal('confirmModal')">返回</button>
+          <button class="btn-primary-action" id="confirmYes">確定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
     /* =========================================================
        設定區
        ========================================================= */
-    const ADMIN_PASSWORD = "admin123";   // 店長後台密碼（可自行修改）
+    // 店長密碼只存雜湊值（SHA-256），原始碼看不到明碼。純前端僅供示範，正式網站應由伺服器驗證。
+    const ADMIN_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
     const FREE_SHIP = 2000;              // 滿額免運門檻
 
     const KEYS = {
@@ -800,6 +921,14 @@
     }
     function formatNTD(n) { return "NT$ " + Number(n).toLocaleString("zh-Hant-TW"); }
     function nowStr() { return new Date().toLocaleString("zh-TW", { hour12: false }); }
+
+    // 頁面內的確認視窗（瀏覽器的 confirm / alert 在某些預覽環境會被封鎖）
+    function askDialog(msg, onYes) {
+      document.getElementById("confirmText").textContent = msg;
+      document.getElementById("confirmNo").style.display = onYes ? "" : "none";
+      document.getElementById("confirmYes").onclick = () => { closeModal("confirmModal"); if (onYes) onYes(); };
+      document.getElementById("confirmModal").classList.add("show");
+    }
 
     let toastTimer = null;
     function toast(msg) {
@@ -1396,16 +1525,52 @@
     let currentCategory = "ALL";
     let activeProduct = null, selectedSizeIndex = 0, selectedBundleIndex = 0, modalQty = 1;
     let currentUser = null;
-    let cart = ssGet(KEYS.cart, []);
+    let cart = [];
     let appliedVouchers = [], couponMessage = "", couponIsError = false;
     let pendingVerification = null;
     let isAdmin = ssGet("ss_admin", false);
     let adminTab = "fb";
 
+    // SHA-256（同步版本，不依賴 https 環境）
+    function sha256(text) {
+      const K = [], H = [];
+      for (let n = 2; K.length < 64; n++) {
+        let prime = true;
+        for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }
+        if (!prime) continue;
+        if (H.length < 8) H.push((Math.sqrt(n) % 1 * 4294967296) >>> 0);
+        K.push((Math.cbrt(n) % 1 * 4294967296) >>> 0);
+      }
+      const b = Array.from(new TextEncoder().encode(text)), bits = b.length * 8;
+      b.push(0x80);
+      while (b.length % 64 !== 56) b.push(0);
+      for (let i = 7; i >= 0; i--) b.push(Math.floor(bits / Math.pow(2, i * 8)) & 255);
+      const r = (x, n) => (x >>> n) | (x << (32 - n));
+      for (let o = 0; o < b.length; o += 64) {
+        const w = [];
+        for (let i = 0; i < 64; i++) {
+          w[i] = i < 16 ? ((b[o + 4 * i] << 24) | (b[o + 4 * i + 1] << 16) | (b[o + 4 * i + 2] << 8) | b[o + 4 * i + 3]) >>> 0
+            : (w[i - 16] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 7] + (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10))) >>> 0;
+        }
+        let [a, c, d, e, f, g, h, j] = H;
+        for (let i = 0; i < 64; i++) {
+          const t1 = (j + (r(f, 6) ^ r(f, 11) ^ r(f, 25)) + ((f & g) ^ (~f & h)) + K[i] + w[i]) >>> 0;
+          const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & c) ^ (a & d) ^ (c & d))) >>> 0;
+          j = h; h = g; g = f; f = (e + t1) >>> 0; e = d; d = c; c = a; a = (t1 + t2) >>> 0;
+        }
+        [a, c, d, e, f, g, h, j].forEach((v, i) => { H[i] = (H[i] + v) >>> 0; });
+      }
+      return H.map(v => v.toString(16).padStart(8, "0")).join("");
+    }
+    const hashPassword = (email, pw) => sha256("shengyun|" + email + "|" + pw);
+
     function getAccounts() { return lsGet(KEYS.accounts, {}); }
     function saveAccounts(o) { lsSet(KEYS.accounts, o); }
     function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
-    function saveCart() { ssSet(KEYS.cart, cart); }
+    // 購物車依會員分開儲存，換帳號不會看到別人的商品
+    const cartKey = () => KEYS.cart + "_" + currentUser.email;
+    function loadCart() { cart = currentUser ? ssGet(cartKey(), []) : []; }
+    function saveCart() { if (currentUser) ssSet(cartKey(), cart); }
 
     /* =========================================================
        會員：註冊 / 登入（Email 驗證碼為本機示範）
@@ -1449,7 +1614,7 @@
 
       const accounts = getAccounts();
       accounts[email] = {
-        name: pendingVerification.name, email, password: pendingVerification.password, emailVerified: true,
+        name: pendingVerification.name, email, passHash: hashPassword(email, pendingVerification.password), emailVerified: true,
         vouchers: [{ code: "WELCOME100", amount: 100, label: "首次登入見面禮", used: false }]
       };
       saveAccounts(accounts);
@@ -1463,7 +1628,7 @@
       const password = document.getElementById("loginPassword").value;
       if (!isValidEmail(email) || !password) return fbMsg("loginFeedback", false, "請輸入已註冊的 Email 與密碼。");
       const acc = getAccounts()[email];
-      if (!acc || acc.password !== password) return fbMsg("loginFeedback", false, "Email 或密碼不正確；若尚未註冊請先完成 Email 驗證註冊。");
+      if (!acc || acc.passHash !== hashPassword(email, password)) return fbMsg("loginFeedback", false, "Email 或密碼不正確；若尚未註冊請先完成 Email 驗證註冊。");
       activateUser(acc, false);
       closeModal("authModal");
     }
@@ -1471,11 +1636,13 @@
     function activateUser(acc, isNew) {
       currentUser = acc;
       ssSet(KEYS.session, acc.email);
+      loadCart();
+      appliedVouchers = [];
       if (isNew) {
         appliedVouchers = [{ code: "WELCOME100", amount: 100 }];
         couponIsError = false;
         couponMessage = "🎉 首次登入成功！已自動贈送 NT$ 100 折價券 (WELCOME100)";
-        alert(`🎉 歡迎 ${acc.name}（${acc.email}）首次登入！\n系統已自動發放 NT$ 100 折價券（代碼：WELCOME100），結帳時可直接抵用！`);
+        askDialog(`🎉 歡迎 ${acc.name}（${acc.email}）首次登入！\n系統已自動發放 NT$ 100 折價券（代碼：WELCOME100），結帳時可直接抵用！`);
       } else {
         couponMessage = ""; couponIsError = false;
         toast(`歡迎回來，${acc.name}！`);
@@ -1485,9 +1652,9 @@
     }
 
     function logoutUser() {
-      currentUser = null; appliedVouchers = []; couponMessage = "";
+      currentUser = null; cart = []; ck = null; appliedVouchers = []; couponMessage = "";
       ssSet(KEYS.session, null);
-      renderAuthState(); renderCart();
+      renderAuthState(); renderCatalogAll(); renderCart();
       if (activeProduct) renderModalAll();
     }
 
@@ -1575,20 +1742,48 @@
       document.getElementById("hotGrid").innerHTML = hot.map((p, i) => cardHtml(p, i + 1)).join("");
     }
 
+    const minPrice = p => p.basePrice + Math.min(...p.sizes.map(s => s.extra));
+    const SORTERS = {
+      priceAsc: (a, b) => minPrice(a) - minPrice(b),
+      priceDesc: (a, b) => minPrice(b) - minPrice(a),
+      rating: (a, b) => ratingInfo(b.id).avg - ratingInfo(a.id).avg,
+      sold: (a, b) => (b.sold || 0) - (a.sold || 0)
+    };
+
     function renderCatalog() {
       const kw = document.getElementById("searchInput").value.trim().toLowerCase();
-      document.getElementById("hotSection").style.display = (currentCategory === "ALL" && !kw) ? "" : "none";
+      const sort = document.getElementById("sortSelect").value;
+      const range = document.getElementById("priceSelect").value;
+      const inStock = document.getElementById("stockOnly").checked;
+      const [lo, hi] = range ? range.split("-").map(Number) : [0, Infinity];
+      const match = p => (currentCategory === "ALL" || p.category === currentCategory)
+        && (!kw || p.name.toLowerCase().includes(kw) || p.desc.toLowerCase().includes(kw) || p.category.toLowerCase().includes(kw))
+        && minPrice(p) >= lo && minPrice(p) <= hi && (!inStock || totalStock(p) > 0);
+      const found = products.filter(match);
+      document.getElementById("hotSection").style.display = (currentCategory === "ALL" && !kw && sort === "default" && !range && !inStock) ? "" : "none";
+      document.getElementById("resultCount").textContent = `共 ${found.length} 項商品`;
+
       let html = "";
-      CATS.forEach(c => {
-        if (currentCategory !== "ALL" && currentCategory !== c.key) return;
-        const list = products.filter(p => p.category === c.key && (!kw || p.name.toLowerCase().includes(kw) || p.desc.toLowerCase().includes(kw) || p.category.toLowerCase().includes(kw)));
-        if (!list.length) return;
-        html += `<section class="cat-section" id="cat-${esc(c.key)}">
-          <div class="section-head" style="margin-top:6px;"><h2 class="section-title">${c.title}<span class="section-sub">${c.sub}</span></h2></div>
-          <div class="grid">${list.map(p => cardHtml(p)).join("")}</div></section>`;
-      });
-      document.getElementById("catalog").innerHTML = html || `<div class="empty-msg">找不到符合的商品，請嘗試其他關鍵字。</div>`;
+      if (SORTERS[sort]) {
+        if (found.length) html = `<div class="grid">${found.slice().sort(SORTERS[sort]).map(p => cardHtml(p)).join("")}</div>`;
+      } else {
+        CATS.forEach(c => {
+          const list = found.filter(p => p.category === c.key);
+          if (!list.length) return;
+          html += `<section class="cat-section" id="cat-${esc(c.key)}">
+            <div class="section-head" style="margin-top:6px;"><h2 class="section-title">${c.title}<span class="section-sub">${c.sub}</span></h2></div>
+            <div class="grid">${list.map(p => cardHtml(p)).join("")}</div></section>`;
+        });
+      }
+      document.getElementById("catalog").innerHTML = html || `<div class="empty-msg">找不到符合的商品，請調整關鍵字或篩選條件。</div>`;
+      observeReveals();
     }
+    function resetSortInputs() {
+      document.getElementById("sortSelect").value = "default";
+      document.getElementById("priceSelect").value = "";
+      document.getElementById("stockOnly").checked = false;
+    }
+    function clearSortFilter() { resetSortInputs(); renderCatalog(); }
     function renderCatalogAll() { renderHot(); renderCatalog(); renderFilterBar(); observeReveals(); }
 
     function selectCategory(key) {
@@ -1599,6 +1794,7 @@
     function resetFilters() {
       currentCategory = "ALL";
       document.getElementById("searchInput").value = "";
+      resetSortInputs();
       renderCatalogAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1613,6 +1809,8 @@
       selectedSizeIndex = first >= 0 ? first : 0;
       document.getElementById("modalTitle").textContent = activeProduct.name;
       document.getElementById("modalDesc").textContent = activeProduct.desc;
+      stopSound();
+      document.getElementById("soundBox").innerHTML = soundHtml(activeProduct);
       document.getElementById("modalShipNote").innerHTML = shipNoteHtml(activeProduct);
       rvShowAll = false; rvDraft = { rating: 0, text: "" };
       renderModalAll();
@@ -1685,8 +1883,12 @@
       if (found) found.qty += modalQty;
       else cart.push({ key, pid: p.id, sizeIdx: selectedSizeIndex, bundleIdx: selectedBundleIndex, unitPrice: getConfiguredPrice(), qty: modalQty });
       saveCart();
+      const src = document.getElementById("modalImg").src;
+      const btn = document.getElementById("modalActionWrap").getBoundingClientRect(); // 從剛按下的按鈕位置起飛
+      const from = { left: btn.left + btn.width / 2 - 90, top: btn.top + btn.height / 2 - 60, width: 180, height: 120 };
       closeModal("productModal");
-      renderAuthState(); renderCatalogAll(); renderCart(); openCart();
+      renderAuthState(); renderCatalogAll(); renderCart();
+      flyToCart(src, from, openCart); // 飛入購物車後再打開清單
     }
 
     /* =========================================================
@@ -1761,7 +1963,7 @@
       acc.vouchers.push({ code: "FOLLOW100", amount: 100, label: "追蹤 Instagram 禮", used: false });
       saveAccounts(accounts);
       refreshUser();
-      alert("🎁 感謝您追蹤 Instagram！\n已發放 NT$ 100 折價券（代碼：FOLLOW100），可與其他折價券同時使用，結帳時直接抵用！");
+      askDialog("🎁 感謝您追蹤 Instagram！\n已發放 NT$ 100 折價券（代碼：FOLLOW100），可與其他折價券同時使用，結帳時直接抵用！");
       renderAuthState(); renderCart();
     }
 
@@ -1840,7 +2042,8 @@
       if (!cart.length) return toast("購物車是空的");
       if (!selectedItems().length) return toast("請先勾選要結帳的商品");
       for (const it of selectedItems()) {
-        if (getStock(it.pid, it.sizeIdx) < it.qty) { toast(`「${pById(it.pid).name}」庫存不足，請調整數量`); return; }
+        const need = selectedItems().filter(x => x.pid === it.pid && x.sizeIdx === it.sizeIdx).reduce((a, x) => a + x.qty, 0);
+        if (getStock(it.pid, it.sizeIdx) < need) { toast(`「${pById(it.pid).name}」庫存不足，請調整數量`); return; }
       }
       ck = { step: 1, ship: cartHasLarge() ? "home" : "seven", name: currentUser.name, phone: "", addr: "", pay: "cod", cardNo: "", cardExp: "", cardCvc: "", agree: false, order: null };
       closeCart();
@@ -1946,7 +2149,7 @@
             ${t.discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>折價券優惠 (${voucherLabel(t.subtotal)})</span><span>-${formatNTD(t.discount)}</span></div>` : ""}
             <div class="summary-total"><span>應付總額</span><span>${formatNTD(t.total)}</span></div>
           </div>
-          <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.86rem;cursor:pointer;"><input id="ckAgree" type="checkbox" ${ck.agree ? "checked" : ""} style="margin-top:4px;accent-color:var(--accent);" /><span>我已了解並同意：<strong>本店所有商品皆為高品質商品，享「免退換」保證</strong>，已確認款式與尺寸無誤。</span></label>
+          <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.86rem;cursor:pointer;"><input id="ckAgree" type="checkbox" ${ck.agree ? "checked" : ""} style="margin-top:4px;accent-color:var(--accent);" /><span>我已確認款式與尺寸，並了解<strong>退貨須知：收到商品後 7 天內可申請退貨</strong>。</span></label>
           <div class="nav-row"><button class="btn-ghost" onclick="ckBack()">上一步</button><button class="btn-primary-action" onclick="submitOrder()">確認送出訂單</button></div>`;
       }
       body.innerHTML = html;
@@ -1971,7 +2174,7 @@
     function submitOrder(skipCardNotice) {
       grabStepInputs();
       if (!shipAllowed(ck.ship)) { ck.step = 1; renderCheckout(); return toast("大型商品無法超商取貨，請改選宅配或校園面交"); }
-      if (!ck.agree) return toast("請先勾選同意「免退換」條款");
+      if (!ck.agree) return toast("請先勾選確認退貨須知");
       // 信用卡付款：送出前先跳出作業示範提醒
       if (ck.pay === "card" && skipCardNotice !== true) {
         document.getElementById("cardNoticeModal").classList.add("show");
@@ -1979,7 +2182,8 @@
       }
       // 最後一次庫存檢查
       for (const it of selectedItems()) {
-        if (getStock(it.pid, it.sizeIdx) < it.qty) {
+        const need = selectedItems().filter(x => x.pid === it.pid && x.sizeIdx === it.sizeIdx).reduce((a, x) => a + x.qty, 0);
+        if (getStock(it.pid, it.sizeIdx) < need) {
           toast(`很抱歉，「${pById(it.pid).name}」已被搶購，庫存不足！`);
           closeCheckout(); renderCatalogAll(); openCart(); return;
         }
@@ -1991,10 +2195,10 @@
       const order = {
         id, email: currentUser.email, name: ck.name, phone: ck.phone,
         shipKey: ck.ship, addr: ck.addr, payKey: ck.pay,
-        items: selectedItems().map(it => { const p = pById(it.pid); return { name: p.name, size: p.sizes[it.sizeIdx].label, bundle: p.bundles[it.bundleIdx].label, qty: it.qty, unitPrice: it.unitPrice }; }),
+        items: selectedItems().map(it => { const p = pById(it.pid); return { pid: it.pid, sizeIdx: it.sizeIdx, name: p.name, size: p.sizes[it.sizeIdx].label, bundle: p.bundles[it.bundleIdx].label, qty: it.qty, unitPrice: it.unitPrice }; }),
         subtotal: t.subtotal, shipping: t.shipping, discount: t.discount, voucher: t.discount > 0 ? voucherLabel(t.subtotal) : "", total: t.total,
         status: ck.pay === "cod" ? "待出貨（取貨付款）" : ck.pay === "card" ? "已付款（示範）" : "待付款",
-        createdAt: nowStr()
+        createdAt: nowStr(), date: today()
       };
       if (ck.pay === "atm") order.vaccount = "812-" + String(Math.floor(Math.random() * 1e13)).padStart(13, "0");
 
@@ -2010,6 +2214,7 @@
         saveAccounts(accounts);
         refreshUser();
       }
+      order.history = { "訂單成立": order.createdAt };
       const orders = lsGet(KEYS.orders, []);
       orders.unshift(order);
       lsSet(KEYS.orders, orders);
@@ -2018,6 +2223,7 @@
       ck.order = order;
       renderAuthState(); renderCatalogAll(); renderCart();
       renderCheckout();
+      rainNotes();
     }
 
     function orderPayInfo(o) {
@@ -2027,7 +2233,7 @@
       return `<div class="info-box">💵 請於${o.shipKey === "campus" ? "面交" : o.shipKey === "home" ? "收貨" : "取貨"}時以現金支付 <strong>${formatNTD(o.total)}</strong>。</div>`;
     }
     function renderOrderDone(o) {
-      return `<div class="success-ico">🎉</div>
+      return `<svg class="success-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg>
         <h3 style="text-align:center;margin:6px 0;">感謝您的購買！訂單已成立</h3>
         <p style="text-align:center;color:var(--muted);font-size:0.88rem;">訂單編號：<strong style="color:var(--ink);">${o.id}</strong>｜狀態：${esc(o.status)}</p>
         ${orderPayInfo(o)}
@@ -2040,14 +2246,110 @@
     /* =========================================================
        我的訂單
        ========================================================= */
+    const ORDER_STATUS = ["待付款", "已付款（示範）", "待出貨（取貨付款）", "已出貨", "已完成", "已取消"];
+    const CANCELLABLE = ["待付款", "已付款（示範）", "待出貨（取貨付款）"];
+
+    // 退貨期限：訂單完成（收到商品）後 7 天內
+    const RETURN_DAYS = 7;
+    function canReturn(o) {
+      if (o.status !== "已完成" || o.returnRejected) return false;
+      const got = o.completedAt || Date.parse((o.history && o.history["已完成"]) || "");
+      return !got || Date.now() - got <= RETURN_DAYS * 86400000;
+    }
+
+    function trackBar(o) {
+      if (o.status === "退貨申請中") return `<div class="track-cancel" style="color:var(--accent-dark);">↩ 退貨申請中，等待店長處理</div>`;
+      if (o.status === "已退貨") return `<div class="track-cancel">↩ 已完成退貨（${(o.history && o.history["已退貨"]) || ""}），款項將退還（示範）</div>`;
+      if (o.status === "已取消") return `<div class="track-cancel">✖ 訂單已取消${o.history && o.history["已取消"] ? "（" + o.history["已取消"] + "）" : ""}，庫存已退回</div>`;
+      const names = ["訂單成立", o.status === "待付款" ? "等待付款" : "備貨中", "已出貨", "已完成"];
+      const now = o.status === "已完成" ? 3 : o.status === "已出貨" ? 2 : 1;
+      return `<div class="track">${names.map((n, i) => `<div class="track-step ${i <= now ? "done" : ""} ${i === now ? "now" : ""}" style="--i:${i}"><span>${i < now || now === 3 ? "✓" : i + 1}</span>${n}</div>`).join("")}</div>`;
+    }
+
     function orderCard(o, admin) {
+      const action = CANCELLABLE.includes(o.status) ? `<button class="small-btn danger" onclick="cancelMyOrder('${o.id}')">取消訂單</button>`
+        : o.status === "已出貨" ? `<button class="small-btn" onclick="confirmReceived('${o.id}')">確認收貨</button>`
+        : canReturn(o) ? `<button class="small-btn danger" onclick="requestReturn('${o.id}')">申請退貨</button><small style="color:var(--muted);margin-left:8px;">完成後 7 天內可申請</small>`
+        : o.status === "已完成" && o.returnRejected ? `<small style="color:var(--muted);">退貨申請未通過，如有疑問請到留言板聯絡我們</small>` : "";
       return `<div class="fb-item"><div class="fb-meta"><strong style="color:var(--ink);">${o.id}</strong><span>${o.createdAt}</span><span class="fb-type">${esc(o.status)}</span>${admin ? `<span>${esc(o.name)}｜${esc(o.phone)}｜${esc(o.email)}</span>` : ""}</div>
+        ${trackBar(o)}
         <div style="font-size:0.86rem;">${o.items.map(i => `${esc(i.name)}（${esc(i.size)}）× ${i.qty}`).join("<br />")}</div>
         <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">${SHIP[o.shipKey].label}｜${esc(o.addr)}｜${PAY[o.payKey].label}</div>
         <div style="margin-top:4px;font-weight:800;color:var(--accent-dark);">合計 ${formatNTD(o.total)}</div>
-        ${admin ? `<div style="margin-top:6px;"><select onchange="adminSetStatus('${o.id}', this.value)">${["待付款", "已付款（示範）", "待出貨（取貨付款）", "已出貨", "已完成", "已取消"].map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>` : (o.payKey === "mobile" && o.status === "待付款" ? `<div class="qr-wrap">${fakeQrSvg(o.id, 130)}</div>` : "")}
+        ${admin
+          ? (o.status === "退貨申請中"
+            ? `<div style="margin-top:6px;"><button class="small-btn" onclick="adminReturn('${o.id}', true)">同意退貨</button> <button class="small-btn danger" onclick="adminReturn('${o.id}', false)">拒絕退貨</button></div>`
+            : `<div style="margin-top:6px;"><select ${o.status === "已取消" || o.status === "已退貨" ? "disabled" : ""} onchange="adminSetStatus('${o.id}', this.value)">${(o.status === "已退貨" ? ["已退貨"] : ORDER_STATUS).map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>`)
+          : `${o.payKey === "mobile" && o.status === "待付款" ? `<div class="qr-wrap">${fakeQrSvg(o.id, 130)}</div>` : ""}<div style="margin-top:6px;">${action}</div>`}
       </div>`;
     }
+
+    // 取消訂單：庫存加回、折價券退還
+    function restoreOrder(o) {
+      o.items.forEach(i => {
+        let pid = i.pid, idx = i.sizeIdx;
+        if (pid === undefined) { // 舊訂單沒有編號，用名稱對照
+          const p = products.find(x => x.name === i.name);
+          if (!p) return;
+          pid = p.id; idx = p.sizes.findIndex(z => z.label === i.size);
+        }
+        if (idx >= 0) stockState[pid + "_" + idx] = getStock(pid, idx) + i.qty;
+      });
+      saveStock();
+      if (o.voucher) {
+        const used = o.voucher.split(" + "), accounts = getAccounts(), acc = accounts[o.email];
+        if (acc) { (acc.vouchers || []).forEach(v => { if (used.includes(v.code)) v.used = false; }); saveAccounts(accounts); refreshUser(); }
+      }
+    }
+
+    function setOrderStatus(id, status) {
+      const list = lsGet(KEYS.orders, []);
+      const o = list.find(x => x.id === id);
+      if (!o || o.status === "已取消" || o.status === "已退貨" || o.status === status) return false;
+      if (status === "已取消" || status === "已退貨") restoreOrder(o); // 庫存與折價券退回
+      if (status === "已完成" && !o.completedAt) o.completedAt = Date.now();
+      o.status = status;
+      o.history = o.history || {};
+      o.history[status] = nowStr();
+      lsSet(KEYS.orders, list);
+      renderAuthState(); renderCatalogAll(); renderCart();
+      return true;
+    }
+
+    function cancelMyOrder(id) {
+      const o = lsGet(KEYS.orders, []).find(x => x.id === id);
+      if (!currentUser || !o || o.email !== currentUser.email) return;
+      if (!CANCELLABLE.includes(o.status)) { toast("訂單已出貨，無法取消"); return openOrders(); }
+      askDialog(`確定要取消訂單 ${id} 嗎？`, () => {
+        const now = lsGet(KEYS.orders, []).find(x => x.id === id);
+        if (now && CANCELLABLE.includes(now.status) && setOrderStatus(id, "已取消")) toast("訂單已取消");
+        openOrders();
+      });
+    }
+    function requestReturn(id) {
+      askDialog(`確定要申請退貨嗎？（訂單 ${id}）\n請保留商品、配件與包裝。`, () => {
+        const o = lsGet(KEYS.orders, []).find(x => x.id === id);
+        if (currentUser && o && o.email === currentUser.email && canReturn(o) && setOrderStatus(id, "退貨申請中")) toast("已送出退貨申請");
+        openOrders();
+      });
+    }
+    function adminReturn(id, ok) {
+      askDialog(ok ? "同意退貨後，庫存與折價券會退回。確定嗎？" : "確定要拒絕此退貨申請嗎？", () => {
+        const list = lsGet(KEYS.orders, []), o = list.find(x => x.id === id);
+        if (!o || o.status !== "退貨申請中") return renderAdmin();
+        if (ok) setOrderStatus(id, "已退貨");
+        else { o.status = "已完成"; o.returnRejected = true; lsSet(KEYS.orders, list); }
+        toast(ok ? "已完成退貨" : "已拒絕退貨申請");
+        renderAdmin();
+      });
+    }
+    function confirmReceived(id) {
+      const o = lsGet(KEYS.orders, []).find(x => x.id === id);
+      if (!currentUser || !o || o.email !== currentUser.email || o.status !== "已出貨") return openOrders();
+      if (setOrderStatus(id, "已完成")) toast("感謝您的購買！");
+      openOrders();
+    }
+
     function openOrders() {
       if (!currentUser) return openAuthModal("login");
       const list = lsGet(KEYS.orders, []).filter(o => o.email === currentUser.email);
@@ -2092,7 +2394,7 @@
       document.getElementById("adminLoginModal").classList.add("show");
     }
     function adminLogin() {
-      if (document.getElementById("adminPwd").value === ADMIN_PASSWORD) {
+      if (sha256(document.getElementById("adminPwd").value) === ADMIN_HASH) {
         isAdmin = true; ssSet("ss_admin", true);
         closeModal("adminLoginModal"); renderAuthState(); openAdmin();
       } else fbMsg("adminLoginFb", false, "密碼錯誤，請再試一次。");
@@ -2107,7 +2409,8 @@
       const orders = lsGet(KEYS.orders, []);
       document.getElementById("adminTabs").innerHTML =
         `<button class="admin-tab ${adminTab === "fb" ? "active" : ""}" onclick="setAdminTab('fb')">顧客意見（待回覆 ${pending}）</button>
-         <button class="admin-tab ${adminTab === "orders" ? "active" : ""}" onclick="setAdminTab('orders')">訂單管理（${orders.length}）</button>
+         <button class="admin-tab ${adminTab === "orders" ? "active" : ""}" onclick="setAdminTab('orders')">訂單管理（${orders.length}）${orders.some(o => o.status === "退貨申請中") ? " ↩" : ""}</button>
+         <button class="admin-tab ${adminTab === "report" ? "active" : ""}" onclick="setAdminTab('report')">營業報表</button>
          <button class="admin-tab ${adminTab === "reviews" ? "active" : ""}" onclick="setAdminTab('reviews')">評價管理（${userReviews().length}）</button>
          <button class="admin-tab ${adminTab === "stock" ? "active" : ""}" onclick="setAdminTab('stock')">庫存管理</button>`;
       const body = document.getElementById("adminBody");
@@ -2122,6 +2425,8 @@
           </div>`).join("") : `<div class="empty-msg">目前沒有顧客意見。</div>`;
       } else if (adminTab === "orders") {
         body.innerHTML = orders.length ? orders.map(o => orderCard(o, true)).join("") : `<div class="empty-msg">目前沒有訂單。</div>`;
+      } else if (adminTab === "report") {
+        body.innerHTML = reportHtml(orders);
       } else if (adminTab === "reviews") {
         const ur = userReviews();
         body.innerHTML = `<p style="font-size:0.82rem;color:var(--muted);">此處只顯示顧客實際留下的評價；標示「示範資料」的範例評價不在此管理。</p>` + (ur.length ? ur.map(r => `<div class="rv-item"><div class="rv-meta"><strong>${esc(r.name)}</strong><span class="stars">${stars(r.rating)}</span><span>${esc(pById(r.pid) ? pById(r.pid).name : "")}</span><span>${esc(r.time)}</span><span>✉ ${esc(r.email)}</span></div><div class="rv-text">${esc(r.text)}</div><button class="small-btn danger" onclick="adminDeleteReview('${r.id}')">刪除</button></div>`).join("") : `<div class="empty-msg">目前沒有顧客留下的評價。</div>`);
@@ -2143,15 +2448,58 @@
       toast("✅ 已回覆顧客"); renderAdmin(); renderFeedback();
     }
     function adminDeleteFb(id) {
-      if (!confirm("確定要刪除這則意見嗎？")) return;
-      lsSet(KEYS.fb, lsGet(KEYS.fb, []).filter(x => x.id !== id));
-      renderAdmin(); renderFeedback();
+      askDialog("確定要刪除這則意見嗎？", () => {
+        lsSet(KEYS.fb, lsGet(KEYS.fb, []).filter(x => x.id !== id));
+        renderAdmin(); renderFeedback();
+      });
     }
     function adminSetStatus(id, status) {
-      const list = lsGet(KEYS.orders, []);
-      const o = list.find(x => x.id === id);
-      if (o) { o.status = status; lsSet(KEYS.orders, list); toast("訂單狀態已更新"); }
+      const apply = () => { if (setOrderStatus(id, status)) toast("訂單狀態已更新"); renderAdmin(); };
+      if (status !== "已取消") return apply();
+      renderAdmin(); // 按「返回」時，下拉選單維持原本狀態
+      askDialog("取消後庫存會退回，且無法復原。確定取消此訂單嗎？", apply);
     }
+
+    /* ---- 營業報表 ---- */
+    function orderDate(o) {
+      if (o.date) return o.date;
+      const m = String(o.createdAt).match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+      return m ? `${m[1]}/${m[2].padStart(2, "0")}/${m[3].padStart(2, "0")}` : "";
+    }
+    function barRows(rows, fmt) {
+      const max = Math.max(1, ...rows.map(r => r[1]));
+      return rows.map(([label, v]) => `<div class="bar-row"><span class="bar-label" title="${esc(label)}">${esc(label)}</span><div class="bar-track"><div class="bar-fill" style="width:${v / max * 100}%"></div></div><span class="bar-val">${fmt(v)}</span></div>`).join("");
+    }
+    function reportHtml(orders) {
+      const valid = orders.filter(o => o.status !== "已取消" && o.status !== "已退貨");
+      const sum = list => list.reduce((a, o) => a + o.total, 0);
+      const done = valid.filter(o => o.status === "已完成");
+      const kpis = [
+        ["訂單總額（不含取消與退貨）", formatNTD(sum(valid))],
+        ["已完成訂單金額", formatNTD(sum(done))],
+        ["有效訂單數", valid.length + " 筆"],
+        ["平均客單價", formatNTD(valid.length ? Math.round(sum(valid) / valid.length) : 0)],
+        ["已取消 / 退貨", orders.length - valid.length + " 筆"]
+      ];
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const key = d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0");
+        days.push([key.slice(5), sum(valid.filter(o => orderDate(o) === key))]);
+      }
+      const qty = {}, pay = {};
+      valid.forEach(o => {
+        o.items.forEach(i => { qty[i.name] = (qty[i.name] || 0) + i.qty; });
+        pay[PAY[o.payKey].label] = (pay[PAY[o.payKey].label] || 0) + o.total;
+      });
+      const top = Object.entries(qty).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      return `<div class="kpi-grid">${kpis.map(k => `<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join("")}</div>` + (valid.length
+        ? `<h3 class="rp-title">近 7 天訂單金額</h3>${barRows(days, formatNTD)}
+           <h3 class="rp-title">熱賣商品 Top 5（本站訂單）</h3>${barRows(top, v => v + " 件")}
+           <h3 class="rp-title">付款方式（金額）</h3>${barRows(Object.entries(pay).sort((a, b) => b[1] - a[1]), formatNTD)}`
+        : `<div class="empty-msg">目前沒有有效訂單，下單後這裡會自動產生圖表。</div>`);
+    }
+
     const MAX_STOCK_PER_PRODUCT = 200; // 每個商品（所有款式合計）庫存上限
     function adminSetStock(pid, idx, v) {
       let n = Math.max(0, parseInt(v, 10) || 0);
@@ -2166,8 +2514,9 @@
       else toast("庫存已更新");
     }
     function adminResetStock() {
-      if (!confirm("確定要將所有庫存重置為初始值嗎？")) return;
-      stockState = initialStock(); saveStock(); renderAdmin(); renderCatalogAll(); renderCart(); toast("庫存已重置");
+      askDialog("確定要將所有庫存重置為初始值嗎？", () => {
+        stockState = initialStock(); saveStock(); renderAdmin(); renderCatalogAll(); renderCart(); toast("庫存已重置");
+      });
     }
 
     /* =========================================================
@@ -2231,8 +2580,8 @@
     const SEED_ENS = seededShuffle(SEED_EN, 1214);
     // 少數幽默的「嫌棄」評論（示範資料）：樂器類與配件類各一組
     const FUNNY_BAD = {
-      inst: ["買來三天還是只會彈小星星，一定是琴的問題（開玩笑的）","老婆說我彈得比貓叫還難聽，這筆帳我算在琴頭上","本來想成為搖滾巨星，結果成了鄰居檢舉名單第一名","開箱後室友搬出去了，可能是音色太有魅力","說明書沒寫怎麼讓手變靈活，扣兩顆星","彈了一週指尖長繭，我的手比琴先退休","聽說買了就會變帥，目前還沒生效","免退換讓我睡不著，但琴還行，所以只扣一星"],
-      acc: ["說明書沒寫怎麼讓我變厲害，扣一星","買了以後還是彈不好，一定是配件的問題（開玩笑的）","我的錢包比我的音準更需要調整，扣一星","東西不錯，但我還是沒變帥，所以三星","用了一週，鄰居依然沒有鼓掌，扣分","免退換讓我全程小心翼翼使用，緊張到只給三星"]
+      inst: ["買來三天還是只會彈小星星，一定是琴的問題（開玩笑的）","老婆說我彈得比貓叫還難聽，這筆帳我算在琴頭上","本來想成為搖滾巨星，結果成了鄰居檢舉名單第一名","開箱後室友搬出去了，可能是音色太有魅力","說明書沒寫怎麼讓手變靈活，扣兩顆星","彈了一週指尖長繭，我的手比琴先退休","聽說買了就會變帥，目前還沒生效","怕弄壞到睡不著，但琴還行，所以只扣一星"],
+      acc: ["說明書沒寫怎麼讓我變厲害，扣一星","買了以後還是彈不好，一定是配件的問題（開玩笑的）","我的錢包比我的音準更需要調整，扣一星","東西不錯，但我還是沒變帥，所以三星","用了一週，鄰居依然沒有鼓掌，扣分","太怕刮傷，全程小心翼翼使用，緊張到只給三星"]
     };
 
     const SEED = (function () {
@@ -2323,9 +2672,10 @@
       renderReviewSection(); renderCatalogAll();
     }
     function adminDeleteReview(id) {
-      if (!confirm("確定要刪除這則評價嗎？")) return;
-      lsSet(KEYS.reviews, userReviews().filter(r => r.id !== id));
-      renderAdmin(); renderCatalogAll(); if (activeProduct) renderReviewSection();
+      askDialog("確定要刪除這則評價嗎？", () => {
+        lsSet(KEYS.reviews, userReviews().filter(r => r.id !== id));
+        renderAdmin(); renderCatalogAll(); if (activeProduct) renderReviewSection();
+      });
     }
 
     /* ---- 我的最愛 ---- */
@@ -2341,6 +2691,7 @@
       lsSet(KEYS.wish, all);
       renderCatalogAll(); renderAuthState();
       if (activeProduct) renderModalWish();
+      if (l.includes(id)) popHeart(id);
       if (document.getElementById("wishModal").classList.contains("show")) renderWish();
     }
     function renderModalWish() {
@@ -2422,9 +2773,9 @@
         el.classList.add("in");
         if (el.dataset.k) revealed.add(el.dataset.k);
         revealObs.unobserve(el);
-        setTimeout(() => el.classList.remove("reveal", "in"), 900); // 動畫結束後還原，避免影響 hover 效果
+        setTimeout(() => el.classList.remove("reveal", "in"), 1900); // 動畫結束後還原，避免影響 hover 效果
       });
-    }, { threshold: 0.1 }) : null;
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }) : null;
     function observeReveals() {
       document.querySelectorAll(".reveal:not(.in)").forEach(el => { if (revealObs) revealObs.observe(el); else el.classList.remove("reveal"); });
     }
@@ -2528,13 +2879,181 @@
     }
 
     /* =========================================================
+       試聽音色：Web Audio 即時合成（Karplus-Strong 撥弦演算法），不需音檔
+       ========================================================= */
+    const CHORDS = { // 各弦頻率（Hz）
+      guitar: { C: [130.8, 164.8, 196, 261.6, 329.6], G: [98, 123.5, 146.8, 196, 246.9, 392], Am: [110, 164.8, 220, 261.6, 329.6], F: [87.3, 130.8, 174.6, 220, 261.6, 349.2] },
+      uke: { C: [392, 261.6, 329.6, 523.3], G: [392, 293.7, 392, 493.9], Am: [440, 261.6, 329.6, 440], F: [440, 261.6, 349.2, 440] }
+    };
+    const SOUND_TYPE = { "木吉他": "acoustic", "電吉他": "electric", "烏克麗麗": "uke" };
+    let audioCtx = null, playing = [];
+
+    function stopSound() { playing.forEach(n => { try { n.stop(); } catch (e) {} }); playing = []; }
+    function pluck(freq, type) {
+      const sr = audioCtx.sampleRate, len = Math.floor(sr * (type === "uke" ? 1.4 : 2.4));
+      const buf = audioCtx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      const n = Math.round(sr / freq), decay = type === "uke" ? 0.992 : type === "electric" ? 0.998 : 0.996;
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      for (let i = n; i < len; i++) d[i] = decay * 0.5 * (d[i - n] + d[i - n + 1]);
+      for (let i = 0; i < 2000; i++) d[len - 1 - i] *= i / 2000; // 尾音淡出
+      return buf;
+    }
+    function playChords(type, names) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return toast("此瀏覽器不支援試聽功能");
+      audioCtx = audioCtx || new AC();
+      audioCtx.resume();
+      stopSound();
+      const out = audioCtx.createGain(); out.gain.value = 0.16;
+      let input = out;
+      if (type === "electric") { // 加一點破音與低通濾波
+        const shaper = audioCtx.createWaveShaper(), lp = audioCtx.createBiquadFilter();
+        shaper.curve = Float32Array.from({ length: 1024 }, (_, i) => Math.tanh((i / 511.5 - 1) * 4));
+        lp.type = "lowpass"; lp.frequency.value = 3200;
+        shaper.connect(lp); lp.connect(out); input = shaper;
+      }
+      out.connect(audioCtx.destination);
+      names.forEach((name, c) => CHORDS[type === "uke" ? "uke" : "guitar"][name].forEach((f, i) => {
+        const src = audioCtx.createBufferSource();
+        src.buffer = pluck(f, type); src.connect(input);
+        src.start(audioCtx.currentTime + 0.05 + c * 0.9 + i * 0.035);
+        if (c < names.length - 1) src.stop(audioCtx.currentTime + 0.05 + (c + 1) * 0.9);
+        playing.push(src);
+      }));
+    }
+    function soundHtml(p) {
+      const type = SOUND_TYPE[p.category];
+      if (!type) return "";
+      return `<div class="sound-box"><b>🎧 試聽音色</b>
+        ${["C", "G", "Am", "F"].map(c => `<button class="opt-pill" onclick="playChords('${type}', ['${c}'])">${c}</button>`).join("")}
+        <button class="opt-pill" onclick="playChords('${type}', ['C', 'G', 'Am', 'F'])">▶ 連續彈奏</button>
+        <button class="opt-pill" onclick="stopSound()">■ 停止</button>
+        <small>※ 電腦模擬的${p.category}音色，僅供參考，並非此款樂器的實際錄音。</small></div>`;
+    }
+
+    /* =========================================================
+       選琴小幫手
+       ========================================================= */
+    const QUIZ = [
+      { key: "budget", q: "1. 預算大約多少？", opts: [["3000", "NT$ 3,000 以內"], ["6000", "NT$ 6,000 以內"], ["99999", "不限"]] },
+      { key: "style", q: "2. 想彈什麼音樂？", opts: [["sing", "彈唱流行歌"], ["rock", "搖滾、樂團"], ["easy", "輕鬆好上手"]] },
+      { key: "hand", q: "3. 手的大小？", opts: [["small", "偏小"], ["normal", "一般或偏大"]] },
+      { key: "place", q: "4. 最常在哪裡彈？", opts: [["home", "家裡"], ["out", "帶出門、露營"], ["stage", "上台表演"]] }
+    ];
+    let quizAns = {};
+
+    function openFinder() { quizAns = {}; renderFinder(); document.getElementById("finderModal").classList.add("show"); }
+    function pickAnswer(k, v) { quizAns[k] = v; renderFinder(); }
+    function scoreInstrument(p) {
+      const a = quizAns, why = [];
+      let score = 0;
+      const add = (n, text) => { score += n; if (text) why.push(text); };
+      if (a.style === "sing" && p.category === "木吉他") add(4, "木吉他很適合彈唱");
+      if (a.style === "rock" && p.category === "電吉他") add(6, "電吉他適合搖滾與樂團");
+      if (a.style === "easy" && p.category === "烏克麗麗") add(5, "烏克麗麗只有 4 條弦，容易上手");
+      if (a.hand === "small") {
+        if (p.category === "烏克麗麗") add(2, "琴頸小，手小也好按");
+        if (p.id === 4) add(4, "36 吋小琴身，手小也好抱");
+      }
+      if (a.place === "out") {
+        if (p.id === 4) add(4, "旅行尺寸，方便攜帶");
+        if (p.category === "烏克麗麗") add(3, "輕巧好攜帶");
+      }
+      if (a.place === "stage" && [5, 13].includes(p.id)) add(5, "內建拾音器，可接音箱上台");
+      if (a.place === "stage" && p.category === "電吉他") add(2, "接音箱即可表演");
+      if (a.place === "home" && p.name.includes("入門")) add(2, "入門款，在家練習很划算");
+      return { p, why, score: score + (p.sold || 0) / 1000 };
+    }
+    function renderFinder() {
+      const done = QUIZ.every(x => quizAns[x.key]);
+      let html = QUIZ.map(x => `<div class="option-group"><span class="option-label">${x.q}</span><div class="option-list">${x.opts.map(o => `<button class="opt-pill ${quizAns[x.key] === o[0] ? "active" : ""}" onclick="pickAnswer('${x.key}', '${o[0]}')">${o[1]}</button>`).join("")}</div></div>`).join("");
+      if (done) {
+        const list = products.filter(p => SOUND_TYPE[p.category] && minPrice(p) <= Number(quizAns.budget) && totalStock(p) > 0)
+          .map(scoreInstrument).sort((a, b) => b.score - a.score).slice(0, 3);
+        html += `<h3 class="rp-title">為您推薦</h3>` + (list.length ? list.map(({ p, why }, i) => `<div class="wish-row"><img src="${productImg(p, 0)}" alt="${esc(p.name)}" />
+          <div class="wi"><b>${["🥇", "🥈", "🥉"][i]} ${esc(p.name)}</b><span class="price">${formatNTD(minPrice(p))} 起</span><small>${why.length ? why.join("・") : "符合您的預算"}</small></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><button class="btn-view" onclick="closeModal('finderModal'); openProductModal(${p.id})">查看詳情</button><button class="opt-pill" onclick="playChords('${SOUND_TYPE[p.category]}', ['C', 'G', 'Am', 'F'])">🎧 聽聽看</button></div></div>`).join("")
+          : `<div class="empty-msg">這個預算目前沒有現貨樂器，請提高預算再試試。</div>`);
+      }
+      document.getElementById("finderBody").innerHTML = html;
+    }
+
+    /* =========================================================
+       操作回饋動畫（系統開啟「減少動態效果」時不播放）
+       ========================================================= */
+    const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function flyToCart(src, from, done) {
+      const target = document.querySelector(".cart-btn");
+      if (reduceMotion() || !target || !document.body.animate) return done();
+      const to = target.getBoundingClientRect();
+      const el = document.createElement("img");
+      el.src = src; el.alt = ""; el.className = "fly-img";
+      Object.assign(el.style, { left: from.left + "px", top: from.top + "px", width: from.width + "px", height: from.height + "px" });
+      document.body.appendChild(el);
+      // 購物車按鈕捲出畫面時，改飛向畫面上緣
+      const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+      const dy = Math.max(to.top + to.height / 2, 20) - (from.top + from.height / 2);
+      const anim = el.animate([
+        { transform: "translate(0, 0) scale(1)", opacity: 1 },
+        { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 80}px) scale(0.6)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.1)`, opacity: 0.4 }
+      ], { duration: 900, easing: "ease-in-out", fill: "forwards" });
+      anim.onfinish = () => {
+        el.remove();
+        const c = document.querySelector(".cart-count");
+        if (c) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
+        done();
+      };
+    }
+
+    function rainNotes() {
+      if (reduceMotion()) return;
+      for (let i = 0; i < 26; i++) {
+        const n = document.createElement("span");
+        n.className = "note-fall";
+        n.textContent = ["🎵", "🎶", "🎸"][i % 3];
+        n.style.left = Math.random() * 100 + "vw";
+        n.style.fontSize = 16 + Math.random() * 18 + "px";
+        n.style.animationDelay = Math.random() * 0.9 + "s";
+        n.style.animationDuration = 2 + Math.random() * 1.4 + "s";
+        document.body.appendChild(n);
+        setTimeout(() => n.remove(), 4500);
+      }
+    }
+
+    function popHeart(id) {
+      document.querySelectorAll(`.wish-btn[onclick="toggleWish(${id})"]`).forEach(b => b.classList.add("pop"));
+      if (activeProduct && activeProduct.id === id) {
+        const b = document.getElementById("modalWishBtn");
+        b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+      }
+    }
+
+    /* =========================================================
        共用：關閉視窗
        ========================================================= */
     function closeModal(id) {
       document.getElementById(id).classList.remove("show");
+      if (id === "productModal" || id === "finderModal") stopSound();
       if (id === "productModal") activeProduct = null;
     }
     function closeBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    // 按 Esc 關閉最上層的視窗
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || e.isComposing) return;
+      const open = [...document.querySelectorAll(".modal-backdrop.show, .drawer-backdrop.show")];
+      if (!open.length) return;
+      const z = el => Number(getComputedStyle(el).zIndex) || 0;
+      const top = open.reduce((a, b) => (z(b) >= z(a) ? b : a));
+      if (top.id === "cartDrawer") return closeCart();
+      if (top.id === "checkoutModal") {
+        if (ck && !ck.order) return askDialog("確定要離開結帳嗎？已填寫的資料不會保留。", closeCheckout);
+        return closeCheckout();
+      }
+      closeModal(top.id);
+    });
 
     /* =========================================================
        初始化
@@ -2542,7 +3061,12 @@
     (function init() {
       const em = ssGet(KEYS.session, null);
       if (em) { const acc = getAccounts()[em]; if (acc) currentUser = acc; }
-      if (!currentUser) cart = [];
+      // 舊版帳號的明碼密碼改存雜湊值
+      const accs = getAccounts();
+      Object.values(accs).forEach(a => { if (a.password) { a.passHash = hashPassword(a.email, a.password); delete a.password; } });
+      saveAccounts(accs);
+      if (currentUser) currentUser = accs[currentUser.email];
+      loadCart();
       renderAuthState();
       renderCatalogAll();
       renderCart();
